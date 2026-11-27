@@ -1,0 +1,22 @@
+{
+  "id": "nuevo-cliente",
+  "nombre": "Nombre visible",
+  "carpeta": "Carpeta en <proyecto>",
+  "dominio": "subdominio de TalentLMS (hoja Visión general -> Dominio)",
+  "licencia": "Grow",
+  "publico": "empleados | estudiantes | ambos",
+  "marca": {
+    "titulo": "Nombre de la academia",
+    "subtitulo": ""
+  },
+  "colores": {
+    "primario": "1F2937",
+    "acento": "2563EB",
+    "destacado": "2563EB"
+  },
+  "salida": {
+    "pptx": "Reporte_{Nombre}_{Mes}_{anio}.pptx",
+    "excel": "Plantilla_Reporte_TalentLMS_{Nombre}_{mes}_LLENO.xlsx"
+  },
+  "notas": ""
+}

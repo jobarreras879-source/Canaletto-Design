@@ -1,0 +1,1256 @@
+<title>Catálogo de gráficas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<style>
+/* Mesa de revisión: barra con conteo y filtros arriba; al centro la gráfica como una diapositiva con un pulgar a cada lado; abajo, la navegación. */
+:root{
+  --bg:#F2F4F4; --surface:#FFFFFF; --sunk:#E8ECEC; --ink:#142124; --muted:#536366; --line:#D8DFE0;
+  --accent:#007E8A; --accent-ink:#FFFFFF; --like:#14744A; --like-bg:#DFF1E7; --dislike:#AD3020; --dislike-bg:#F7E3DE;
+  --shadow:0 1px 2px rgb(16 34 38 / .06), 0 10px 28px rgb(16 34 38 / .09);
+  --ui:"Geist","Segoe UI",system-ui,-apple-system,sans-serif; --mono:"Geist Mono",ui-monospace,Consolas,monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1416; --surface:#162024; --sunk:#1D292E; --ink:#E5EDEE; --muted:#9BABAE; --line:#26343A;
+  --accent:#3DB8AB; --accent-ink:#06211E; --like:#62D49C; --like-bg:#15322A; --dislike:#FF8C7C; --dislike-bg:#3A1F1A;
+  --shadow:0 1px 2px rgb(0 0 0 / .35), 0 10px 28px rgb(0 0 0 / .4); color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0E1416; --surface:#162024; --sunk:#1D292E; --ink:#E5EDEE; --muted:#9BABAE; --line:#26343A;
+  --accent:#3DB8AB; --accent-ink:#06211E; --like:#62D49C; --like-bg:#15322A; --dislike:#FF8C7C; --dislike-bg:#3A1F1A;
+  --shadow:0 1px 2px rgb(0 0 0 / .35), 0 10px 28px rgb(0 0 0 / .4); color-scheme:dark }
+/* Paletas de las gráficas: calculadas con graficas.py (los mismos colores que el kit de PowerPoint). */
+.pal-base{--k-fondo:#FFFFFF;--k-pri:#008C99;--k-acc:#C27A12;--k-medio:#85BCC3;--k-suave:#C0DCE0;--k-pista:#E2EFF0;--k-osc:#005159;--k-gris:#B7C0C1;--k-rej:#DFE4E5;--k-tinta:#1C292B;--k-tinta2:#4A585A;--k-tinta3:#69787A;--k-pos:#157A4E;--k-neg:#B4321F;--k-sobre-pri:#15191A;--k-sobre-acc:#15191A;--k-c3:#4A5BC4;--k-c4:#B04F86;--k-o1:#008C99;--k-sobre-o1:#15191A;--k-o2:#4A9FAA;--k-sobre-o2:#15191A;--k-o3:#73B3BB;--k-sobre-o3:#15191A;--k-o4:#98C6CC;--k-sobre-o4:#15191A;--k-o5:#BCDADE;--k-sobre-o5:#15191A;--k-s1:#EAF3F5;--k-sobre-s1:#15191A;--k-s2:#B8D7DC;--k-sobre-s2:#15191A;--k-s3:#85BCC3;--k-sobre-s3:#15191A;--k-s4:#4DA0AB;--k-sobre-s4:#15191A;--k-s5:#00818D;--k-sobre-s5:#FFFFFF;--k-s6:#00555D;--k-sobre-s6:#FFFFFF}
+.pal-azul{--k-fondo:#FFFFFF;--k-pri:#3554B0;--k-acc:#E8664D;--k-medio:#849CD4;--k-suave:#BECBEA;--k-pista:#E0E7F5;--k-osc:#1B2F67;--k-gris:#BBBEC4;--k-rej:#E1E3E7;--k-tinta:#22262F;--k-tinta2:#515560;--k-tinta3:#70747F;--k-pos:#157A4E;--k-neg:#B4321F;--k-sobre-pri:#FFFFFF;--k-sobre-acc:#15191A;--k-c3:#1B2F67;--k-c4:#849CD4;--k-o1:#3554B0;--k-sobre-o1:#FFFFFF;--k-o2:#5472BF;--k-sobre-o2:#FFFFFF;--k-o3:#748ECE;--k-sobre-o3:#15191A;--k-o4:#96ABDB;--k-sobre-o4:#15191A;--k-o5:#BAC8E8;--k-sobre-o5:#15191A;--k-s1:#E9EEF8;--k-sobre-s1:#15191A;--k-s2:#B5C4E7;--k-sobre-s2:#15191A;--k-s3:#849CD4;--k-sobre-s3:#15191A;--k-s4:#5673C0;--k-sobre-s4:#FFFFFF;--k-s5:#304DA2;--k-sobre-s5:#FFFFFF;--k-s6:#1D316C;--k-sobre-s6:#FFFFFF}
+.pal-verde{--k-fondo:#FFFFFF;--k-pri:#2E7D4F;--k-acc:#BA7F0A;--k-medio:#88B396;--k-suave:#C1D7C7;--k-pista:#E2ECE5;--k-osc:#17482B;--k-gris:#B9C0BB;--k-rej:#E0E4E1;--k-tinta:#202923;--k-tinta2:#4E5851;--k-tinta3:#6D7870;--k-pos:#157A4E;--k-neg:#B4321F;--k-sobre-pri:#FFFFFF;--k-sobre-acc:#15191A;--k-c3:#17482B;--k-c4:#88B396;--k-o1:#2E7D4F;--k-sobre-o1:#FFFFFF;--k-o2:#55926B;--k-sobre-o2:#15191A;--k-o3:#78A888;--k-sobre-o3:#15191A;--k-o4:#9BBEA5;--k-sobre-o4:#15191A;--k-o5:#BDD4C4;--k-sobre-o5:#15191A;--k-s1:#EAF2EC;--k-sobre-s1:#15191A;--k-s2:#B9D2C0;--k-sobre-s2:#15191A;--k-s3:#88B396;--k-sobre-s3:#15191A;--k-s4:#57946D;--k-sobre-s4:#15191A;--k-s5:#2A7348;--k-sobre-s5:#FFFFFF;--k-s6:#184B2E;--k-sobre-s6:#FFFFFF}
+.pal-oscuro{--k-fondo:#1E2427;--k-pri:#2BA597;--k-acc:#C4862A;--k-medio:#2E6B65;--k-suave:#284746;--k-pista:#233435;--k-osc:#7DC2B7;--k-gris:#4F5756;--k-rej:#393D3C;--k-tinta:#E2F3F0;--k-tinta2:#B2C2BF;--k-tinta3:#93A29F;--k-pos:#5FD39A;--k-neg:#FF8A7A;--k-sobre-pri:#15191A;--k-sobre-acc:#15191A;--k-c3:#7DC2B7;--k-c4:#2E6B65;--k-o1:#2BA597;--k-sobre-o1:#15191A;--k-o2:#2E8D82;--k-sobre-o2:#15191A;--k-o3:#2E766E;--k-sobre-o3:#FFFFFF;--k-o4:#2D605B;--k-sobre-o4:#FFFFFF;--k-o5:#294A48;--k-sobre-o5:#FFFFFF;--k-s1:#222F31;--k-sobre-s1:#FFFFFF;--k-s2:#294C4A;--k-sobre-s2:#FFFFFF;--k-s3:#2E6B65;--k-sobre-s3:#FFFFFF;--k-s4:#2E8C81;--k-sobre-s4:#15191A;--k-s5:#3FAA9D;--k-sobre-s5:#15191A;--k-s6:#79C0B5;--k-sobre-s6:#15191A}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.45}
+.envoltura{max-width:1240px;margin:0 auto;grid-template-columns:minmax(0,1fr);padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+header.cabeza > *, .escenario > *, .barra > *{min-width:0}
+header.cabeza{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px}
+h1{margin:0;font-size:clamp(1.5rem,2.6vw,2rem);font-weight:600;letter-spacing:-0.02em;text-wrap:balance}
+.bajada{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.marcador{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ficha{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.ficha b{font-family:var(--mono);font-weight:500;color:var(--ink);font-size:13.5px}
+.ficha svg{width:15px;height:15px}
+.ficha.si svg{color:var(--like)} .ficha.no svg{color:var(--dislike)}
+.boton{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 13px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.boton:hover{border-color:var(--muted)}
+.boton.primario{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:500}
+.boton:focus-visible,.pulgar:focus-visible,.chip:focus-visible,.tarjeta:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.barra{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;background:var(--sunk);border-radius:11px;padding:3px;gap:2px}
+.seg button{font:inherit;font-size:13.5px;border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0 / .08);font-weight:500}
+.familias{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px;max-width:100%}
+.chip{font:inherit;font-size:13px;white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--muted);padding:5px 11px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chip .cuenta{font-family:var(--mono);font-size:12px;margin-left:2px}
+.escenario{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.pulgar{font:inherit;display:grid;justify-items:center;gap:8px;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:6px}
+.pulgar .disco{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.pulgar svg{width:30px;height:30px}
+.pulgar span.txt{font-size:13px}
+.pulgar:hover .disco{transform:translateY(-2px)}
+.pulgar.si[aria-pressed="true"] .disco{background:var(--like-bg);border-color:var(--like);color:var(--like)}
+.pulgar.no[aria-pressed="true"] .disco{background:var(--dislike-bg);border-color:var(--dislike);color:var(--dislike)}
+.pulgar.si[aria-pressed="true"] .txt{color:var(--like);font-weight:500}
+.pulgar.no[aria-pressed="true"] .txt{color:var(--dislike);font-weight:500}
+.lamina{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;display:grid;gap:12px;min-width:0}
+.lamina .marco{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.kc{display:block;width:100%;height:auto;background:var(--k-fondo)}
+.kc text{font-family:"Segoe UI",Selawik,"Helvetica Neue",Arial,sans-serif}
+.pie{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.pie .nombre{font-size:17px;font-weight:600;letter-spacing:-0.01em}
+.pie .num{font-family:var(--mono);font-size:13px;color:var(--muted);margin-right:8px}
+.pie .fam{font-size:12.5px;color:var(--muted);border:1px solid var(--line);padding:2px 9px;border-radius:999px}
+.pie .uso{flex-basis:100%;margin:0;color:var(--muted);font-size:14px;max-width:80ch}
+.nav{display:flex;align-items:center;gap:12px}
+.nav .pos{font-family:var(--mono);font-size:13.5px;color:var(--muted);min-width:84px;text-align:center}
+.progreso{flex:1;height:6px;border-radius:999px;background:var(--sunk);overflow:hidden;display:flex}
+.progreso i{display:block;height:100%}
+.progreso .p-si{background:var(--like)} .progreso .p-no{background:var(--dislike)}
+.ayuda{color:var(--muted);font-size:13px;margin:0}
+kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--surface)}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tarjeta{font:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;display:grid;gap:7px;color:var(--ink);position:relative}
+.tarjeta .marco{border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.tarjeta .t{font-size:13px;line-height:1.3;display:flex;gap:6px}
+.tarjeta .t .num{font-family:var(--mono);color:var(--muted)}
+.tarjeta.si{border-color:var(--like);box-shadow:inset 0 0 0 1px var(--like)}
+.tarjeta.no{border-color:var(--dislike)}
+.tarjeta.no .marco{opacity:.55}
+.sello{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--shadow)}
+.sello svg{width:16px;height:16px}
+.sello.si{background:var(--like-bg);color:var(--like)} .sello.no{background:var(--dislike-bg);color:var(--dislike)}
+.vacio{padding:40px 20px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r)}
+.estado-sync{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.estado-sync i{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
+.estado-sync.ok i{background:var(--like)} .estado-sync.aviso i{background:var(--dislike)}
+.copia{width:100%;min-height:120px;font-family:var(--mono);font-size:12.5px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:10px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:760px){
+  .escenario{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .nav{flex-wrap:wrap}
+  .nav .progreso{order:3;flex-basis:100%}
+  .escenario .lamina{grid-column:1 / -1;order:-1}
+  .pulgar{grid-auto-flow:column;justify-content:center;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px}
+  .pulgar .disco{width:44px;height:44px;box-shadow:none}
+  .pulgar svg{width:22px;height:22px}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+</style>
+
+<div class="envoltura">
+  <header class="cabeza">
+    <div>
+      <h1>Catálogo de gráficas</h1>
+      <p class="bajada">Diseños para los reportes de plataforma, con datos de ejemplo. Marca con el pulgar los que te gustan y los que no; los votos se guardan y con ellos se eligen los que pasan al kit de PowerPoint.</p>
+    </div>
+    <div class="marcador">
+      <span class="ficha si" title="Me gusta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-pulgar"/></svg>Me gusta <b id="n-si">0</b></span>
+      <span class="ficha no" title="No me gusta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleY(-1)"><use href="#ico-pulgar"/></svg>No <b id="n-no">0</b></span>
+      <span class="ficha">Sin votar <b id="n-pend">0</b></span>
+      <button class="boton" id="copiar" type="button">Copiar resultado</button>
+    </div>
+  </header>
+
+  <div class="barra">
+    <div class="seg" role="group" aria-label="Vista">
+      <button type="button" data-vista="carrusel" aria-pressed="true">Carrusel</button>
+      <button type="button" data-vista="cuadricula" aria-pressed="false">Cuadrícula</button>
+    </div>
+    <div class="seg" role="group" aria-label="Filtrar por voto">
+      <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+      <button type="button" data-filtro="si" aria-pressed="false">Me gusta</button>
+      <button type="button" data-filtro="no" aria-pressed="false">No me gusta</button>
+      <button type="button" data-filtro="pend" aria-pressed="false">Sin votar</button>
+    </div>
+    <span class="estado-sync" id="sync"><i></i><span>Conectando…</span></span>
+  </div>
+  <div class="familias" id="familias" role="group" aria-label="Familia"></div>
+
+  <section id="v-carrusel" aria-label="Carrusel">
+    <div class="escenario">
+      <button class="pulgar no" id="b-no" type="button" aria-pressed="false" aria-label="No me gusta">
+        <span class="disco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleY(-1)"><use href="#ico-pulgar"/></svg></span>
+        <span class="txt">No me gusta</span>
+      </button>
+      <figure class="lamina" id="lamina" style="margin:0">
+        <div class="marco" id="lienzo"></div>
+        <figcaption class="pie">
+          <span><span class="num" id="c-num"></span><span class="nombre" id="c-nombre"></span></span>
+          <span class="fam" id="c-fam"></span>
+          <p class="uso" id="c-uso"></p>
+        </figcaption>
+      </figure>
+      <button class="pulgar si" id="b-si" type="button" aria-pressed="false" aria-label="Me gusta">
+        <span class="disco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-pulgar"/></svg></span>
+        <span class="txt">Me gusta</span>
+      </button>
+    </div>
+    <div class="nav" style="margin-top:14px">
+      <button class="boton" id="ant" type="button" aria-label="Anterior">Anterior</button>
+      <span class="pos" id="pos"></span>
+      <div class="progreso" id="prog" aria-hidden="true"></div>
+      <button class="boton primario" id="sig" type="button" aria-label="Siguiente">Siguiente</button>
+    </div>
+    <p class="ayuda" style="margin-top:10px"><kbd>←</kbd> <kbd>→</kbd> para moverte · <kbd>↑</kbd> me gusta · <kbd>↓</kbd> no me gusta · en el teléfono, desliza. Al votar pasa sola a la siguiente; votar otra vez lo mismo quita el voto.</p>
+  </section>
+
+  <section id="v-cuadricula" hidden aria-label="Cuadrícula">
+    <div class="rejilla" id="rejilla"></div>
+  </section>
+
+  <div id="caja-copia" hidden>
+    <p class="ayuda">No se pudo copiar solo: selecciona el texto y cópialo.</p>
+    <textarea class="copia" id="txt-copia" readonly></textarea>
+  </div>
+
+  <footer>Datos inventados para mostrar cada diseño. Todas las gráficas se dibujan con las mismas piezas que el kit de PowerPoint de la skill (barras, arcos, polígonos y puntos), así que lo que elijas se puede llevar a los decks con la marca de cada cliente.</footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-pulgar" viewBox="0 0 24 24"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></symbol>
+</svg>
+
+<script>
+"use strict";
+/* ============================================================ utilidades de dibujo (espejo de graficas.py) */
+const X0 = 45, X1 = 955;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K = n => `var(--k-${n})`;
+const f0 = v => Math.round(v).toLocaleString('en-US');
+const f1 = v => (Math.round(v * 10) / 10).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const fp = r => `${Math.round(r * 100)}%`;
+const sg = v => v > 0 ? '+' + f0(v) : v < 0 ? '−' + f0(Math.abs(v)) : '0';
+const sum = a => a.reduce((x, y) => x + y, 0);
+const mx = a => a.length ? Math.max(...a) : 0;
+const mn = a => a.length ? Math.min(...a) : 0;
+let _ctx = null, _uid = 0;
+const uid = () => 'k' + (++_uid);
+function medir(t, s, peso = 400) {
+  if (_ctx === null) { try { _ctx = document.createElement('canvas').getContext('2d') || false; } catch (e) { _ctx = false; } }
+  if (_ctx) { _ctx.font = `${peso} ${s}px "Segoe UI", Selawik, "Helvetica Neue", Arial, sans-serif`; return _ctx.measureText(String(t)).width * 1.03; }
+  return String(t).length * s * 0.54;
+}
+function corta(t, w, s, peso = 400) {
+  t = String(t); if (medir(t, s, peso) <= w) return t;
+  let lo = 0, hi = t.length;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (medir(t.slice(0, m).trimEnd() + '…', s, peso) <= w) lo = m; else hi = m - 1; }
+  return lo ? t.slice(0, lo).trimEnd() + '…' : '…';
+}
+function rr(x, y, w, h, r) {
+  if (!(w > 0.3 && h > 0.3)) return '';
+  let [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r]; const m = Math.min(w, h) / 2;
+  a = Math.min(a, m); b = Math.min(b, m); c = Math.min(c, m); d = Math.min(d, m);
+  return `M${x + a} ${y}H${x + w - b}${b ? `A${b} ${b} 0 0 1 ${x + w} ${y + b}` : ''}V${y + h - c}${c ? `A${c} ${c} 0 0 1 ${x + w - c} ${y + h}` : ''}H${x + d}${d ? `A${d} ${d} 0 0 1 ${x} ${y + h - d}` : ''}V${y + a}${a ? `A${a} ${a} 0 0 1 ${x + a} ${y}` : ''}Z`;
+}
+const P = (d, fill, extra = '') => d ? `<path d="${d}" fill="${fill}"${extra}/>` : '';
+const caja = (x, y, w, h, fill, r = 0, extra = '') => P(rr(x, y, w, h, r), fill, extra);
+const colV = (x, base, w, h, fill, r = 5) => h > 0.4 ? P(rr(x, base - h, w, h, [r, r, 0, 0]), fill) : '';
+const colA = (x, base, w, h, fill, r = 5) => h > 0.4 ? P(rr(x, base, w, h, [0, 0, r, r]), fill) : '';
+const barD = (x, y, l, t, fill, r = 5) => l > 0.4 ? P(rr(x, y, l, t, [0, r, r, 0]), fill) : '';
+const barI = (xb, y, l, t, fill, r = 5) => l > 0.4 ? P(rr(xb - l, y, l, t, [r, 0, 0, r]), fill) : '';
+const ln = (x1, y1, x2, y2, st, w = 1, cap = 'butt') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${st}" stroke-width="${w}" stroke-linecap="${cap}"/>`;
+const pto = (cx, cy, r, fill, anillo = true) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${anillo ? ` stroke="${K('fondo')}" stroke-width="2.5"` : ''}/>`;
+function arco(cx, cy, r, a0, a1, st, w, cap = 'round') {
+  const sw = a1 - a0;
+  if (sw >= 359.99) return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${st}" stroke-width="${w}"/>`;
+  if (sw <= 0.01) return '';
+  const p = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
+  const [xa, ya] = p(a0), [xb, yb] = p(a1);
+  return `<path d="M${xa.toFixed(2)} ${ya.toFixed(2)}A${r} ${r} 0 ${sw > 180 ? 1 : 0} 1 ${xb.toFixed(2)} ${yb.toFixed(2)}" fill="none" stroke="${st}" stroke-width="${w}" stroke-linecap="${cap}"/>`;
+}
+function sector(cx, cy, r0, r1, a0, a1, fill) {
+  const p = (r, a) => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
+  const g = a1 - a0 > 180 ? 1 : 0; const [a, b] = p(r1, a0), [c, d] = p(r1, a1), [e, f] = p(r0, a1), [h, i] = p(r0, a0);
+  return `<path d="M${a} ${b}A${r1} ${r1} 0 ${g} 1 ${c} ${d}L${e} ${f}A${r0} ${r0} 0 ${g} 0 ${h} ${i}Z" fill="${fill}"/>`;
+}
+const pts = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+const linea = (a, st, w = 2.5, extra = '') => `<polyline points="${pts(a)}" fill="none" stroke="${st}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${extra}/>`;
+const poli = (a, fill, extra = '') => `<polygon points="${pts(a)}" fill="${fill}"${extra}/>`;
+const BASES = {m: 'central', t: 'hanging', b: 'alphabetic'};
+function tx(x, y, t, o = {}) {
+  const s = o.s || 14, w = o.n ? 600 : (o.w || 400), a = o.a || 'start';
+  const ls = s >= 28 ? ' letter-spacing="-0.02em"' : '';
+  return `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${o.c || K(o.f || 'tinta')}" text-anchor="${a}" dominant-baseline="${BASES[o.b || 'm']}"${ls}${o.extra || ''}>${esc(t)}</text>`;
+}
+const rotulo = t => tx(X0, 34, t, {s: 15, f: 'tinta2'});
+function ley(x, y, items, forma = 'cuadro', s = 13) {
+  let out = '', xx = x;
+  items.forEach(([n, c]) => {
+    out += forma === 'linea' ? caja(xx, y - 2, 20, 4, c, 2) : caja(xx, y - 6, 12, 12, c, 3);
+    xx += forma === 'linea' ? 27 : 18; out += tx(xx, y, n, {s, f: 'tinta2'}); xx += medir(n, s) + 22;
+  });
+  return out;
+}
+function ticks(vmax, n = 4, entero = true) {
+  if (vmax <= 0) return [0, 1];
+  const crudo = vmax / n, mag = Math.pow(10, Math.floor(Math.log10(crudo)));
+  let paso = mag; for (const m of [1, 2, 2.5, 5, 10]) { paso = m * mag; if (paso >= crudo) break; }
+  if (entero) paso = Math.max(1, Math.ceil(paso));
+  const tope = Math.ceil(vmax / paso - 1e-9) * paso, out = [];
+  for (let t = 0; t <= tope + 1e-9; t += paso) out.push(Math.round(t * 1e6) / 1e6);
+  return out;
+}
+function suave(xs, ys, pasos = 10) {
+  const n = xs.length; if (n < 3) return xs.map((x, i) => [x, ys[i]]);
+  const dx = [], m = [];
+  for (let i = 0; i < n - 1; i++) { dx.push(xs[i + 1] - xs[i]); m.push(dx[i] ? (ys[i + 1] - ys[i]) / dx[i] : 0); }
+  const t = [m[0]]; for (let i = 1; i < n - 1; i++) t.push(m[i - 1] * m[i] > 0 ? (m[i - 1] + m[i]) / 2 : 0); t.push(m[n - 2]);
+  for (let i = 0; i < n - 1; i++) {
+    if (m[i] === 0) { t[i] = t[i + 1] = 0; continue; }
+    const a = t[i] / m[i], b = t[i + 1] / m[i], s = a * a + b * b;
+    if (s > 9) { const k = 3 / Math.sqrt(s); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
+  }
+  const out = [];
+  for (let i = 0; i < n - 1; i++) for (let k = 0; k < pasos; k++) {
+    const u = k / pasos, h = dx[i];
+    const y = (2*u**3 - 3*u**2 + 1) * ys[i] + (u**3 - 2*u**2 + u) * h * t[i] + (-2*u**3 + 3*u**2) * ys[i + 1] + (u**3 - u**2) * h * t[i + 1];
+    out.push([xs[i] + u * h, y]);
+  }
+  out.push([xs[n - 1], ys[n - 1]]);
+  return out;
+}
+function kde(vals, xs, bw) {
+  const n = vals.length; if (!n) return xs.map(() => 0);
+  const m = sum(vals) / n, sd = Math.sqrt(vals.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, n - 1));
+  const o = [...vals].sort((a, b) => a - b), iqr = o[Math.floor(0.75 * (n - 1))] - o[Math.floor(0.25 * (n - 1))];
+  const e = iqr > 0 ? Math.min(sd, iqr / 1.34) : sd, h = bw || (e > 0 ? 0.9 * e * Math.pow(n, -0.2) : ((o[n - 1] - o[0]) / 10 || 1));
+  const k = 1 / (n * h * Math.sqrt(2 * Math.PI));
+  return xs.map(x => k * vals.reduce((a, v) => a + Math.exp(-0.5 * ((x - v) / h) ** 2), 0));
+}
+function cuantil(vals, q) { const o = [...vals].sort((a, b) => a - b); const i = (o.length - 1) * q, lo = Math.floor(i); return o[lo] + (o[Math.min(o.length - 1, lo + 1)] - o[lo]) * (i - lo); }
+function squarify(vals, x, y, w, h) {
+  const tot = sum(vals), areas = vals.map(v => v / tot * w * h), rects = [];
+  const peor = (fila, lado) => { const s = sum(fila); return Math.max(...fila.map(r => Math.max(lado * lado * r / (s * s), (s * s) / (lado * lado * r)))); };
+  const colocar = fila => {
+    const s = sum(fila);
+    if (w >= h) { const an = s / h; let yy = y; fila.forEach(a => { const al = a / an; rects.push([x, yy, an, al]); yy += al; }); x += an; w -= an; }
+    else { const al = s / w; let xx = x; fila.forEach(a => { const an = a / al; rects.push([xx, y, an, al]); xx += an; }); y += al; h -= al; }
+  };
+  let fila = [], i = 0;
+  while (i < areas.length) { const lado = Math.min(w, h); if (!fila.length || peor([...fila, areas[i]], lado) <= peor(fila, lado)) { fila.push(areas[i]); i++; } else { colocar(fila); fila = []; } }
+  if (fila.length) colocar(fila);
+  return rects;
+}
+const SERIE = [K('pri'), K('acc'), K('c3'), K('c4')];
+const ORD = [1, 2, 3, 4, 5].map(i => K('o' + i));
+const SOBRE_ORD = [1, 2, 3, 4, 5].map(i => K('sobre-o' + i));
+const SEQ = [1, 2, 3, 4, 5, 6].map(i => K('s' + i));
+const SOBRE_SEQ = [1, 2, 3, 4, 5, 6].map(i => K('sobre-s' + i));
+function ordinal(n) { if (n <= 1) return [ORD[0]]; return Array.from({length: n}, (_, i) => ORD[Math.round(i * 4 / (n - 1))]); }
+function ordinalSobre(n) { if (n <= 1) return [SOBRE_ORD[0]]; return Array.from({length: n}, (_, i) => SOBRE_ORD[Math.round(i * 4 / (n - 1))]); }
+function clase(v, vmax, k = 6) { return v <= 0 ? 0 : Math.min(k - 1, 1 + Math.floor((v / (vmax || 1)) * (k - 1) - 1e-9)); }
+function persona(x, y, w, fill) { const d = 0.44 * w; return `<circle cx="${x + w / 2}" cy="${y + d / 2}" r="${d / 2}" fill="${fill}"/>` + P(rr(x, y + 1.05 * w - 0.52 * w, w, 0.52 * w, [w / 2, w / 2, 0, 0]), fill); }
+function triangulo(cx, cy, lado, fill, arriba = true) { const h = lado * 0.86; return arriba ? poli([[cx - lado / 2, cy + h / 2], [cx + lado / 2, cy + h / 2], [cx, cy - h / 2]], fill) : poli([[cx - lado / 2, cy - h / 2], [cx + lado / 2, cy - h / 2], [cx, cy + h / 2]], fill); }
+
+/* ============================================================ datos de ejemplo (inventados) */
+function azar(semilla) { let s = semilla % 2147483647; if (s <= 0) s += 2147483646; return () => (s = s * 16807 % 2147483647, (s - 1) / 2147483646); }
+const R = azar(20261125);
+const gauss = (m, sd) => { let u = 0, v = 0; while (!u) u = R(); while (!v) v = R(); return m + sd * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+const M6 = ['may', 'jun', 'jul', 'ago', 'sep', 'oct'];
+const M12 = ['nov', 'dic', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct'];
+const FIN = [212, 298, 265, 318, 402, 618];
+const ACT = [180, 195, 210, 205, 230, 248, 262, 255, 271, 290, 305, 322];
+const CUR = [['Seguridad en el trabajo', 156], ['Atención al cliente', 131], ['Inducción corporativa 2026', 118], ['Uso de equipo de protección personal', 97], ['Ciberseguridad básica', 84], ['Manejo de extintores', 66], ['Primeros auxilios', 47], ['Ética y cumplimiento', 32]];
+const CORTOS = ['Seguridad', 'Atención', 'Inducción', 'Protección', 'Ciberseguridad', 'Extintores', 'Auxilios', 'Ética'];
+const AR = ['Producción', 'Ventas', 'Administración', 'Logística', 'Calidad'];
+const SEP = [118, 64, 41, 37, 22], OCT = [142, 59, 48, 45, 28];
+const EST = [['Completados', 742], ['En progreso', 238], ['Sin iniciar', 260]];
+const EST_CUR = [[156, 22, 30], [131, 30, 41], [118, 12, 8], [97, 40, 45], [84, 51, 60], [66, 18, 36]];
+const EMB = [['Inscritos', 1240], ['Iniciaron', 980], ['Completaron', 742], ['Certificados', 701]];
+const ADOP = [['Producción', 0.82], ['Calidad', 0.71], ['Ventas', 0.67], ['Administración', 0.59], ['Logística', 0.48]];
+const VAR = [['Seguridad en el trabajo', 38], ['Inducción corporativa', 24], ['Ciberseguridad básica', 15], ['Primeros auxilios', 9], ['Protección personal', -6], ['Atención al cliente', -12], ['Manejo de extintores', -19]];
+const SERIES_AR = [['Producción', [88, 95, 101, 99, 118, 142]], ['Ventas', [52, 55, 61, 58, 64, 59]], ['Administración', [30, 33, 35, 38, 41, 48]], ['Logística', [21, 25, 27, 30, 37, 45]]];
+const NOTAS = (() => {
+  const g = (m, sd, n, lo = 0, hi = 100) => Array.from({length: n}, () => Math.max(lo, Math.min(hi, Math.round(gauss(m, sd) / 5) * 5)));
+  return [['Seguridad', g(80, 11, 46)], ['Atención', g(84, 8, 38)], ['Inducción', Array.from({length: 40}, () => R() < 0.45 ? 80 : 100)], ['Protección', g(71, 14, 34)], ['Extintores', g(87, 7, 30)]];
+})();
+const HORAS = Array.from({length: 320}, () => Math.max(0.2, Math.min(9.5, Math.exp(gauss(0.45, 0.62)))));
+const CRESTAS = [['Seguridad en el trabajo', 1.2, 0.35], ['Atención al cliente', 2.1, 0.6], ['Inducción corporativa', 0.8, 0.2], ['Protección personal', 1.6, 0.5], ['Ciberseguridad básica', 2.8, 0.9], ['Primeros auxilios', 3.4, 0.7]].map(([n, m, s]) => [n, Array.from({length: 140}, () => Math.max(0.1, gauss(m, s)))]);
+const POR_DIA = {}; for (let d = 1; d <= 31; d++) { const dow = (3 + d - 1) % 7; POR_DIA[d] = Math.max(0, Math.round([38, 52, 55, 49, 33, 6, 3][dow] + gauss(0, 7))); }
+const ANUAL = []; { const ini = new Date(2026, 0, 1); for (let i = 0; i < 365; i++) { const f = new Date(ini.getTime() + i * 86400000); const dow = (f.getDay() + 6) % 7; const temp = 0.6 + 0.4 * Math.sin((i / 365) * Math.PI * 2 - 1); ANUAL.push(Math.max(0, Math.round(([30, 42, 44, 40, 27, 4, 2][dow]) * temp + gauss(0, 6)))); } }
+const HORAS_DIA = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'].map((d, i) => [d, Array.from({length: 13}, (_, j) => { const h = 7 + j; const p = Math.exp(-((h - 10) ** 2) / 4) * 30 + Math.exp(-((h - 15) ** 2) / 5) * 18; return Math.max(0, Math.round(p * [0.8, 1, 1, 0.95, 0.7, 0.12, 0.06][i] + gauss(0, 2))); })]);
+const COHORTES = ['may', 'jun', 'jul', 'ago', 'sep', 'oct'].map((m, i) => [m, Array.from({length: 6 - i}, (_, j) => j === 0 ? 100 : Math.max(8, Math.round(100 * Math.pow(0.72 - i * 0.01, j) + gauss(0, 3))))]);
+const DISP = CUR.map(([n, v], i) => ({n: CORTOS[i], x: [210, 180, 132, 190, 175, 98, 70, 44][i], y: [0.74, 0.73, 0.89, 0.51, 0.48, 0.67, 0.67, 0.73][i], z: [212, 188, 160, 131, 120, 74, 51, 30][i]}));
+const LIKERT = [['El curso fue claro', [3, 6, 14, 41, 36]], ['Lo puedo aplicar en mi trabajo', [4, 9, 19, 38, 30]], ['La duración fue adecuada', [9, 15, 24, 33, 19]], ['Lo recomendaría', [2, 5, 13, 37, 43]]];
+const RADAR = {ejes: ['Seguridad', 'Calidad', 'Servicio', 'Liderazgo', 'Tecnología', 'Ética'], series: [['Producción', [0.92, 0.84, 0.55, 0.61, 0.48, 0.77]], ['Ventas', [0.64, 0.58, 0.91, 0.72, 0.69, 0.81]]]};
+const BUMP = {per: M6, series: [['Seguridad', [2, 1, 1, 2, 1, 1]], ['Atención', [1, 2, 3, 1, 2, 2]], ['Inducción', [4, 4, 2, 3, 3, 3]], ['Protección', [3, 3, 4, 5, 4, 4]], ['Ciberseguridad', [5, 5, 5, 4, 5, 5]]]};
+const HITOS = [['3 ago', 'Piloto', '58 personas'], ['24 ago', 'Oleada 1: planta', '212'], ['14 sep', 'Oleada 2: oficinas', '164'], ['5 oct', 'Oleada 3: ventas', '121'], ['26 oct', 'Cierre y certificados', '']];
+const GANTT = [['Piloto', 0, 3], ['Oleada 1: planta', 3, 7], ['Oleada 2: oficinas', 6, 10], ['Oleada 3: ventas', 9, 13], ['Certificación', 12, 15]];
+const CASCADA = [['Al inicio', 1180, 'total'], ['Nuevos', 64, 'delta'], ['Reactivados', 12, 'delta'], ['Bajas', -21, 'delta'], ['Al cierre', 1235, 'total']];
+const SANKEY = {izq: [['Producción', 520], ['Ventas', 310], ['Oficinas', 410]], der: [['Completados', 742], ['En progreso', 238], ['Sin iniciar', 260]], flujos: [[0, 0, 380], [0, 1, 70], [0, 2, 70], [1, 0, 150], [1, 1, 80], [1, 2, 80], [2, 0, 212], [2, 1, 88], [2, 2, 110]]};
+
+/* ============================================================ gráficas */
+function eje_y(x0, x1, base, ph, tk, vmax, fmt = f0) {
+  let s = ''; tk.forEach((t, i) => { const y = base - t / vmax * ph; s += ln(x0, y, x1, y, K('rej'), 1); s += tx(x0 - 10, y, fmt(t), {s: 13, f: 'tinta3', a: 'end'}); });
+  return s;
+}
+function columnas(o) {
+  const et = o.et || M6, v = o.v || FIN, n = v.length, res = o.res == null ? null : (o.res + n) % n, est = o.estilo || 'normal';
+  let vmax = mx(v) || 1, tk = null; if (o.eje) { tk = ticks(vmax); vmax = tk[tk.length - 1]; }
+  const izq = tk ? mx(tk.map(t => medir(f0(t), 13))) + 16 : 0, top = 92, base = 500, x0 = X0 + izq, pw = X1 - x0, ph = base - top - 26;
+  let s = rotulo(o.rot || 'Finalizaciones por mes');
+  if (tk) s += eje_y(x0, X1, base, ph, tk.slice(1), vmax);
+  const slot = pw / n, bw = Math.min(o.ancho || 64, slot * 0.58), tintes = [K('pri'), K('osc'), K('medio'), K('o2'), K('o4'), K('suave')];
+  for (let i = 0; i < n; i++) {
+    const cx = x0 + slot * i + slot / 2, h = v[i] / vmax * ph, x = cx - bw / 2, fuerte = res === null || i === res;
+    const col = o.tintes ? tintes[i % tintes.length] : (fuerte ? K('pri') : K('gris'));
+    if (est === 'pista') s += caja(x, base - ph, bw, ph, K('pista'), [bw / 2, bw / 2, 0, 0]);
+    if (est === 'capsula') s += caja(x, base - h, bw, h, col, bw / 2);
+    else if (est === 'piruleta') s += ln(cx, base, cx, base - h, col, 3) + pto(cx, base - h, 10, col);
+    else if (est === 'tapa') s += caja(x, base - h, bw, h, col, 0) + caja(x - 5, base - h - 10, bw + 10, 5, K('tinta'), 2);
+    else s += colV(x, base, bw, h, col, Math.min(7, bw / 2));
+    if (est === 'zocalo') s += caja(x - 8, base + 6, bw + 16, 32, K('pista'), 4);
+    const modo = o.valores || 'todos';
+    if (modo === 'todos' || (modo === 'res' && i === res)) {
+      if (est === 'tapa') s += tx(cx, base - h + 24, f0(v[i]), {s: 15, n: 1, f: 'sobre-pri', a: 'middle'});
+      else s += tx(cx, base - h - (est === 'piruleta' ? 20 : est === 'pista' ? -18 : 12), f0(v[i]), {s: 15, n: fuerte, f: est === 'pista' ? 'sobre-pri' : (fuerte ? 'tinta' : 'tinta2'), a: 'middle', b: 'b'});
+    }
+    s += tx(cx, base + (est === 'zocalo' ? 22 : 20), corta(et[i], slot - 6, 14), {s: 14, f: res !== null && i === res ? 'tinta' : 'tinta2', n: res !== null && i === res, a: 'middle'});
+  }
+  if (est !== 'zocalo') s += ln(x0, base, X1, base, K('rej'), 1.2);
+  if (o.meta != null) { const y = base - o.meta / vmax * ph; s += ln(x0, y, X1, y, K('tinta'), 1.5) + tx(X1, y - 9, `Meta ${f0(o.meta)}`, {s: 13, a: 'end', b: 'b'}); }
+  if (o.promedio) { const m = sum(v) / n, y = base - m / vmax * ph; s += ln(x0, y, X1, y, K('tinta3'), 1.2) + tx(x0 + 4, y - 9, `Promedio ${f0(m)}`, {s: 13, f: 'tinta3', b: 'b'}); }
+  return s;
+}
+function columnasGrupo(o) {
+  const et = o.et || AR, series = o.series || [['Septiembre', SEP], ['Octubre', OCT]], k = series.length, n = et.length;
+  const apil = !!o.apiladas, pct = !!o.pct, top = 110, base = 500, ph = base - top - 20;
+  const totales = et.map((_, i) => sum(series.map(s => s[1][i])));
+  let vmax = apil ? (pct ? 1 : mx(totales)) : mx(series.flatMap(s => s[1])); const tk = pct ? [0, 0.25, 0.5, 0.75, 1] : ticks(vmax); vmax = tk[tk.length - 1];
+  const fmt = pct ? fp : f0, izq = mx(tk.map(t => medir(fmt(t), 13))) + 16, x0 = X0 + izq, pw = X1 - x0;
+  let s = rotulo(o.rot || 'Usuarios activos por área') + ley(X0, 64, series.map((sr, j) => [sr[0], o.colores ? o.colores[j] : SERIE[j]]));
+  s += eje_y(x0, X1, base, ph, tk.slice(1), vmax, fmt);
+  const slot = pw / n;
+  for (let i = 0; i < n; i++) {
+    const cx = x0 + slot * i + slot / 2;
+    if (apil) {
+      const bw = Math.min(64, slot * 0.55); let y = base;
+      series.forEach((sr, j) => { const val = pct ? sr[1][i] / totales[i] : sr[1][i]; const h = val / vmax * ph; const ultimo = j === k - 1; const col = o.colores ? o.colores[j] : SERIE[j];
+        s += ultimo ? colV(cx - bw / 2, y, bw, h - 2, col, 6) : caja(cx - bw / 2, y - h + 2, bw, h - 2, col, 0);
+        if (h > 24 && o.etq !== false) s += tx(cx, y - h / 2 + 1, pct ? fp(val) : f0(val), {s: 13, n: 1, c: o.sobre ? o.sobre[j] : K(j === 0 ? 'sobre-pri' : 'sobre-acc'), a: 'middle'});
+        y -= h; });
+      if (!pct) s += tx(cx, y - 10, f0(totales[i]), {s: 14, n: 1, a: 'middle', b: 'b'});
+    } else {
+      const gw = Math.min(slot * 0.66, 34 * k + 4 * (k - 1)), bw = (gw - 4 * (k - 1)) / k;
+      series.forEach((sr, j) => { const h = sr[1][i] / vmax * ph; s += colV(cx - gw / 2 + j * (bw + 4), base, bw, h, SERIE[j], 5); });
+    }
+    s += tx(cx, base + 20, corta(et[i], slot - 6, 14), {s: 14, f: 'tinta2', a: 'middle'});
+  }
+  return s + ln(x0, base, X1, base, K('rej'), 1.2);
+}
+function columnasNeg(o) {
+  const et = o.et || CORTOS.slice(0, 7), v = o.v || VAR.map(x => x[1]), n = v.length, top = 80, bot = 500;
+  const vmax = mx(v.map(Math.abs)) || 1, zero = top + (bot - top) * (mx(v) / (mx(v) - Math.min(0, mn(v)))), esc_ = (bot - top) / (mx(v) - Math.min(0, mn(v)) || 1);
+  let s = rotulo('Variación de finalizaciones frente a septiembre'), slot = (X1 - X0) / n, bw = Math.min(54, slot * 0.55);
+  v.forEach((val, i) => { const cx = X0 + slot * i + slot / 2, h = Math.abs(val) * esc_;
+    s += val >= 0 ? colV(cx - bw / 2, zero, bw, h, K('pri'), 6) : colA(cx - bw / 2, zero, bw, h, K('acc'), 6);
+    s += tx(cx, val >= 0 ? zero - h - 10 : zero + h + 20, sg(val), {s: 14, n: 1, a: 'middle', b: val >= 0 ? 'b' : 'm'});
+    s += tx(cx, val >= 0 ? zero + 18 : zero - 14, corta(et[i], slot - 4, 13), {s: 13, f: 'tinta2', a: 'middle'}); });
+  return s + ln(X0, zero, X1, zero, K('tinta3'), 1.2);
+}
+function barras(o) {
+  let filas = (o.filas || CUR.slice(0, 6)).slice(); if (o.ordenar !== false) filas.sort((a, b) => b[1] - a[1]);
+  const n = filas.length, est = o.estilo || 'pista', res = o.res == null ? null : o.res, vmax = mx(filas.map(f => f[1])) || 1;
+  const top = 72, bot = 528, fila = (bot - top) / n, colV_ = mx(filas.map(f => medir(f0(f[1]), 15, 600))) + 16;
+  let s = rotulo(o.rot || 'Cursos con más finalizaciones');
+  const arriba = est === 'arriba' || est === 'marcador' || est === 'bloque';
+  const colE = arriba ? 0 : est === 'rank' ? Math.min(mx(filas.map(f => medir(f[0], 14))) + 74, 360) : est === 'progreso' ? 0 : Math.min(mx(filas.map(f => medir(f[0], 14))) + 18, 340);
+  const x0 = X0 + colE + (est === 'bloque' ? 46 : 0), tw = X1 - x0 - colV_;
+  if (est === 'marcador') s += ley(X1 - 280, 34, [['Octubre', K('pri')], ['Septiembre', K('tinta')]], 'cuadro', 13);
+  filas.forEach(([e, v], i) => {
+    const fy = top + fila * i, t = Math.min(arriba ? 16 : 22, fila * (arriba ? 0.3 : 0.48)), by = arriba ? fy + fila - t - fila * 0.18 : fy + (fila - t) / 2;
+    const col = res === null || i === res ? K('pri') : K('gris'), l = tw * v / vmax;
+    if (arriba) s += tx(x0, by - 12, corta(e, tw, 14), {s: 14, b: 'b'});
+    else if (est === 'rank') { s += `<circle cx="${X0 + 16}" cy="${by + t / 2}" r="15" fill="${i < 3 ? K('pri') : K('pista')}"/>` + tx(X0 + 16, by + t / 2, i + 1, {s: 13, n: 1, f: i < 3 ? 'sobre-pri' : 'tinta', a: 'middle'}) + tx(X0 + 44, by + t / 2, corta(e, colE - 60, 14), {s: 14}); }
+    else if (est !== 'progreso') s += tx(x0 - 14, by + t / 2, corta(e, colE - 18, 14), {s: 14, a: 'end'});
+    if (est === 'bloque') { s += caja(X0, by - 6, 38, t + 12, K('osc'), 6) + tx(X0 + 19, by + t / 2, i + 1, {s: 14, n: 1, c: '#FFFFFF', a: 'middle'}); }
+    if (est === 'progreso') {
+      const pp = v / vmax, cxp = X0 + 26, lp = (tw - 60) * pp;
+      s += caja(cxp, by + t / 2 - 9, tw - 60, 18, K('pista'), 9) + caja(cxp, by + t / 2 - 9, Math.max(18, lp), 18, K('medio'), 9);
+      s += `<circle cx="${cxp + Math.max(18, lp) - 9}" cy="${by + t / 2}" r="15" fill="${K('pri')}" stroke="${K('fondo')}" stroke-width="3"/>`;
+      s += `<circle cx="${cxp}" cy="${by + t / 2}" r="24" fill="${K('osc')}"/>` + tx(cxp, by + t / 2, fp(pp), {s: 13, n: 1, c: '#FFFFFF', a: 'middle'});
+      s += tx(cxp + Math.max(18, lp) + 16, by + t / 2, corta(e, tw - lp - 40, 14), {s: 14, f: 'tinta2'});
+      return;
+    }
+    if (est === 'pista' || est === 'rank' || est === 'arriba' || est === 'marcador') s += barD(x0, by, tw, t, K('pista'), 6);
+    if (est === 'dentro') {
+      s += barD(x0, by, l, t, col, 5);
+      const etq = f0(v); s += medir(etq, 14, 600) + 16 < l ? tx(x0 + l - 10, by + t / 2, etq, {s: 14, n: 1, f: 'sobre-pri', a: 'end'}) : tx(x0 + l + 8, by + t / 2, etq, {s: 14, n: 1});
+      return;
+    }
+    if (est === 'bloque') { s += barD(x0, by, l, t, K('suave'), 5); s += tx(x0 + 10, by + t / 2, f0(v), {s: 13, n: 1, a: 'start'}); return; }
+    s += barD(x0, by, l, t, col, 6);
+    if (est === 'marcador' && o.prev) { const xm = x0 + tw * o.prev[i] / vmax; s += caja(xm - 2, by - 5, 4, t + 10, K('tinta'), 2); }
+    s += tx(x0 + tw + 12, by + t / 2, f0(v), {s: 15, n: 1});
+  });
+  return s;
+}
+function barrasApiladas(o) {
+  const et = o.et || CORTOS.slice(0, 6), datos = o.datos || EST_CUR, nombres = o.nombres || ['Completados', 'En progreso', 'Sin iniciar'], pct = !!o.pct, k = nombres.length;
+  const cols = ordinal(k), sob = ordinalSobre(k), tot = datos.map(sum), vmax = pct ? 1 : mx(tot), top = 92, bot = 528, n = et.length, fila = (bot - top) / n;
+  const colE = mx(et.map(e => medir(e, 14))) + 18, colV_ = pct ? 0 : 60, x0 = X0 + colE, tw = X1 - x0 - colV_;
+  let s = rotulo(pct ? 'Estado de las inscripciones por curso (%)' : 'Estado de las inscripciones por curso') + ley(X0, 62, nombres.map((nm, j) => [nm, cols[j]]));
+  datos.forEach((fila_, i) => { const by = top + fila * i + fila * 0.22, t = Math.min(30, fila * 0.56); let xx = x0;
+    s += tx(x0 - 14, by + t / 2, corta(et[i], colE - 18, 14), {s: 14, a: 'end'});
+    fila_.forEach((v, j) => { const val = pct ? v / tot[i] : v, l = tw * val / vmax - (j < k - 1 ? 2 : 0); if (l <= 0) return;
+      s += j === k - 1 || (fila_.slice(j + 1).every(z => !z)) ? barD(xx, by, l, t, cols[j], 6) : caja(xx, by, l, t, cols[j], 0);
+      const etq = pct ? fp(val) : f0(v); if (medir(etq, 13, 600) + 14 < l) s += tx(xx + 8, by + t / 2, etq, {s: 13, n: 1, c: sob[j]});
+      xx += l + 2; });
+    if (!pct) s += tx(x0 + tw * tot[i] / vmax + 12, by + t / 2, f0(tot[i]), {s: 14, n: 1}); });
+  return s;
+}
+function divergentes(o) {
+  const filas = (o.filas || VAR).slice().sort((a, b) => b[1] - a[1]), n = filas.length, top = 70, bot = 528, fila = (bot - top) / n;
+  const colE = mx(filas.map(f => medir(f[0], 14))) + 18, x0 = X0 + colE, pw = X1 - x0, pos = mx(filas.map(f => Math.max(0, f[1]))), neg = mx(filas.map(f => Math.max(0, -f[1])));
+  const zero = x0 + 60 + (pw - 120) * neg / (pos + neg || 1), esc_ = (pw - 120) / (pos + neg || 1);
+  let s = rotulo('Cambio en finalizaciones por curso, octubre frente a septiembre');
+  filas.forEach(([e, v], i) => { const cy = top + fila * i + fila / 2, t = Math.min(24, fila * 0.5), l = Math.abs(v) * esc_;
+    s += tx(X0 + colE - 14, cy, corta(e, colE - 18, 14), {s: 14, a: 'end'});
+    s += v >= 0 ? barD(zero, cy - t / 2, l, t, K('pri'), 6) + tx(zero + l + 8, cy, sg(v), {s: 14, n: 1}) : barI(zero, cy - t / 2, l, t, K('acc'), 6) + tx(zero - l - 8, cy, sg(v), {s: 14, n: 1, a: 'end'}); });
+  return s + ln(zero, top - 6, zero, bot, K('tinta3'), 1.2);
+}
+function espejo(o) {
+  const et = o.et || AR, a = o.a || [96, 58, 44, 40, 25], b = o.b || [74, 41, 32, 27, 19], nombres = o.nombres || ['Inscritos', 'Completaron'], n = et.length;
+  const top = 92, bot = 528, fila = (bot - top) / n, cw = 150, cx = (X0 + X1) / 2, lw = (X1 - X0 - cw) / 2 - 60, vmax = mx([...a, ...b]) || 1;
+  let s = rotulo('Inscritos y personas que completaron, por área') + tx(cx - cw / 2 - 10, 66, nombres[0], {s: 14, f: 'tinta2', a: 'end'}) + tx(cx + cw / 2 + 10, 66, nombres[1], {s: 14, f: 'tinta2'});
+  et.forEach((e, i) => { const cy = top + fila * i + fila / 2, t = Math.min(28, fila * 0.55), la = lw * a[i] / vmax, lb = lw * b[i] / vmax;
+    s += tx(cx, cy, e, {s: 14, a: 'middle'});
+    s += barI(cx - cw / 2, cy - t / 2, la, t, K('acc'), 6) + tx(cx - cw / 2 - la - 8, cy, f0(a[i]), {s: 14, n: 1, a: 'end'});
+    s += barD(cx + cw / 2, cy - t / 2, lb, t, K('pri'), 6) + tx(cx + cw / 2 + lb + 8, cy, f0(b[i]), {s: 14, n: 1}); });
+  return s;
+}
+function bala(o) {
+  const filas = o.filas || ADOP, meta = o.meta || 0.75, n = filas.length, top = 92, bot = 528, fila = (bot - top) / n;
+  const colE = mx(filas.map(f => medir(f[0], 14))) + 18, x0 = X0 + colE, tw = X1 - x0 - 70;
+  let s = rotulo('Adopción por área contra la meta del 75%') + ley(X0, 62, [['Adopción', K('pri')], ['Meta', K('tinta')]]);
+  filas.forEach(([e, v], i) => { const cy = top + fila * i + fila / 2;
+    s += tx(x0 - 14, cy, e, {s: 14, a: 'end'});
+    s += caja(x0, cy - 17, tw, 34, K('s1'), 4) + caja(x0, cy - 17, tw * 0.75, 34, K('s2'), [4, 0, 0, 4]) + caja(x0, cy - 17, tw * 0.5, 34, K('s3'), [4, 0, 0, 4]);
+    s += barD(x0, cy - 7, tw * v, 14, K('osc'), 4) + caja(x0 + tw * meta - 2, cy - 22, 4, 44, K('tinta'), 2);
+    s += tx(x0 + tw + 14, cy, fp(v), {s: 15, n: 1}); });
+  return s;
+}
+function progresoVertical(o) {
+  const filas = o.filas || ADOP, n = filas.length, top = 110, base = 470, slot = (X1 - X0) / n, bw = 26;
+  let s = rotulo('Adopción por área');
+  filas.forEach(([e, v], i) => { const cx = X0 + slot * i + slot / 2, h = (base - top) * v;
+    s += caja(cx - bw / 2, top, bw, base - top, K('pista'), bw / 2) + caja(cx - bw / 2, base - h, bw, h, K('pri'), bw / 2);
+    s += tx(cx, top - 14, fp(v), {s: 18, n: 1, a: 'middle', b: 'b'}) + tx(cx, base + 24, e, {s: 14, f: 'tinta2', a: 'middle'}); });
+  return s;
+}
+function lineas(o) {
+  const et = o.et || M12, series = o.series || [['Activos', ACT]], k = series.length, res = o.res == null ? null : o.res;
+  const todos = series.flatMap(x => x[1]), vmin = o.min != null ? o.min : 0; let vmax = mx(todos); if (o.banda) vmax = mx(o.banda[1]);
+  const tk = ticks(vmax - vmin).map(t => t + vmin); vmax = tk[tk.length - 1];
+  const izq = mx(tk.map(t => medir(f0(t), 13))) + 16, der = k > 1 ? 120 : 70, top = k > 1 ? 100 : 80, base = 495, x0 = X0 + izq, x1 = X1 - der, pw = x1 - x0, ph = base - top, n = et.length;
+  const X = i => x0 + (n > 1 ? pw * i / (n - 1) : pw / 2), Y = v => base - (v - vmin) / (vmax - vmin || 1) * ph;
+  let s = rotulo(o.rot || 'Usuarios activos por mes');
+  if (k > 1) s += ley(X0, 64, series.map((sr, j) => [sr[0], res === null ? SERIE[j] : (j === res ? K('pri') : K('gris'))]), 'linea');
+  tk.forEach(t => { s += ln(x0, Y(t), x1, Y(t), K('rej'), 1) + tx(x0 - 10, Y(t), f0(t), {s: 13, f: 'tinta3', a: 'end'}); });
+  const paso = Math.max(1, Math.ceil(n / Math.floor(pw / 62))); const vis = []; for (let i = 0; i < n; i += paso) vis.push(i); if (vis[vis.length - 1] !== n - 1) { if (n - 1 - vis[vis.length - 1] < paso * 0.75) vis[vis.length - 1] = n - 1; else vis.push(n - 1); }
+  vis.forEach(i => { s += tx(X(i), base + 22, et[i], {s: 14, f: 'tinta2', a: 'middle'}); });
+  if (o.banda) { const [lo, hi] = o.banda; const arr = [...hi.map((v, i) => [X(i), Y(v)]), ...lo.map((v, i) => [X(i), Y(v)]).reverse()]; s += poli(arr, K('suave'), ' opacity="0.7"'); }
+  if (o.meta != null) s += ln(x0, Y(o.meta), x1, Y(o.meta), K('tinta'), 1.5) + tx(x1, Y(o.meta) - 9, `Meta ${f0(o.meta)}`, {s: 13, a: 'end', b: 'b'});
+  const orden = series.map((_, j) => j); if (res !== null) { orden.splice(orden.indexOf(res), 1); orden.push(res); }
+  const finales = [];
+  orden.forEach(j => {
+    const [nombre, vals] = series[j]; const col = res === null ? (k > 1 ? SERIE[j] : K('pri')) : (j === res ? K('pri') : K('gris'));
+    const xs = vals.map((_, i) => X(i)), ys = vals.map(Y);
+    let p = o.escalon ? xs.flatMap((x, i) => i ? [[x, ys[i - 1]], [x, ys[i]]] : [[x, ys[i]]]) : (o.suave !== false && vals.length > 2 ? suave(xs, ys) : xs.map((x, i) => [x, ys[i]]));
+    if (o.area && k === 1) { const g = uid(); s += `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity="0.24"/><stop offset="1" stop-color="${col}" stop-opacity="0.02"/></linearGradient></defs>`; s += poli([[p[0][0], base], ...p, [p[p.length - 1][0], base]], `url(#${g})`); }
+    if (o.negativo != null) { const yb = Y(o.negativo), cid = uid(), cid2 = uid(); s += `<defs><clipPath id="${cid}"><rect x="0" y="0" width="1000" height="${yb}"/></clipPath><clipPath id="${cid2}"><rect x="0" y="${yb}" width="1000" height="560"/></clipPath></defs>`;
+      const area = poli([[p[0][0], yb], ...p, [p[p.length - 1][0], yb]], K('pri'), ` opacity="0.22" clip-path="url(#${cid})"`) + poli([[p[0][0], yb], ...p, [p[p.length - 1][0], yb]], K('acc'), ` opacity="0.25" clip-path="url(#${cid2})"`);
+      s += area + ln(x0, yb, x1, yb, K('tinta3'), 1.2); }
+    if (o.tramo) { const corte = (n - 1 - o.tramo) * (o.suave !== false ? 10 : 1); s += linea(p.slice(0, corte + 1), K('gris'), 2.5) + linea(p.slice(corte), K('pri'), 3); }
+    else s += linea(p, col, res !== null && j !== res ? 2 : 2.75);
+    if (o.marcadores === 'todos') vals.forEach((v, i) => { s += pto(X(i), Y(v), 6, col); });
+    if (o.etiquetas === 'todos') vals.forEach((v, i) => { s += tx(X(i), Y(v) - 14, f0(v), {s: 13, f: 'tinta2', a: 'middle', b: 'b'}); });
+    if (o.marcadores !== 'no') s += pto(xs[xs.length - 1], ys[ys.length - 1], 7, col);
+    finales.push([ys[ys.length - 1], k > 1 ? `${f0(vals[vals.length - 1])} ${nombre}` : f0(vals[vals.length - 1]), j === res || res === null]);
+  });
+  if (o.etiquetas !== 'todos') { const yy = finales.map(f => f[0]), sep = yy.map((y, i) => y); const orden2 = yy.map((y, i) => i).sort((a, b) => yy[a] - yy[b]); for (let q = 1; q < orden2.length; q++) { const a = orden2[q - 1], b = orden2[q]; if (sep[b] - sep[a] < 20) sep[b] = sep[a] + 20; }
+    finales.forEach((f, i) => { s += tx(x1 + 14, sep[i], f[1], {s: 14, n: f[2] ? 1 : 0, f: f[2] ? 'tinta' : 'tinta3'}); }); }
+  if (o.anot) { const i = o.anot.i, v = series[0][1][i], ax = X(i), ay = Y(v); s += pto(ax, ay, 6, K('pri')) + linea([[ax, ay - 10], [ax - 40, ay - 64]], K('tinta3'), 1.2) + tx(ax - 46, ay - 72, o.anot.t, {s: 13, f: 'tinta2', a: 'end', b: 'b'}); }
+  return s;
+}
+function areaApilada(o) {
+  const et = o.et || M6, series = o.series || SERIES_AR, k = series.length, n = et.length, pct = !!o.pct, cols = o.colores || SERIE;
+  const tot = et.map((_, i) => sum(series.map(s => s[1][i]))), acum = []; let prev = et.map(() => 0);
+  series.forEach(s => { const sig = s[1].map((v, i) => prev[i] + (pct ? v / tot[i] : v)); acum.push([prev, sig]); prev = sig; });
+  let vmax = pct ? 1 : mx(prev); const tk = pct ? [0, 0.25, 0.5, 0.75, 1] : ticks(vmax); vmax = tk[tk.length - 1]; const fmt = pct ? fp : f0;
+  const izq = mx(tk.map(t => medir(fmt(t), 13))) + 16, der = 140, top = 70, base = 495, x0 = X0 + izq, x1 = X1 - der, pw = x1 - x0, ph = base - top;
+  const X = i => x0 + pw * i / (n - 1), Y = v => base - v / vmax * ph;
+  let s = rotulo(pct ? 'Composición de los usuarios activos por área' : 'Usuarios activos por área');
+  tk.forEach(t => { s += ln(x0, Y(t), x1, Y(t), K('rej'), 1) + tx(x0 - 10, Y(t), fmt(t), {s: 13, f: 'tinta3', a: 'end'}); });
+  acum.forEach(([lo, hi], j) => { const sup = suave(hi.map((_, i) => X(i)), hi.map(Y)), inf = suave(lo.map((_, i) => X(i)), lo.map(Y)).reverse(); s += poli([...sup, ...inf], cols[j]) + linea(sup, K('fondo'), 1.5);
+    const mid = (Y(lo[n - 1]) + Y(hi[n - 1])) / 2; if (Y(lo[n - 1]) - Y(hi[n - 1]) > 18) s += tx(x1 + 12, mid, series[j][0], {s: 13, f: 'tinta2'}); });
+  et.forEach((e, i) => { s += tx(X(i), base + 22, e, {s: 14, f: 'tinta2', a: 'middle'}); });
+  return s;
+}
+function multiples(o) {
+  const series = o.series || [...SERIES_AR, ['Calidad', [14, 16, 19, 18, 24, 28]], ['Soporte', [9, 8, 11, 10, 12, 15]]], et = o.et || M6, cols = 3, filas = Math.ceil(series.length / cols);
+  const gx = 30, gy = 34, pw = (X1 - X0 - gx * (cols - 1)) / cols, top = 60, ph = (520 - top - gy * (filas - 1)) / filas, vmax = mx(series.flatMap(s => s[1])) || 1;
+  let s = rotulo('Usuarios activos por área, mayo a octubre');
+  series.forEach(([nombre, vals], idx) => { const cx = X0 + (idx % cols) * (pw + gx), cy = top + Math.floor(idx / cols) * (ph + gy), b = cy + ph - 6, h = ph - 44;
+    const X = i => cx + (pw - 50) * i / (vals.length - 1), Y = v => b - v / vmax * h;
+    s += tx(cx, cy + 10, nombre, {s: 14, n: 1});
+    series.forEach(([_, otros], j) => { if (j !== idx) s += linea(otros.map((v, i) => [X(i), Y(v)]), K('rej'), 1.5); });
+    s += ln(cx, b, cx + pw - 50, b, K('rej'), 1) + linea(vals.map((v, i) => [X(i), Y(v)]), K('pri'), 2.75) + pto(X(vals.length - 1), Y(vals[vals.length - 1]), 5.5, K('pri'));
+    s += tx(X(vals.length - 1) + 10, Y(vals[vals.length - 1]), f0(vals[vals.length - 1]), {s: 13, n: 1}); });
+  return s;
+}
+function pendiente(o) {
+  const et = o.et || AR, a = o.a || SEP, b = o.b || OCT, nombres = o.nombres || ['Septiembre', 'Octubre'], res = o.res == null ? null : o.res;
+  const top = 92, bot = 515, xa = 330, xb = 670, vmax = mx([...a, ...b]), vmin = mn([...a, ...b]), Y = v => bot - (v - vmin) / (vmax - vmin || 1) * (bot - top);
+  let s = rotulo('Usuarios activos por área') + tx(xa, 62, nombres[0], {s: 14, f: 'tinta2', a: 'middle'}) + tx(xb, 62, nombres[1], {s: 14, f: 'tinta2', a: 'middle'}) + ln(xa, top - 12, xa, bot + 12, K('rej'), 1.2) + ln(xb, top - 12, xb, bot + 12, K('rej'), 1.2);
+  const la = sep2(a.map(Y)), lb = sep2(b.map(Y));
+  et.forEach((e, i) => { const sube = b[i] >= a[i], fuerte = res === null ? true : i === res, col = res === null ? (sube ? K('pri') : K('acc')) : (fuerte ? K('pri') : K('gris'));
+    s += linea([[xa, Y(a[i])], [xb, Y(b[i])]], col, fuerte ? 2.75 : 2) + pto(xa, Y(a[i]), 6.5, col) + pto(xb, Y(b[i]), 6.5, col);
+    s += tx(xa - 16, la[i], `${e}  ${f0(a[i])}`, {s: 14, a: 'end', f: fuerte ? 'tinta' : 'tinta3'}) + tx(xb + 16, lb[i], `${f0(b[i])}  ${e}`, {s: 14, n: fuerte ? 1 : 0, f: fuerte ? 'tinta' : 'tinta3'}); });
+  return s;
+}
+function sep2(ys, gap = 21) { const idx = ys.map((y, i) => i).sort((p, q) => ys[p] - ys[q]); const out = ys.slice(); for (let r = 0; r < 40; r++) { let mov = false; for (let q = 1; q < idx.length; q++) { const p1 = idx[q - 1], p2 = idx[q]; if (out[p2] - out[p1] < gap) { const f = (gap - (out[p2] - out[p1])) / 2; out[p1] -= f; out[p2] += f; mov = true; } } if (!mov) break; } return out; }
+function bump(o) {
+  const {per, series} = o.d || BUMP, n = per.length, k = series.length, res = o.res == null ? 0 : o.res, top = 92, bot = 500, x0 = 190, x1 = 820;
+  const X = i => x0 + (x1 - x0) * i / (n - 1), Y = r => top + (bot - top) * (r - 1) / (k - 1);
+  let s = rotulo('Posición de cada curso en el ranking de finalizaciones');
+  per.forEach((p, i) => { s += tx(X(i), bot + 36, p, {s: 14, f: 'tinta2', a: 'middle'}); });
+  const orden = series.map((_, j) => j).filter(j => j !== res).concat([res]);
+  orden.forEach(j => { const [nombre, rk] = series[j], col = j === res ? K('pri') : K('gris'), p = [];
+    for (let i = 0; i < n - 1; i++) for (let t = 0; t <= 12; t++) { const u = t / 12, e = u * u * (3 - 2 * u); p.push([X(i) + (X(i + 1) - X(i)) * u, Y(rk[i]) + (Y(rk[i + 1]) - Y(rk[i])) * e]); }
+    s += linea(p, col, j === res ? 5 : 3.5);
+    rk.forEach((r, i) => { s += `<circle cx="${X(i)}" cy="${Y(r)}" r="${j === res ? 15 : 12}" fill="${col}" stroke="${K('fondo')}" stroke-width="2.5"/>` + tx(X(i), Y(r), r, {s: 12, n: 1, c: j === res ? '#FFFFFF' : 'var(--k-tinta)', a: 'middle'}); });
+    s += tx(x0 - 26, Y(rk[0]), nombre, {s: 14, a: 'end', n: j === res ? 1 : 0, f: j === res ? 'tinta' : 'tinta2'}) + tx(x1 + 26, Y(rk[n - 1]), nombre, {s: 14, n: j === res ? 1 : 0, f: j === res ? 'tinta' : 'tinta2'}); });
+  return s;
+}
+function lineaTiempo(o) {
+  const h = o.hitos || HITOS, n = h.length, actual = o.actual == null ? 3 : o.actual, cy = 290, paso = (X1 - X0) / n;
+  let s = rotulo('Despliegue del programa por oleadas') + ln(X0 + paso / 2, cy, X1 - paso / 2, cy, K('rej'), 3) + ln(X0 + paso / 2, cy, X0 + paso * (actual + 0.5), cy, K('medio'), 3);
+  h.forEach(([f, t, c], i) => { const hx = X0 + paso * (i + 0.5), arriba = i % 2 === 0, col = i < actual ? K('medio') : i === actual ? K('pri') : K('gris');
+    if (i === actual) s += `<circle cx="${hx}" cy="${cy}" r="22" fill="${K('pista')}"/>`;
+    s += pto(hx, cy, 10, col);
+    const y0 = arriba ? cy - 112 : cy + 42, tinta = i <= actual ? 'tinta' : 'tinta3';
+    s += tx(hx, y0, f, {s: 13, f: 'tinta2', a: 'middle', b: 't'}) + tx(hx, y0 + 22, corta(t, paso * 1.6, 15), {s: 15, n: i === actual, f: tinta, a: 'middle', b: 't'});
+    if (c) s += tx(hx, y0 + 46, c, {s: 15, n: 1, f: tinta, a: 'middle', b: 't'}); });
+  return s;
+}
+function lineaTiempoV(o) {
+  const h = o.hitos || HITOS, n = h.length, x = 260, top = 90, bot = 500, paso = (bot - top) / (n - 1);
+  let s = rotulo('Hitos del lanzamiento') + ln(x, top, x, bot, K('rej'), 3);
+  s += caja(x - 52, top - 44, 104, 28, K('osc'), 4) + tx(x, top - 30, 'Inicio', {s: 13, n: 1, c: '#FFFFFF', a: 'middle'});
+  h.forEach(([f, t, c], i) => { const y = top + paso * i; s += pto(x, y, 9, i <= 3 ? K('pri') : K('gris')) + tx(x - 24, y, f, {s: 14, f: 'tinta2', a: 'end'});
+    s += P(rr(x + 30, y - 17, 420, 34, [0, 6, 6, 0]), i <= 3 ? K('pri') : K('pista')) + poli([[x + 18, y], [x + 30, y - 17], [x + 30, y + 17]], i <= 3 ? K('pri') : K('pista'));
+    s += tx(x + 44, y, t, {s: 15, n: 1, c: i <= 3 ? 'var(--k-sobre-pri)' : 'var(--k-tinta)'}); if (c) s += tx(x + 470, y, c, {s: 15, n: 1}); });
+  return s;
+}
+function anillosTiempo(o) {
+  const d = [['2021', 0.55], ['2022', 0.45], ['2023', 0.35], ['2024', 0.75], ['2025', 0.72], ['2026', 0.81]], n = d.length, cy = 300, paso = (X1 - X0) / n;
+  let s = rotulo('Tasa de finalización anual') + ln(X0 + 20, cy, X1 - 20, cy, K('rej'), 2);
+  d.forEach(([a, v], i) => { const cx = X0 + paso * (i + 0.5), arriba = i % 2 === 0, ry = arriba ? cy - 90 : cy + 90;
+    s += ln(cx, cy, cx, ry + (arriba ? 44 : -44), K('rej'), 2) + pto(cx, cy, 6, K('medio'), false);
+    s += `<circle cx="${cx}" cy="${ry}" r="44" fill="${K('pista')}"/>` + arco(cx, ry, 36, 270, 270 + 360 * v, i === n - 1 ? K('pri') : K('medio'), 8) + tx(cx, ry, fp(v), {s: 16, n: 1, a: 'middle'});
+    s += tx(cx, arriba ? cy + 26 : cy - 26, a, {s: 14, f: 'tinta2', a: 'middle'}); });
+  return s;
+}
+function calendario(o) {
+  const anio = 2026, mes = 10, primero = (new Date(anio, mes - 1, 1).getDay() + 6) % 7, dias = new Date(anio, mes, 0).getDate(), sem = Math.ceil((primero + dias) / 7);
+  const x0 = o.ancho ? 300 : 230, w = o.ancho || 540, cw = w / 7, top = 82, ch = (470 - top) / sem, vmax = mx(Object.values(POR_DIA));
+  let s = rotulo('Ingresos por día, octubre de 2026');
+  ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach((d, j) => { s += tx(x0 + cw * j + cw / 2, top - 14, d, {s: 14, f: 'tinta2', a: 'middle'}); });
+  for (let d = 1; d <= dias; d++) { const p = primero + d - 1, fx = p % 7, fy = Math.floor(p / 7), k = clase(POR_DIA[d], vmax, 6);
+    s += caja(x0 + cw * fx + 3, top + ch * fy + 3, cw - 6, ch - 6, SEQ[k], 7) + tx(x0 + cw * fx + 12, top + ch * fy + 18, d, {s: 12, c: SOBRE_SEQ[k]});
+    if (o.valores) s += tx(x0 + cw * fx + cw / 2, top + ch * fy + ch / 2 + 6, POR_DIA[d], {s: 15, n: 1, c: SOBRE_SEQ[k], a: 'middle'}); }
+  return s + escala(x0, 512);
+}
+function escala(x, y) { let s = tx(x, y, 'Menos', {s: 12, f: 'tinta3'}), xx = x + medir('Menos', 12) + 10; SEQ.forEach(c => { s += caja(xx, y - 8, 18, 16, c, 3); xx += 22; }); return s + tx(xx + 6, y, 'Más', {s: 12, f: 'tinta3'}); }
+function calAnual(o) {
+  const ini = new Date(2026, 0, 1), off = (ini.getDay() + 6) % 7, semanas = Math.ceil((365 + off) / 7), x0 = 92, cw = (X1 - x0) / semanas, top = 150, vmax = mx(ANUAL);
+  let s = rotulo('Ingresos por día durante 2026');
+  ['L', '', 'M', '', 'V', '', 'D'].forEach((d, j) => { if (d) s += tx(x0 - 12, top + cw * j + cw / 2, d, {s: 12, f: 'tinta3', a: 'end'}); });
+  const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  ANUAL.forEach((v, i) => { const p = i + off, fx = Math.floor(p / 7), fy = p % 7, k = clase(v, vmax, 6); s += caja(x0 + fx * cw + 1.5, top + fy * cw + 1.5, cw - 3, cw - 3, SEQ[k], 2.5);
+    const f = new Date(ini.getTime() + i * 86400000); if (f.getDate() === 1) s += tx(x0 + fx * cw, top - 14, meses[f.getMonth()], {s: 12, f: 'tinta2'}); });
+  return s + escala(x0, top + cw * 7 + 40);
+}
+function anillo(o) {
+  const v = o.v == null ? 0.68 : o.v, est = o.estilo || 'grueso', cx = 500, cy = 300, r = est === 'fino' ? 150 : 140, g = est === 'grueso' ? 34 : est === 'fino' ? 12 : 22;
+  let s = rotulo(o.rot || 'Adopción de octubre');
+  if (est === 'disco') s += `<circle cx="${cx}" cy="${cy}" r="${r + 24}" fill="${K('pista')}"/><circle cx="${cx}" cy="${cy}" r="${r - 26}" fill="${K('fondo')}"/>`;
+  else s += arco(cx, cy, r, 0, 360, K('pista'), g);
+  s += arco(cx, cy, r, 270, 270 + 360 * v, K('pri'), g, est === 'plano' ? 'butt' : 'round');
+  s += tx(cx, cy - 8, fp(v), {s: 72, n: 1, a: 'middle'}) + tx(cx, cy + 48, o.etq || 'de los usuarios entró', {s: 17, f: 'tinta2', a: 'middle'});
+  return s;
+}
+function medidor(o) {
+  const v = o.v == null ? 0.74 : o.v, barr = o.barrido || 240, cx = 500, cy = o.barrido === 180 ? 380 : 315, r = 190, g = 30, ini = 90 + (360 - barr) / 2;
+  let s = rotulo('Inscripciones terminadas');
+  if (o.bandas) { [[0, 0.5, K('s2')], [0.5, 0.75, K('s3')], [0.75, 1, K('s4')]].forEach(([a, b, c]) => { s += arco(cx, cy, r, ini + barr * a + 1, ini + barr * b - 1, c, g, 'butt'); }); }
+  else s += arco(cx, cy, r, ini, ini + barr, K('pista'), g);
+  if (!o.aguja) s += arco(cx, cy, r, ini, ini + barr * v, o.bandas ? K('osc') : K('pri'), o.bandas ? 10 : g);
+  if (o.ticks) for (let t = 0; t <= 10; t++) { const a = (ini + barr * t / 10) * Math.PI / 180, r1 = r - g / 2 - 10, r2 = r1 - (t % 5 ? 10 : 18); s += ln(cx + r1 * Math.cos(a), cy + r1 * Math.sin(a), cx + r2 * Math.cos(a), cy + r2 * Math.sin(a), K('tinta3'), t % 5 ? 1.5 : 2.5); if (t % 5 === 0) s += tx(cx + (r2 - 22) * Math.cos(a), cy + (r2 - 22) * Math.sin(a), t * 10 + '%', {s: 13, f: 'tinta3', a: 'middle'}); }
+  if (o.aguja) { const a = (ini + barr * v) * Math.PI / 180; s += arco(cx, cy, r, ini, ini + barr * v, K('pri'), g); s += linea([[cx - 8 * Math.sin(a), cy + 8 * Math.cos(a)], [cx + (r - 40) * Math.cos(a), cy + (r - 40) * Math.sin(a)], [cx + 8 * Math.sin(a), cy - 8 * Math.cos(a)]], K('tinta'), 2) + poli([[cx - 8 * Math.sin(a), cy + 8 * Math.cos(a)], [cx + (r - 40) * Math.cos(a), cy + (r - 40) * Math.sin(a)], [cx + 8 * Math.sin(a), cy - 8 * Math.cos(a)]], K('tinta')) + `<circle cx="${cx}" cy="${cy}" r="14" fill="${K('tinta')}"/>`; }
+  const ty = o.aguja ? cy + 80 : cy - 10;
+  s += tx(cx, ty, fp(v), {s: o.aguja ? 48 : 68, n: 1, a: 'middle'}) + tx(cx, ty + (o.aguja ? 40 : 52), 'de los inscritos terminó', {s: 16, f: 'tinta2', a: 'middle'});
+  if (!o.ticks) { const p = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180) + 38]; const [ax, ay] = p(ini), [bx, by] = p(ini + barr); s += tx(ax, ay, '0%', {s: 13, f: 'tinta3', a: 'middle'}) + tx(bx, by, '100%', {s: 13, f: 'tinta3', a: 'middle'}); }
+  return s;
+}
+function dona(o) {
+  const partes = o.partes || EST, est = o.estilo || 'redondeada', tot = sum(partes.map(p => p[1])), cols = o.colores || ordinal(partes.length);
+  const media = est === 'media', cx = media ? 500 : 320, cy = media ? 400 : 300, r = media ? 230 : 160, g = est === 'fina' ? 16 : est === 'pastel' ? 0 : 40;
+  let s = rotulo(o.rot || 'Estado de las inscripciones'), ang = media ? 180 : 270; const barrTot = media ? 180 : 360, hueco = est === 'pastel' ? 0 : 2.6, cap = est === 'redondeada' ? (g / 2) / r * 180 / Math.PI : 0;
+  partes.forEach(([nm, v], i) => { const b = barrTot * v / tot;
+    if (est === 'pastel') s += sector(cx, cy, 0, r, ang, ang + b, cols[i]) + arco(cx, cy, r / 2, ang, ang, K('fondo'), 0);
+    else if (est === 'redondeada' && b - hueco > 2 * cap + 1) s += arco(cx, cy, r, ang + hueco / 2 + cap, ang + b - hueco / 2 - cap, cols[i], g, 'round');
+    else s += arco(cx, cy, r, ang + hueco / 2, ang + b - hueco / 2, cols[i], g, 'butt');
+    if (est === 'guias') { const am = (ang + b / 2) * Math.PI / 180, x1 = cx + (r + 30) * Math.cos(am), y1 = cy + (r + 30) * Math.sin(am), der = Math.cos(am) >= 0, x2 = x1 + (der ? 60 : -60);
+      s += linea([[cx + (r + g / 2 + 4) * Math.cos(am), cy + (r + g / 2 + 4) * Math.sin(am)], [x1, y1], [x2, y1]], K('tinta3'), 1.2) + tx(x2 + (der ? 8 : -8), y1 - 9, nm, {s: 14, f: 'tinta2', a: der ? 'start' : 'end'}) + tx(x2 + (der ? 8 : -8), y1 + 11, `${f0(v)} · ${fp(v / tot)}`, {s: 14, n: 1, a: der ? 'start' : 'end'}); }
+    ang += b; });
+  if (est === 'pastel') { let a2 = 270; partes.forEach(([nm, v], i) => { const b = 360 * v / tot, am = (a2 + b / 2) * Math.PI / 180; s += tx(cx + r * 0.62 * Math.cos(am), cy + r * 0.62 * Math.sin(am), fp(v / tot), {s: 16, n: 1, c: ordinalSobre(partes.length)[i], a: 'middle'}); a2 += b; }); }
+  if (est !== 'pastel' && est !== 'guias') s += tx(cx, cy - (media ? 34 : 12), f0(tot), {s: media ? 56 : 52, n: 1, a: 'middle'}) + tx(cx, cy + (media ? 10 : 34), 'inscripciones', {s: 16, f: 'tinta2', a: 'middle'});
+  if (est === 'guias') s += tx(cx, cy, f0(tot), {s: 36, n: 1, a: 'middle'});
+  if (est !== 'guias') { const lx = media ? 250 : 600, ly = media ? 470 : 230; partes.forEach(([nm, v], i) => { const yy = media ? ly : ly + i * 48, xx = media ? lx + i * 190 : lx;
+    s += caja(xx, yy - 7, 14, 14, cols[i], 3) + tx(xx + 24, yy, nm, {s: 15}); if (!media) s += tx(xx + 260, yy, f0(v), {s: 15, n: 1, a: 'end'}) + tx(xx + 320, yy, fp(v / tot), {s: 14, f: 'tinta2', a: 'end'}); else s += tx(xx + 24 + medir(nm, 15) + 8, yy, fp(v / tot), {s: 14, n: 1}); }); }
+  return s;
+}
+function miniDonas(o) {
+  const d = o.d || [['Adopción', 0.68], ['Finalización', 0.74], ['Certificación', 0.57]], n = d.length, paso = (X1 - X0) / n;
+  let s = rotulo('Indicadores de octubre');
+  d.forEach(([nm, v], i) => { const cx = X0 + paso * (i + 0.5), cy = 290, r = 105; s += sector(cx, cy, r - 40, r, 0, 360, K('pista')) + sector(cx, cy, r - 40, r, 270, 270 + 360 * v, K('pri'));
+    s += tx(cx, cy, fp(v), {s: 34, n: 1, a: 'middle'}) + tx(cx, cy + r + 36, nm, {s: 16, f: 'tinta2', a: 'middle'}); });
+  return s;
+}
+function anillosConc(o) {
+  const d = o.d || [['Completaron', 0.6], ['En progreso', 0.19], ['Sin iniciar', 0.21]], cx = 340, cy = 300;
+  let s = rotulo('Estado de las inscripciones');
+  d.forEach(([nm, v], i) => { const r = 200 - i * 46; s += arco(cx, cy, r, 0, 360, K('pista'), 18) + arco(cx, cy, r, 270, 270 + 360 * v, ORD[i * 2], 18);
+    s += caja(600, 200 + i * 60 - 14, 120, 28, K('pista'), 14) + tx(660, 200 + i * 60, fp(v), {s: 15, n: 1, a: 'middle'}) + tx(736, 200 + i * 60, nm, {s: 16}) + pto(588, 200 + i * 60, 0, 'none', false) + caja(574, 200 + i * 60 - 6, 12, 12, ORD[i * 2], 6); });
+  return s;
+}
+function radiales(o) {
+  const d = o.d || ADOP.slice(0, 4), n = d.length, cx = 560, cy = 300, rExt = 220, rInt = 55, paso = (rExt - rInt) / n, g = paso * 0.62;
+  let s = rotulo('Adopción por área');
+  d.forEach(([nm, v], i) => { const r = rExt - paso * i - g / 2; s += arco(cx, cy, r, 270, 540, K('pista'), g) + arco(cx, cy, r, 270, 270 + 270 * v, i === 0 ? K('pri') : ORD[Math.min(4, i)], g);
+    s += tx(cx - g / 2 - 12, cy - r, fp(v), {s: 15, n: 1, a: 'end'}) + tx(cx - g / 2 - 60, cy - r, nm, {s: 15, f: 'tinta2', a: 'end'}); });
+  return s;
+}
+function segmentada(o) {
+  const partes = o.partes || EST, tot = sum(partes.map(p => p[1])), cols = o.colores || ordinal(partes.length), sob = ordinalSobre(partes.length), alta = o.alto !== 'delgada';
+  const y = alta ? 220 : 250, h = alta ? 56 : 14, w = X1 - X0;
+  let s = rotulo('Estado de las inscripciones'), xx = X0; const util = w - 4 * (partes.length - 1);
+  if (!alta) s += tx(X0, 200, f0(tot), {s: 56, n: 1, b: 'b'}) + tx(X0 + medir(f0(tot), 56, 600) + 12, 200, 'inscripciones', {s: 18, f: 'tinta2', b: 'b'});
+  partes.forEach(([nm, v], i) => { const bw = util * v / tot; s += caja(xx, y, bw, h, cols[i], alta ? 6 : 7);
+    if (alta && medir(fp(v / tot), 18, 600) + 24 < bw) s += tx(xx + 14, y + h / 2, fp(v / tot), {s: 18, n: 1, c: sob[i]}); xx += bw + 4; });
+  let lx = X0; partes.forEach(([nm, v], i) => { const t = alta ? `${nm} ${f0(v)}` : `${nm}  ${f0(v)} · ${fp(v / tot)}`; s += caja(lx, y + h + 40 - 7, 14, 14, cols[i], 3) + tx(lx + 22, y + h + 40, t, {s: 15}); lx += medir(t, 15) + 54; });
+  return s;
+}
+function waffle(o) {
+  const v = o.v == null ? 0.68 : o.v, forma = o.forma || 'cuadro', grupos = o.grupos;
+  let s = rotulo(grupos ? 'Adopción por área: cuadros de 100 personas' : 'Adopción: 68 de cada 100 usuarios entraron');
+  const dibuja = (x, y, lado, val) => { let out = ''; const pasoW = lado / 10, c = pasoW * 0.82, llenos = Math.round(val * 100); for (let i = 0; i < 100; i++) { const fx = i % 10, fy = Math.floor(i / 10), col = i < llenos ? K('pri') : K('pista'); out += forma === 'circulo' ? `<circle cx="${x + fx * pasoW + c / 2}" cy="${y + fy * pasoW + c / 2}" r="${c / 2}" fill="${col}"/>` : caja(x + fx * pasoW, y + fy * pasoW, c, c, col, c * 0.2); } return out; };
+  if (grupos) { const n = grupos.length, paso = (X1 - X0) / n; grupos.forEach(([nm, val], i) => { const lado = Math.min(paso - 30, 230), x = X0 + paso * i + (paso - lado) / 2; s += dibuja(x, 110, lado, val) + tx(x, 110 + lado + 30, nm, {s: 15, n: 1}) + tx(x + lado, 110 + lado + 30, fp(val), {s: 15, a: 'end'}); }); }
+  else s += dibuja(150, 90, 400, v) + tx(620, 240, fp(v), {s: 96, n: 1, b: 'b'}) + tx(624, 290, 'de los usuarios registrados', {s: 18, f: 'tinta2'}) + tx(624, 318, 'entró en octubre', {s: 18, f: 'tinta2'});
+  return s;
+}
+function pictograma(o) {
+  const v = o.v == null ? 0.7 : o.v, total = o.total || 10, porFila = total === 100 ? 20 : 5, llenos = Math.round(v * total);
+  let s = rotulo(total === 100 ? 'De cada 100 inscritos, 74 terminaron' : 'De cada 10 personas, 7 completaron su curso obligatorio');
+  const filas = Math.ceil(total / porFila), w = total === 100 ? 24 : 58, gx = total === 100 ? 31 : 86, gy = w * 1.38, x0 = total === 100 ? 120 : 160, y0 = total === 100 ? 120 : 140;
+  for (let i = 0; i < total; i++) s += persona(x0 + (i % porFila) * gx, y0 + Math.floor(i / porFila) * gy, w, i < llenos ? K('pri') : K('pista'));
+  const tx0 = total === 100 ? 760 : 640; s += tx(tx0, 250, total === 100 ? '74' : '7', {s: 110, n: 1, b: 'b'}) + tx(tx0 + (total === 100 ? 130 : 70), 250, `de ${total}`, {s: 30, f: 'tinta2', b: 'b'});
+  return s;
+}
+function cuenco(o) {
+  const d = o.d || [['Producción', 0.82], ['Calidad', 0.71], ['Ventas', 0.67]], n = d.length, paso = (X1 - X0) / n;
+  let s = rotulo('Adopción por área');
+  d.forEach(([nm, v], i) => { const cx = X0 + paso * (i + 0.5), cy = 300, r = 130, col = ORD[i];
+    s += `<path d="M${cx - r} ${cy}A${r} ${r} 0 0 0 ${cx + r} ${cy}Z" fill="${col}"/>` + poli([[cx - 16, cy], [cx + 16, cy], [cx, cy - 18]], col);
+    s += tx(cx, cy + 62, fp(v), {s: 50, n: 1, c: ordinalSobre(3)[i], a: 'middle'}) + tx(cx, cy - 46, nm, {s: 18, n: 1, a: 'middle'}); });
+  return s;
+}
+function treemap(o) {
+  const partes = (o.partes || CUR).slice().sort((a, b) => b[1] - a[1]), tot = sum(partes.map(p => p[1])), rects = squarify(partes.map(p => p[1]), X0, 60, X1 - X0, 470), sec = o.estilo === 'secuencial';
+  let s = rotulo('Finalizaciones por curso'); const vmax = partes[0][1];
+  partes.forEach(([nm, v], i) => { const [x, y, w, h] = rects[i], k = sec ? Math.max(1, clase(v, vmax, 6)) : 0, col = sec ? SEQ[k] : (i === 0 ? K('pri') : (i % 2 ? K('suave') : K('pista'))), ink = sec ? SOBRE_SEQ[k] : (i === 0 ? 'var(--k-sobre-pri)' : 'var(--k-tinta)');
+    s += caja(x + 2, y + 2, w - 4, h - 4, col, 6);
+    if (w > 90 && h > 54) s += tx(x + 14, y + 22, corta(nm, w - 28, 15), {s: 15, c: ink}) + tx(x + 14, y + 44, `${f0(v)} · ${fp(v / tot)}`, {s: 15, n: 1, c: ink}); });
+  return s;
+}
+function listaMedidores(o) {
+  const d = o.d || ADOP, n = d.length, top = 80, fila = (500 - top) / n;
+  let s = rotulo('Adopción por área');
+  d.forEach(([nm, v], i) => { const y = top + fila * i + fila / 2; s += tx(X0, y - 18, nm, {s: 16}) + tx(X1, y - 18, fp(v), {s: 16, n: 1, a: 'end'}) + caja(X0, y, X1 - X0, 12, K('pista'), 6) + caja(X0, y, (X1 - X0) * v, 12, K('pri'), 6); });
+  return s;
+}
+function anilloDoble(o) {
+  const cx = 330, cy = 300; let s = rotulo('Adopción y finalización de octubre');
+  s += arco(cx, cy, 190, 0, 360, K('pista'), 30) + arco(cx, cy, 190, 270, 270 + 360 * 0.68, K('pri'), 30) + arco(cx, cy, 140, 0, 360, K('pista'), 30) + arco(cx, cy, 140, 270, 270 + 360 * 0.74, K('acc'), 30);
+  s += ley(620, 250, [['Adopción 68%', K('pri')]], 'cuadro', 17) + ley(620, 300, [['Finalización 74%', K('acc')]], 'cuadro', 17);
+  return s;
+}
+function mosaico(o) {
+  const et = AR.slice(0, 4), datos = [[380, 70, 70], [150, 80, 80], [140, 50, 60], [72, 38, 32]], tot = datos.map(sum), T = sum(tot), cols = ordinal(3), sob = ordinalSobre(3);
+  let s = rotulo('Inscripciones por área y estado (ancho = tamaño del área)') + ley(X0, 62, [['Completados', cols[0]], ['En progreso', cols[1]], ['Sin iniciar', cols[2]]]); let x = X0;
+  datos.forEach((f, i) => { const w = (X1 - X0 - 3 * 4) * tot[i] / T; let y = 90; f.forEach((v, j) => { const h = 400 * v / tot[i]; s += caja(x, y, w, h - 3, cols[j], 3); if (h > 30 && w > 60) s += tx(x + 10, y + 18, fp(v / tot[i]), {s: 14, n: 1, c: sob[j]}); y += h; }); s += tx(x, 516, corta(et[i], w, 14), {s: 14, f: 'tinta2'}); x += w + 4; });
+  return s;
+}
+function likert(o) {
+  const d = o.d || LIKERT, n = d.length, top = 120, fila = (500 - top) / n, cx = 600, esc_ = 3.6;
+  const cols = [K('acc'), 'color-mix(in srgb, var(--k-acc) 45%, var(--k-fondo))', K('gris'), K('medio'), K('pri')];
+  let s = rotulo('Encuesta de satisfacción: % de respuestas') + ley(X0, 70, [['Muy en desacuerdo', cols[0]], ['En desacuerdo', cols[1]], ['Neutral', cols[2]], ['De acuerdo', cols[3]], ['Muy de acuerdo', cols[4]]], 'cuadro', 12);
+  d.forEach(([q, v], i) => { const y = top + fila * i + fila / 2 - 15; let x = cx - (v[0] + v[1] + v[2] / 2) * esc_;
+    s += tx(X0, y + 15, corta(q, cx - (v[0] + v[1] + v[2] / 2) * esc_ - X0 - 16, 14), {s: 14});
+    v.forEach((p, j) => { const w = p * esc_; s += caja(x, y, w - 2, 30, cols[j], j === 0 ? [5, 0, 0, 5] : j === 4 ? [0, 5, 5, 0] : 0); if (w > 34) s += tx(x + w / 2, y + 15, p + '%', {s: 12, n: 1, c: j === 2 ? 'var(--k-tinta)' : '#FFFFFF', a: 'middle'}); x += w; }); });
+  return s + ln(cx, top - 10, cx, 500, K('tinta3'), 1.2);
+}
+function histograma(o) {
+  const vals = o.vals || HORAS, bins = 10, lo = 0, hi = 10, bw = (hi - lo) / bins, cuenta = Array(bins).fill(0); vals.forEach(v => { cuenta[Math.min(bins - 1, Math.floor((v - lo) / bw))]++; });
+  const res = o.res == null ? cuenta.indexOf(mx(cuenta)) : o.res, tot = vals.length;
+  if (o.horizontal) { const top = 70, fila = (510 - top) / bins, vmax = mx(cuenta); let s = rotulo('Personas por horas de formación en octubre');
+    cuenta.forEach((c, i) => { const y = top + fila * i + 4, l = (X1 - 260) * c / vmax; s += tx(X0 + 120, y + fila / 2 - 4, `${i}–${i + 1} h`, {s: 14, f: 'tinta2', a: 'end'}) + barD(X0 + 136, y, l, fila - 10, i === res ? K('pri') : K('suave'), 5) + tx(X0 + 136 + l + 10, y + fila / 2 - 4, `${fp(c / tot)}`, {s: 14, n: i === res ? 1 : 0}); }); return s; }
+  const top = 80, base = 490, vmax = mx(cuenta), tk = ticks(vmax), vm = tk[tk.length - 1], izq = 50, x0 = X0 + izq, pw = X1 - x0, cw = pw / bins;
+  let s = rotulo('Personas por horas de formación en octubre') + eje_y(x0, X1, base, base - top, tk.slice(1), vm);
+  cuenta.forEach((c, i) => { const h = c / vm * (base - top); s += colV(x0 + cw * i + 1.5, base, cw - 3, h, i === res ? K('pri') : K('suave'), 5); if (i === res) s += tx(x0 + cw * i + cw / 2, base - h - 12, f0(c), {s: 15, n: 1, a: 'middle', b: 'b'}); });
+  for (let i = 0; i <= bins; i += 2) s += tx(x0 + cw * i, base + 22, `${i} h`, {s: 14, f: 'tinta2', a: 'middle'});
+  return s + ln(x0, base, X1, base, K('rej'), 1.2);
+}
+function puntos(o) {
+  const g = o.g || NOTAS, n = g.length, top = 70, fila = (480 - top) / n, x0 = X0 + 130, pw = X1 - x0 - 40, X = v => x0 + pw * (v - 0) / 100, r = 5.5;
+  let s = rotulo('Nota de cada persona por curso');
+  [0, 25, 50, 75, 100].forEach(t => { s += ln(X(t), top, X(t), 490, K('rej'), 1) + tx(X(t), 512, t, {s: 13, f: 'tinta3', a: 'middle'}); });
+  g.forEach(([nm, vals], i) => { const base = top + fila * (i + 1) - 10, pilas = {}; s += tx(x0 - 18, base - 8, nm, {s: 14, a: 'end'});
+    vals.forEach(v => { const k = Math.round(v / 5) * 5; pilas[k] = (pilas[k] || 0) + 1; const h = pilas[k]; if (h * r * 2.1 < fila - 6) s += `<circle cx="${X(k)}" cy="${base - (h - 0.5) * r * 2.1}" r="${r}" fill="${K('pri')}" opacity="0.88"/>`; });
+    const med = cuantil(vals, 0.5); s += ln(X(med), base + 4, X(med), base - fila * 0.7, K('tinta'), 2); });
+  return s;
+}
+function rango(o) {
+  const g = o.g || NOTAS, n = g.length, top = 70, fila = (480 - top) / n, x0 = X0 + 130, pw = X1 - x0 - 70, X = v => x0 + pw * v / 100;
+  let s = rotulo('Notas por curso: mínimo, 50% central, mediana y máximo');
+  [0, 25, 50, 75, 100].forEach(t => { s += ln(X(t), top, X(t), 490, K('rej'), 1) + tx(X(t), 512, t, {s: 13, f: 'tinta3', a: 'middle'}); });
+  g.forEach(([nm, vals], i) => { const cy = top + fila * (i + 0.5), q1 = cuantil(vals, 0.25), q3 = cuantil(vals, 0.75), md = cuantil(vals, 0.5);
+    s += tx(x0 - 18, cy, nm, {s: 14, a: 'end'}) + ln(X(mn(vals)), cy, X(mx(vals)), cy, K('medio'), 2);
+    if (o.boxplot) s += caja(X(q1), cy - 18, Math.max(3, X(q3) - X(q1)), 36, K('suave'), 3) + ln(X(md), cy - 18, X(md), cy + 18, K('osc'), 3) + ln(X(mn(vals)), cy - 10, X(mn(vals)), cy + 10, K('medio'), 2) + ln(X(mx(vals)), cy - 10, X(mx(vals)), cy + 10, K('medio'), 2);
+    else s += caja(X(q1), cy - 9, Math.max(18, X(q3) - X(q1)), 18, K('suave'), 9) + pto(X(md), cy, 9, K('pri'));
+    s += tx(X1 - 10, cy, f0(md), {s: 15, n: 1, a: 'end'}); });
+  return s;
+}
+function crestas(o) {
+  const g = o.g || CRESTAS, n = g.length, lo = 0, hi = 5, x0 = X0 + 200, pw = X1 - x0, top = 50, alto = 470, solape = 0.6, fila = (alto - top) / (n + solape);
+  const xs = Array.from({length: 90}, (_, i) => lo + (hi - lo) * i / 89), dens = g.map(([_, v]) => kde(v, xs)), dmax = mx(dens.flat()), meds = g.map(([_, v]) => cuantil(v, 0.5)), mlo = mn(meds), mhi = mx(meds);
+  let s = '';
+  g.forEach(([nm, vals], i) => { const base = top + fila * (i + 1 + solape), t = (meds[i] - mlo) / (mhi - mlo || 1), k = Math.min(5, 1 + Math.round(t * 4));
+    const p = xs.map((xv, j) => [x0 + pw * (xv - lo) / (hi - lo), base - dens[i][j] / dmax * fila * (1 + solape)]);
+    s += poli([[x0, base], ...p, [x0 + pw, base]], SEQ[k], ` stroke="${K('fondo')}" stroke-width="2"`) + ln(x0, base, X1, base, K('rej'), 1);
+    if (o.iqr) { const q1 = cuantil(vals, 0.25), q3 = cuantil(vals, 0.75); s += caja(x0 + pw * q1 / hi, base + 4, pw * (q3 - q1) / hi, 6, K('tinta3'), 3); }
+    s += ln(x0 + pw * meds[i] / hi, base, x0 + pw * meds[i] / hi, base - fila * 0.55, K('tinta'), 1.6);
+    s += tx(x0 - 16, base - 10, nm, {s: 14, a: 'end'}); });
+  for (let t = 0; t <= 5; t++) s += tx(x0 + pw * t / 5, 512, `${t} h`, {s: 13, f: 'tinta3', a: 'middle'});
+  return rotulo('Horas que tarda cada persona en terminar, por curso') + s;
+}
+function densidad(o) {
+  const xs = Array.from({length: 120}, (_, i) => 10 * i / 119), d = kde(HORAS, xs), dm = mx(d), base = 480, top = 90, x0 = X0 + 20, pw = X1 - x0, med = cuantil(HORAS, 0.5);
+  const p = xs.map((x, i) => [x0 + pw * x / 10, base - d[i] / dm * (base - top)]), g = uid();
+  let s = rotulo('Distribución de horas de formación por persona') + `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K('pri')}" stop-opacity="0.35"/><stop offset="1" stop-color="${K('pri')}" stop-opacity="0.04"/></linearGradient></defs>`;
+  s += poli([[x0, base], ...p, [x0 + pw, base]], `url(#${g})`) + linea(p, K('pri'), 2.75) + ln(x0, base, X1, base, K('rej'), 1.2) + ln(x0 + pw * med / 10, top - 10, x0 + pw * med / 10, base, K('tinta'), 1.5) + tx(x0 + pw * med / 10 + 10, top, `Mediana ${f1(med)} h`, {s: 14, n: 1});
+  for (let t = 0; t <= 10; t += 2) s += tx(x0 + pw * t / 10, base + 24, `${t} h`, {s: 13, f: 'tinta3', a: 'middle'});
+  return s;
+}
+function violin(o) {
+  const g = CRESTAS.slice(0, 5), n = g.length, top = 80, base = 470, slot = (X1 - X0) / n, xs = Array.from({length: 70}, (_, i) => 5 * i / 69), Y = v => base - (base - top) * v / 5;
+  const dens = g.map(([_, v]) => kde(v, xs)), dm = mx(dens.flat());
+  let s = rotulo('Horas para terminar, por curso');
+  [0, 1, 2, 3, 4, 5].forEach(t => { s += ln(X0 + 40, Y(t), X1, Y(t), K('rej'), 1) + tx(X0 + 30, Y(t), `${t} h`, {s: 13, f: 'tinta3', a: 'end'}); });
+  g.forEach(([nm, vals], i) => { const cx = X0 + 40 + (slot - 8) * (i + 0.5), wmax = slot * 0.38; const der = xs.map((x, j) => [cx + dens[i][j] / dm * wmax, Y(x)]), izq = xs.map((x, j) => [cx - dens[i][j] / dm * wmax, Y(x)]).reverse();
+    s += poli([...der, ...izq], K('suave')) + linea([...der, ...izq, der[0]], K('medio'), 1.5); const md = cuantil(vals, 0.5); s += pto(cx, Y(md), 7, K('pri')); s += tx(cx, base + 26, corta(nm, slot - 10, 13), {s: 13, f: 'tinta2', a: 'middle'}); });
+  return s;
+}
+function dispersion(o) {
+  const d = o.d || DISP, x0 = 120, x1 = 900, top = 70, base = 470, xmax = 240, X = v => x0 + (x1 - x0) * v / xmax, Y = v => base - (base - top) * (v - 0.4) / 0.6;
+  let s = rotulo(o.burbujas ? 'Cursos: inscritos, tasa de finalización y horas (tamaño)' : 'Cursos: inscritos frente a tasa de finalización');
+  [0, 60, 120, 180, 240].forEach(t => { s += ln(X(t), top, X(t), base, K('rej'), 1) + tx(X(t), base + 22, t, {s: 13, f: 'tinta3', a: 'middle'}); });
+  [0.4, 0.6, 0.8, 1].forEach(t => { s += ln(x0, Y(t), x1, Y(t), K('rej'), 1) + tx(x0 - 10, Y(t), fp(t), {s: 13, f: 'tinta3', a: 'end'}); });
+  s += tx(x1, base + 46, 'Inscritos', {s: 13, f: 'tinta2', a: 'end'}) + tx(x0 - 10, top - 22, 'Finalización', {s: 13, f: 'tinta2', a: 'end'});
+  if (o.cuadrantes) { const mxv = cuantil(d.map(p => p.x), 0.5), myv = cuantil(d.map(p => p.y), 0.5); s += ln(X(mxv), top, X(mxv), base, K('tinta3'), 1.5) + ln(x0, Y(myv), x1, Y(myv), K('tinta3'), 1.5) + tx(x1 - 6, Y(myv) + 22, 'Muchos inscritos, poca finalización', {s: 13, f: 'tinta2', a: 'end'}); }
+  if (o.tendencia) { const n = d.length, mxv = sum(d.map(p => p.x)) / n, myv = sum(d.map(p => p.y)) / n, b = sum(d.map(p => (p.x - mxv) * (p.y - myv))) / sum(d.map(p => (p.x - mxv) ** 2)), a = myv - b * mxv; s += ln(X(20), Y(a + b * 20), X(230), Y(a + b * 230), K('tinta3'), 2); }
+  const zmax = mx(d.map(p => p.z));
+  d.forEach(p => { const r = o.burbujas ? 8 + 34 * Math.sqrt(p.z / zmax) : 9, bajo = o.cuadrantes && p.y < 0.6; s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${r}" fill="${bajo ? K('acc') : K('pri')}" fill-opacity="${o.burbujas ? 0.55 : 0.9}" stroke="${K('fondo')}" stroke-width="2"/>`;
+    if (o.etiquetas || o.burbujas || bajo) s += tx(X(p.x) + r + 6, Y(p.y), p.n, {s: 13, f: 'tinta2'}); });
+  return s;
+}
+function mapaCalor(o) {
+  const filas = o.filas || HORAS_DIA, cols = o.cols || Array.from({length: 13}, (_, j) => `${7 + j}h`), coh = !!o.cohortes, m = filas.map(f => f[1]);
+  const vmax = coh ? 100 : mx(m.flat()), x0 = X0 + (coh ? 70 : 110), top = 80, cw = (X1 - x0) / cols.length, ch = (470 - top) / filas.length;
+  let s = rotulo(coh ? 'Usuarios que siguen activos, por mes en que entraron (%)' : 'Ingresos por hora y día');
+  cols.forEach((c, j) => { s += tx(x0 + cw * j + cw / 2, top - 14, c, {s: 13, f: 'tinta2', a: 'middle'}); });
+  filas.forEach(([nm, vals], i) => { s += tx(x0 - 12, top + ch * i + ch / 2, nm, {s: 14, f: 'tinta2', a: 'end'});
+    vals.forEach((v, j) => { const k = clase(v, vmax, 6); s += caja(x0 + cw * j + 2, top + ch * i + 2, cw - 4, ch - 4, SEQ[k], 5); if (o.valores !== false && v > 0) s += tx(x0 + cw * j + cw / 2, top + ch * i + ch / 2, coh ? v + '%' : v, {s: 13, c: SOBRE_SEQ[k], a: 'middle'}); }); });
+  return s + escala(x0, 510);
+}
+function matrizBurbujas(o) {
+  const filas = CORTOS.slice(0, 6), cols = AR, x0 = 230, top = 100, cw = (X1 - x0) / cols.length, ch = (500 - top) / filas.length;
+  let s = rotulo('Finalizaciones por curso y área (tamaño = cantidad)');
+  cols.forEach((c, j) => { s += tx(x0 + cw * j + cw / 2, top - 24, c, {s: 14, f: 'tinta2', a: 'middle'}); });
+  filas.forEach((f, i) => { s += tx(x0 - 16, top + ch * i + ch / 2, f, {s: 14, a: 'end'}) + ln(x0, top + ch * i + ch / 2, X1, top + ch * i + ch / 2, K('rej'), 1);
+    cols.forEach((c, j) => { const v = Math.round(Math.abs(Math.sin((i + 1) * (j + 2) * 1.7)) * 60 + 4), r = 4 + 24 * Math.sqrt(v / 64); s += `<circle cx="${x0 + cw * j + cw / 2}" cy="${top + ch * i + ch / 2}" r="${r}" fill="${K('pri')}" fill-opacity="0.85"/>`; }); });
+  return s;
+}
+function pesas(o) {
+  const et = o.et || AR, a = o.a || SEP, b = o.b || OCT, n = et.length;
+  if (o.vertical) { const top = 100, base = 480, slot = (X1 - X0) / n, vmax = mx([...a, ...b]) * 1.1, Y = v => base - (base - top) * v / vmax;
+    let s = rotulo('Usuarios activos por área') + ley(X0, 62, [['Septiembre', K('medio')], ['Octubre', K('pri')]]);
+    et.forEach((e, i) => { const cx = X0 + slot * (i + 0.5); s += ln(cx, Y(a[i]), cx, Y(b[i]), K('medio'), 4) + pto(cx, Y(a[i]), 9, K('medio')) + pto(cx, Y(b[i]), 9, K('pri')) + tx(cx + 16, Y(b[i]), f0(b[i]), {s: 14, n: 1}) + tx(cx, base + 26, e, {s: 14, f: 'tinta2', a: 'middle'}); });
+    return s + ln(X0, base, X1, base, K('rej'), 1.2); }
+  const top = 100, fila = (510 - top) / n, x0 = X0 + 150, pw = X1 - x0 - 60, vmax = mx([...a, ...b]) * 1.08, X = v => x0 + pw * v / vmax;
+  let s = rotulo('Usuarios activos por área') + ley(X0, 62, o.tres ? [['Agosto', K('suave')], ['Septiembre', K('medio')], ['Octubre', K('pri')]] : [['Septiembre', K('medio')], ['Octubre', K('pri')]]);
+  et.forEach((e, i) => { const cy = top + fila * (i + 0.5); s += tx(x0 - 18, cy, e, {s: 14, a: 'end'}) + ln(x0, cy, x0 + pw, cy, K('rej'), 1);
+    if (o.tres) { const c = Math.round(a[i] * 0.85); s += ln(X(Math.min(c, a[i], b[i])), cy, X(Math.max(c, a[i], b[i])), cy, K('suave'), 4) + pto(X(c), cy, 8, K('suave')); }
+    s += ln(X(a[i]), cy, X(b[i]), cy, K('medio'), 4) + pto(X(a[i]), cy, 9, K('medio')) + pto(X(b[i]), cy, 9, K('pri'));
+    const [izq, der] = a[i] <= b[i] ? [a[i], b[i]] : [b[i], a[i]]; s += tx(X(izq) - 16, cy, f0(izq), {s: 14, f: 'tinta2', a: 'end'}) + tx(X(der) + 16, cy, f0(der), {s: 14, n: 1}); });
+  return s;
+}
+function embudo(o) {
+  const e = o.e || EMB, n = e.length, est = o.estilo || 'barras', cols = ordinal(n), sob = ordinalSobre(n), vmax = e[0][1], top = 70, alto = 450;
+  let s = rotulo('Avance de las inscripciones de octubre');
+  if (est === 'vertical') { const slot = (X1 - X0) / n, base = 470; e.forEach(([nm, v], i) => { const h = 340 * v / vmax, cx = X0 + slot * (i + 0.5); s += colV(cx - 70, base, 140, h, cols[i], 8) + tx(cx, base - h - 14, f0(v), {s: 18, n: 1, a: 'middle', b: 'b'}) + tx(cx, base + 24, nm, {s: 15, f: 'tinta2', a: 'middle'});
+      if (i) s += tx(cx - slot / 2, base - 120, `${fp(v / e[i - 1][1])}`, {s: 14, n: 1, f: 'tinta2', a: 'middle'}) + poli([[cx - slot / 2 - 8, base - 98], [cx - slot / 2 + 8, base - 98], [cx - slot / 2, base - 86]], K('tinta3')); }); return s + ln(X0, base, X1, base, K('rej'), 1.2); }
+  const fila = alto / n, cx = 470, wmax = 520;
+  e.forEach(([nm, v], i) => { const y = top + fila * i, w = wmax * v / vmax;
+    if (est === 'trapecio') { const w2 = i < n - 1 ? wmax * e[i + 1][1] / vmax : w * 0.72; s += poli([[cx - w / 2, y + 3], [cx + w / 2, y + 3], [cx + w2 / 2, y + fila - 3], [cx - w2 / 2, y + fila - 3]], cols[i]); s += tx(cx, y + fila / 2, `${nm}  ${f0(v)}`, {s: 16, n: 1, c: sob[i], a: 'middle'}); }
+    else { const h = fila * 0.6; s += caja(cx - w / 2, y + (fila - h) / 2, w, h, cols[i], 8) + tx(cx - wmax / 2 - 30, y + fila / 2, nm, {s: 16, a: 'end'}) + tx(cx + wmax / 2 + 30, y + fila / 2, f0(v), {s: 18, n: 1});
+      if (i && est === 'lateral') s += tx(cx + wmax / 2 + 150, y + 4, `${fp(v / e[i - 1][1])} pasa`, {s: 14, f: 'tinta2'}) + ln(cx + wmax / 2 + 136, y - 20, cx + wmax / 2 + 136, y + 20, K('rej'), 2);
+      if (i && est === 'barras') s += tx(cx, y + 2, `${fp(v / e[i - 1][1])} pasa`, {s: 13, f: 'tinta2', a: 'middle'}); } });
+  return s;
+}
+function cascada(o) {
+  const d = o.d || CASCADA, n = d.length, top = 80, base = 480, slot = (X1 - X0) / n, bw = Math.min(110, slot * 0.6), vmin = 1100, vmax = 1260, Y = v => base - (base - top) * (v - vmin) / (vmax - vmin);
+  let s = rotulo('Usuarios registrados: del inicio al cierre de octubre'), nivel = 0;
+  d.forEach(([nm, v, t], i) => { const cx = X0 + slot * (i + 0.5); let y0, y1, col, etq;
+    if (t === 'total') { y0 = Y(v); y1 = base; col = K('osc'); etq = f0(v); nivel = v; }
+    else { const ini = nivel, fin = nivel + v; y0 = Y(Math.max(ini, fin)); y1 = Y(Math.min(ini, fin)); col = v >= 0 ? K('pri') : K('acc'); etq = sg(v); nivel = fin; }
+    s += caja(cx - bw / 2, y0, bw, Math.max(2, y1 - y0), col, 5) + tx(cx, y0 - 12, etq, {s: 16, n: 1, a: 'middle', b: 'b'}) + tx(cx, base + 24, nm, {s: 14, f: 'tinta2', a: 'middle'});
+    if (i < n - 1) s += ln(cx + bw / 2, Y(nivel), cx + slot - bw / 2, Y(nivel), K('tinta3'), 1.2); });
+  return s + ln(X0, base, X1, base, K('rej'), 1.2) + tx(X0, base - 8, 'Escala desde 1,100', {s: 12, f: 'tinta3', b: 'b'});
+}
+function sankey(o) {
+  const {izq, der, flujos} = SANKEY, T = sum(izq.map(x => x[1])), top = 80, alto = 400, gap = 18, xa = 230, xb = 760, wN = 22, esc_ = (alto - gap * 2) / T;
+  let s = rotulo('De dónde vienen las inscripciones y en qué estado están'); const posI = [], posD = []; let y = top;
+  izq.forEach(([nm, v]) => { posI.push([y, v * esc_]); y += v * esc_ + gap; }); y = top; der.forEach(([nm, v]) => { posD.push([y, v * esc_]); y += v * esc_ + gap; });
+  const offI = izq.map(() => 0), offD = der.map(() => 0), cols = ordinal(3);
+  flujos.forEach(([i, j, v]) => { const h = v * esc_, y0 = posI[i][0] + offI[i], y1 = posD[j][0] + offD[j]; offI[i] += h; offD[j] += h; const xm = (xa + wN + xb) / 2;
+    s += `<path d="M${xa + wN} ${y0}C${xm} ${y0} ${xm} ${y1} ${xb} ${y1}L${xb} ${y1 + h}C${xm} ${y1 + h} ${xm} ${y0 + h} ${xa + wN} ${y0 + h}Z" fill="${cols[j]}" fill-opacity="0.42"/>`; });
+  izq.forEach(([nm, v], i) => { s += caja(xa, posI[i][0], wN, posI[i][1], K('tinta'), 3) + tx(xa - 12, posI[i][0] + posI[i][1] / 2, `${nm} ${f0(v)}`, {s: 14, a: 'end'}); });
+  der.forEach(([nm, v], j) => { s += caja(xb, posD[j][0], wN, posD[j][1], cols[j], 3) + tx(xb + wN + 12, posD[j][0] + posD[j][1] / 2, `${nm} ${f0(v)}`, {s: 14, n: 1}); });
+  return s;
+}
+function chevrones(o) {
+  const p = [['1', 'Inscripción', '1,240'], ['2', 'Inicio', '980'], ['3', 'Avance', '861'], ['4', 'Completado', '742'], ['5', 'Certificado', '701']], n = p.length, w = (X1 - X0) / n, y = 220, h = 120, cols = ordinal(n), sob = ordinalSobre(n);
+  let s = rotulo('Ruta de cada persona en el programa');
+  p.forEach(([num, t, v], i) => { const x = X0 + w * i, pt = 30; s += poli([[x, y], [x + w - pt + 4, y], [x + w + 4, y + h / 2], [x + w - pt + 4, y + h], [x, y + h], [x + (i ? pt : 0), y + h / 2]], cols[i]);
+    s += tx(x + (i ? pt : 0) + 18, y + 40, t, {s: 16, n: 1, c: sob[i]}) + tx(x + (i ? pt : 0) + 18, y + 78, v, {s: 26, n: 1, c: sob[i]}); });
+  return s;
+}
+function escalones(o) {
+  const p = [['Piloto', 58], ['Oleada 1', 212], ['Oleada 2', 376], ['Oleada 3', 497], ['Cierre', 545]], n = p.length, base = 480, w = (X1 - X0) / n;
+  let s = rotulo('Personas acumuladas en el programa');
+  p.forEach(([t, v], i) => { const h = 60 + 300 * v / 545, x = X0 + w * i; s += caja(x + 2, base - h, w - 4, h, ORD[4 - Math.min(4, i)], [8, 8, 0, 0]) + tx(x + 20, base - h + 34, f0(v), {s: 26, n: 1, c: SOBRE_ORD[4 - Math.min(4, i)]}) + tx(x + 20, base + 24, t, {s: 15, f: 'tinta2'}); });
+  return s;
+}
+function ciclo(o) {
+  const p = ['Asignar', 'Aprender', 'Evaluar', 'Certificar'], cx = 500, cy = 300, r = 165, cols = ordinal(4);
+  let s = rotulo('Ciclo de cada curso obligatorio');
+  p.forEach((t, i) => { const a0 = 270 + i * 90 + 6, a1 = a0 + 78; s += arco(cx, cy, r, a0, a1, cols[i], 44, 'butt'); const am = (a0 + a1) / 2 * Math.PI / 180, la = (a1 * Math.PI / 180);
+    s += poli([[cx + (r - 30) * Math.cos(la), cy + (r - 30) * Math.sin(la)], [cx + (r + 30) * Math.cos(la), cy + (r + 30) * Math.sin(la)], [cx + r * Math.cos(la + 0.16), cy + r * Math.sin(la + 0.16)]], cols[i]);
+    const lx = cx + (r + 80) * Math.cos(am), ly = cy + (r + 80) * Math.sin(am); s += tx(lx, ly, t, {s: 17, n: 1, a: Math.cos(am) > 0.3 ? 'start' : Math.cos(am) < -0.3 ? 'end' : 'middle'}); });
+  return s + tx(cx, cy - 10, '4 pasos', {s: 26, n: 1, a: 'middle'}) + tx(cx, cy + 22, 'por curso', {s: 15, f: 'tinta2', a: 'middle'});
+}
+function podio(o) {
+  const d = [['Calidad', 188, 2], ['Producción', 412, 1], ['Ventas', 156, 3]], base = 470, w = 190, cx = 500;
+  let s = rotulo('Áreas con más cursos completados');
+  d.forEach(([nm, v, pos], i) => { const h = pos === 1 ? 260 : pos === 2 ? 190 : 140, x = cx - w * 1.5 + w * i + 6; s += colV(x, base, w - 12, h, pos === 1 ? K('pri') : pos === 2 ? K('medio') : K('suave'), 10);
+    s += tx(x + (w - 12) / 2, base - h + 46, pos, {s: 44, n: 1, c: pos === 1 ? 'var(--k-sobre-pri)' : 'var(--k-tinta)', a: 'middle'}) + tx(x + (w - 12) / 2, base - h - 46, nm, {s: 17, n: 1, a: 'middle'}) + tx(x + (w - 12) / 2, base - h - 20, `${f0(v)} completados`, {s: 14, f: 'tinta2', a: 'middle'}); });
+  return s + ln(X0 + 100, base, X1 - 100, base, K('rej'), 1.5);
+}
+function tablaBarras(o) {
+  const filas = CUR.slice(0, 7), top = 70, fila = (510 - top) / (filas.length + 1), vmax = filas[0][1], c1 = X0, c2 = 470, c3 = 560, c4 = 700;
+  let s = rotulo('Cursos con más finalizaciones') + tx(c1, top + fila / 2, 'Curso', {s: 13, f: 'tinta3'}) + tx(c2, top + fila / 2, 'Finalizaciones', {s: 13, f: 'tinta3', a: 'end'}) + tx(c3 + 54, top + fila / 2, 'Tasa', {s: 13, f: 'tinta3', a: 'end'}) + tx(c4, top + fila / 2, 'Proporción del mes', {s: 13, f: 'tinta3'}) + ln(X0, top + fila, X1, top + fila, K('rej'), 1.5);
+  filas.forEach(([nm, v], i) => { const y = top + fila * (i + 1.5), tasa = [0.74, 0.73, 0.89, 0.51, 0.48, 0.67, 0.67][i]; s += tx(c1, y, corta(nm, 380, 15), {s: 15}) + tx(c2, y, f0(v), {s: 15, n: 1, a: 'end', extra: ' font-variant-numeric="tabular-nums"'}) + tx(c3 + 54, y, fp(tasa), {s: 15, a: 'end'}) + caja(c4, y - 8, (X1 - c4) * v / vmax, 16, K('pri'), [0, 5, 5, 0]) + ln(X0, y + fila / 2, X1, y + fila / 2, K('rej'), 1); });
+  return s;
+}
+function gantt(o) {
+  const t = GANTT, n = t.length, x0 = 260, x1 = X1, top = 90, fila = (470 - top) / n, sem = 15, X = w => x0 + (x1 - x0) * w / sem, hoy = 11;
+  let s = rotulo('Plan del lanzamiento por semana');
+  for (let w = 0; w <= sem; w += 1) { s += ln(X(w), top - 10, X(w), 480, K('rej'), 1); if (w % 2 === 0) s += tx(X(w), top - 24, `S${w + 1}`, {s: 12, f: 'tinta3', a: 'middle'}); }
+  t.forEach(([nm, a, b], i) => { const y = top + fila * i + fila * 0.25, h = fila * 0.5; s += tx(x0 - 16, y + h / 2, nm, {s: 14, a: 'end'}) + caja(X(a), y, X(b) - X(a), h, b <= hoy ? K('medio') : a <= hoy ? K('pri') : K('pista'), 6); });
+  return s + ln(X(hoy), top - 10, X(hoy), 480, K('tinta'), 2) + tx(X(hoy) + 8, 488, 'Hoy', {s: 13, n: 1, b: 't'});
+}
+function radar(o) {
+  const {ejes, series} = RADAR, n = ejes.length, cx = 400, cy = 300, r = 190, ss = o.una ? series.slice(0, 1) : series;
+  const P2 = (i, v) => { const a = (-90 + 360 * i / n) * Math.PI / 180; return [cx + r * v * Math.cos(a), cy + r * v * Math.sin(a)]; };
+  let s = rotulo('Resultados de evaluación por competencia');
+  [0.25, 0.5, 0.75, 1].forEach(l => { s += `<polygon points="${pts(ejes.map((_, i) => P2(i, l)))}" fill="none" stroke="${K('rej')}" stroke-width="1"/>`; });
+  ejes.forEach((e, i) => { const [x, y] = P2(i, 1); s += ln(cx, cy, x, y, K('rej'), 1); const [lx, ly] = P2(i, 1.16); s += tx(lx, ly, e, {s: 14, f: 'tinta2', a: Math.abs(lx - cx) < 10 ? 'middle' : lx > cx ? 'start' : 'end'}); });
+  ss.forEach(([nm, v], j) => { const p = v.map((x, i) => P2(i, x)); s += poli(p, SERIE[j], ' fill-opacity="0.16"') + `<polygon points="${pts(p)}" fill="none" stroke="${SERIE[j]}" stroke-width="2.75" stroke-linejoin="round"/>`; p.forEach(([x, y]) => { s += pto(x, y, 5.5, SERIE[j]); }); });
+  return s + ley(680, 250, ss.map(([nm], j) => [nm, SERIE[j]]), 'cuadro', 15);
+}
+function minilineaSvg(x, y, w, h, vals, col = K('pri')) { const vmax = mx(vals), vmin = mn(vals), X = i => x + w * i / (vals.length - 1), Y = v => y + h - (v - vmin) / (vmax - vmin || 1) * (h - 6) - 3, p = suave(vals.map((_, i) => X(i)), vals.map(Y)), g = uid();
+  return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity="0.2"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>` + poli([[x, y + h], ...p, [x + w, y + h]], `url(#${g})`) + linea(p, K('medio'), 2) + pto(X(vals.length - 1), Y(vals[vals.length - 1]), 5, col); }
+function delta(x, y, d, txt, subeBueno = true, s = 15) { const bueno = (d > 0) === subeBueno, c = d === 0 ? K('tinta2') : bueno ? K('pos') : K('neg'); return (d === 0 ? '' : triangulo(x + 6, y, 11, c, d > 0)) + tx(x + (d === 0 ? 0 : 18), y, txt, {s, c}); }
+function cifras(o) {
+  const est = o.estilo || 'tarjetas'; let s = '';
+  const kpis = [['Usuarios activos', '322', 0.056, [248, 262, 255, 271, 305, 322]], ['Cursos completados', '618', 0.537, FIN], ['Horas de formación', '1,184 h', -0.042, [980, 1105, 1020, 1190, 1236, 1184]]];
+  if (est === 'tarjetas' || est === 'fondo') { s += rotulo('Resumen de octubre'); kpis.forEach(([l, v, d, tr], i) => { const x = X0 + i * 310, y = 120, w = 290, h = 300;
+      if (est === 'fondo') s += caja(x, y, w, h, i === 0 ? K('pri') : K('pista'), 14);
+      const ink = est === 'fondo' && i === 0 ? 'var(--k-sobre-pri)' : null;
+      s += tx(x + 22, y + 40, l, {s: 16, c: ink || 'var(--k-tinta2)'}) + tx(x + 22, y + 108, v, {s: 56, n: 1, c: ink || 'var(--k-tinta)'});
+      s += ink ? tx(x + 22, y + 160, `${d > 0 ? 'Sube' : 'Baja'} ${fp(Math.abs(d))} vs septiembre`, {s: 15, c: ink}) : delta(x + 22, y + 160, d, `${fp(Math.abs(d))} vs septiembre`);
+      s += minilineaSvg(x + 22, y + 200, w - 44, 70, tr, ink ? 'var(--k-sobre-pri)' : K('pri')); }); return s; }
+  if (est === 'heroe') return rotulo('Resumen de octubre') + tx(X0, 300, '618', {s: 190, n: 1, b: 'b'}) + ln(X0, 340, 560, 340, K('tinta'), 3) + tx(X0, 380, 'cursos completados en octubre, el mes más alto del año', {s: 20, f: 'tinta2'}) + delta(640, 200, 0.537, '54% frente a septiembre', true, 20) + minilineaSvg(640, 250, 310, 120, FIN);
+  if (est === 'lateral') { s += rotulo('Resumen de octubre'); [['68%', 'de los usuarios registrados entró en el mes'], ['74%', 'de las inscripciones ya están completas'], ['1,184 h', 'de formación, 4% menos que en septiembre']].forEach(([v, t], i) => { const y = 140 + i * 130; s += tx(X0, y, v, {s: 64, n: 1, b: 'm'}) + tx(X0 + 300, y, t, {s: 19, f: 'tinta2'}) + ln(X0, y + 62, X1, y + 62, K('rej'), 1); }); return s; }
+  if (est === 'comparativa') { s += rotulo('Cursos completados'); s += tx(X0 + 40, 200, 'Septiembre', {s: 17, f: 'tinta2'}) + tx(X0 + 40, 290, '402', {s: 84, n: 1, f: 'tinta3'}) + tx(560, 200, 'Octubre', {s: 17, f: 'tinta2'}) + tx(560, 290, '618', {s: 84, n: 1});
+    s += linea([[330, 260], [470, 260]], K('tinta3'), 3) + poli([[470, 250], [490, 260], [470, 270]], K('tinta3')) + caja(560, 340, 210, 44, K('pista'), 22) + delta(580, 362, 0.537, '+216 · 54%', true, 17); return s; }
+  if (est === 'meta') { s += rotulo('Adopción contra la meta'); s += tx(X0, 210, '68%', {s: 110, n: 1, b: 'b'}) + tx(X0 + 250, 196, 'de adopción en octubre', {s: 20, f: 'tinta2', b: 'b'}) + caja(X0, 270, X1 - X0, 26, K('pista'), 13) + caja(X0, 270, (X1 - X0) * 0.68, 26, K('pri'), 13) + caja(X0 + (X1 - X0) * 0.8 - 2, 256, 4, 54, K('tinta'), 2) + tx(X0 + (X1 - X0) * 0.8, 330, 'Meta 80%', {s: 15, n: 1, a: 'middle'}) + tx(X0, 380, 'Faltan 12 puntos: unas 49 personas más que entren antes del cierre.', {s: 17, f: 'tinta2'}); return s; }
+  if (est === 'anillo') { s += rotulo('Adopción de octubre'); s += arco(250, 300, 120, 0, 360, K('pista'), 26) + arco(250, 300, 120, 270, 270 + 360 * 0.68, K('pri'), 26) + tx(250, 300, '68%', {s: 46, n: 1, a: 'middle'}) + tx(470, 250, '276 de 405', {s: 46, n: 1}) + tx(470, 300, 'usuarios registrados entraron al menos una vez', {s: 18, f: 'tinta2'}) + delta(470, 350, 0.04, '4 puntos más que en septiembre', true, 17); return s; }
+  if (est === 'barritas') { s += rotulo('Resumen de octubre'); kpis.forEach(([l, v, d, tr], i) => { const x = X0 + i * 310, y = 150; s += tx(x, y, l, {s: 16, f: 'tinta2'}) + tx(x, y + 66, v, {s: 50, n: 1}); const vm = mx(tr); tr.forEach((t, j) => { const h = 90 * t / vm; s += colV(x + j * 34, y + 230, 24, h, j === tr.length - 1 ? K('pri') : K('gris'), 4); }); s += delta(x, y + 120, d, `${fp(Math.abs(d))} vs septiembre`); }); return s; }
+  if (est === 'pildora') { s += rotulo('Resumen de octubre'); kpis.forEach(([l, v, d], i) => { const y = 140 + i * 125; s += tx(X0, y, l, {s: 18, f: 'tinta2'}) + tx(X0 + 360, y, v, {s: 48, n: 1}); const c = (d > 0) ? K('pos') : K('neg'); s += caja(X0 + 640, y - 22, 220, 44, d > 0 ? 'color-mix(in srgb, var(--k-pos) 14%, var(--k-fondo))' : 'color-mix(in srgb, var(--k-neg) 14%, var(--k-fondo))', 22) + delta(X0 + 664, y, d, `${fp(Math.abs(d))} vs sep`, true, 16) + ln(X0, y + 58, X1, y + 58, K('rej'), 1); }); return s; }
+  if (est === 'semaforo') { s += rotulo('Salud del programa'); [['Adopción', 'Bien', 'pos', '68%, sobre el promedio del año'], ['Finalización', 'Bien', 'pos', '74% de lo inscrito'], ['Horas por persona', 'Atención', 'acc', '2.9 h, bajó 4%'], ['Cursos sin iniciar', 'Revisar', 'neg', '260 inscripciones sin abrir']].forEach(([l, e, c, t], i) => { const y = 120 + i * 98; s += caja(X0, y - 30, X1 - X0, 74, K('pista'), 12) + `<circle cx="${X0 + 36}" cy="${y + 7}" r="12" fill="${K(c)}"/>` + tx(X0 + 66, y - 4, l, {s: 18, n: 1}) + tx(X0 + 66, y + 22, t, {s: 15, f: 'tinta2'}) + caja(X1 - 150, y - 10, 130, 34, K('fondo'), 17) + tx(X1 - 85, y + 7, e, {s: 15, n: 1, c: K(c === 'acc' ? 'tinta' : c), a: 'middle'}); }); return s; }
+  if (est === 'ranking') { s += rotulo('Cursos más completados'); CUR.slice(0, 3).forEach(([nm, v], i) => { const x = X0 + i * 310, y = 130; s += caja(x, y, 290, 320, i === 0 ? K('pri') : K('pista'), 14); const ink = i === 0 ? 'var(--k-sobre-pri)' : 'var(--k-tinta)'; s += tx(x + 24, y + 56, `${i + 1}°`, {s: 44, n: 1, c: ink}) + tx(x + 24, y + 150, corta(nm, 240, 18), {s: 18, n: 1, c: ink}) + tx(x + 24, y + 210, f0(v), {s: 50, n: 1, c: ink}) + tx(x + 24, y + 252, 'finalizaciones', {s: 15, c: ink}); }); return s; }
+  if (est === 'desglose') { s += rotulo('Horas de formación de octubre') + tx(X0, 190, '1,184 h', {s: 96, n: 1, b: 'b'}) + tx(X0 + 420, 176, 'en total, 2.9 h por persona', {s: 20, f: 'tinta2', b: 'b'}); const p = [['Seguridad', 412], ['Atención', 318], ['Inducción', 236], ['Otros', 218]], t = sum(p.map(q => q[1])), cols = ordinal(4), sob = ordinalSobre(4); let x = X0; p.forEach(([nm, v], i) => { const w = (X1 - X0 - 12) * v / t; s += caja(x, 260, w, 60, cols[i], 6) + tx(x + 14, 290, `${f0(v)} h`, {s: 16, n: 1, c: sob[i]}) + tx(x, 352, nm, {s: 15, f: 'tinta2'}); x += w + 4; }); return s; }
+  if (est === 'pictograma') return pictograma({v: 0.7});
+  if (est === 'brecha') { s += rotulo('Brecha contra la meta por área'); ADOP.forEach(([nm, v], i) => { const y = 110 + i * 82, w = X1 - X0 - 260; s += tx(X0, y, nm, {s: 16}) + caja(X0 + 200, y - 10, w, 20, K('pista'), 10) + caja(X0 + 200, y - 10, w * v, 20, v >= 0.75 ? K('pri') : K('medio'), 10) + caja(X0 + 200 + w * 0.75 - 2, y - 18, 4, 36, K('tinta'), 2) + tx(X1, y, v >= 0.75 ? `+${Math.round((v - 0.75) * 100)} pts` : `−${Math.round((0.75 - v) * 100)} pts`, {s: 15, n: 1, a: 'end', f: v >= 0.75 ? 'pos' : 'neg'}); }); return s; }
+  return s;
+}
+function marcaColumnas(o) { return columnas(Object.assign({res: -1}, o)); }
+
+/* ============================================================ catálogo (más de 150 diseños) */
+const FAM = ['Comparar', 'Tiempo', 'Proporción', 'Distribución', 'Flujo y ranking', 'Cifras', 'Marca y tema'];
+const G = [];
+const add = (fam, nombre, uso, fn, opts = {}, pal = 'base') => G.push({id: 'g' + String(G.length + 1).padStart(3, '0'), fam, nombre, uso, fn, opts, pal});
+// Comparar
+add('Comparar', 'Columnas con el mes actual resaltado', 'Finalizaciones de los últimos meses: el mes del reporte en color y el resto en gris.', columnas, {res: -1});
+add('Comparar', 'Columnas en un solo color', 'Cuando todos los periodos pesan lo mismo y no hay un mes que destacar.', columnas, {});
+add('Comparar', 'Columnas con eje y rejilla', 'Muchos periodos: los valores se leen en el eje y no sobre cada columna.', columnas, {eje: true, valores: 'no', et: M12, v: [180, 195, 210, 205, 230, 248, 262, 255, 271, 290, 305, 322], res: -1, rot: 'Usuarios activos por mes'});
+add('Comparar', 'Columnas de cápsula en tintes', 'Estilo infográfico: columnas redondeadas en tonos de un mismo color.', columnas, {estilo: 'capsula', tintes: true, ancho: 46});
+add('Comparar', 'Columnas sobre pista', 'Cada columna contra el máximo posible; el valor va dentro.', columnas, {estilo: 'pista', ancho: 56, res: -1});
+add('Comparar', 'Columnas con tapa', 'Columna plana con una tapa oscura y el valor adentro.', columnas, {estilo: 'tapa', ancho: 76});
+add('Comparar', 'Columnas sobre zócalo', 'Cada mes parado sobre su rótulo, como en las infografías.', columnas, {estilo: 'zocalo', res: -1});
+add('Comparar', 'Columnas con meta', 'Muestra qué meses pasaron la meta de finalizaciones.', columnas, {res: -1, meta: 350});
+add('Comparar', 'Columnas con promedio', 'Una línea fina marca el promedio del semestre.', columnas, {res: -1, promedio: true});
+add('Comparar', 'Piruletas verticales', 'Más aire que las columnas cuando hay muchos periodos.', columnas, {estilo: 'piruleta', res: -1});
+add('Comparar', 'Columnas agrupadas: dos meses', 'Septiembre y octubre lado a lado por área.', columnasGrupo, {});
+add('Comparar', 'Columnas agrupadas: tres meses', 'Tres periodos por área, con leyenda.', columnasGrupo, {series: [['Agosto', [96, 60, 38, 30, 20]], ['Septiembre', SEP], ['Octubre', OCT]]});
+add('Comparar', 'Columnas apiladas por estado', 'Inscripciones por área partidas en completadas, en progreso y sin iniciar.', columnasGrupo, {apiladas: true, series: [['Completados', [380, 150, 140, 72]], ['En progreso', [70, 80, 50, 38]], ['Sin iniciar', [70, 80, 60, 32]]], et: AR.slice(0, 4), colores: ordinal(3), sobre: ordinalSobre(3), rot: 'Inscripciones por área'});
+add('Comparar', 'Columnas apiladas al 100%', 'La composición de cada área, sin importar su tamaño.', columnasGrupo, {apiladas: true, pct: true, series: [['Completados', [380, 150, 140, 72]], ['En progreso', [70, 80, 50, 38]], ['Sin iniciar', [70, 80, 60, 32]]], et: AR.slice(0, 4), colores: ordinal(3), sobre: ordinalSobre(3), rot: 'Estado de las inscripciones por área'});
+add('Comparar', 'Columnas positivas y negativas', 'Qué cursos subieron y cuáles bajaron frente al mes anterior.', columnasNeg, {});
+add('Comparar', 'Barras de ranking con pista', 'Los cursos con más finalizaciones, ordenados, con la pista de fondo.', barras, {});
+add('Comparar', 'Barras con el nombre arriba', 'Para nombres largos de curso: el nombre va sobre su barra.', barras, {estilo: 'arriba'});
+add('Comparar', 'Barras con posición', 'Ranking con el número de puesto en un círculo.', barras, {estilo: 'rank'});
+add('Comparar', 'Barras con el valor adentro', 'El valor va en blanco dentro de la barra cuando cabe.', barras, {estilo: 'dentro'});
+add('Comparar', 'Barras con el primero resaltado', 'Destaca un solo curso y deja el resto en gris.', barras, {res: 0});
+add('Comparar', 'Barras de progreso con punto', 'Porcentaje en un círculo al inicio y un punto al final de la barra.', barras, {estilo: 'progreso', filas: ADOP.map(([n, v]) => [n, Math.round(v * 100)]), rot: 'Adopción por área'});
+add('Comparar', 'Barras con bloque numerado', 'Bloque oscuro con el puesto y la barra suave con el valor.', barras, {estilo: 'bloque'});
+add('Comparar', 'Barras con marca del mes anterior', 'Octubre en barra y septiembre como una marca fina.', barras, {estilo: 'marcador', prev: [140, 120, 96, 104, 70, 72]});
+add('Comparar', 'Barras apiladas por curso', 'Estado de las inscripciones de cada curso, con totales.', barrasApiladas, {});
+add('Comparar', 'Barras apiladas al 100%', 'La proporción de cada estado por curso.', barrasApiladas, {pct: true});
+add('Comparar', 'Barras divergentes', 'Cambio por curso: a la derecha lo que subió, a la izquierda lo que bajó.', divergentes, {});
+add('Comparar', 'Barras en espejo', 'Dos medidas por área frente a frente: inscritos y completaron.', espejo, {});
+add('Comparar', 'Barras de bala contra meta', 'Cada área contra la meta, con bandas de referencia.', bala, {});
+add('Comparar', 'Barras verticales de progreso', 'Porcentaje por área en barras delgadas con el valor arriba.', progresoVertical, {});
+add('Comparar', 'Pesas: antes y después', 'Septiembre y octubre por área unidos por una línea.', pesas, {});
+add('Comparar', 'Pesas de tres meses', 'Agosto, septiembre y octubre en la misma fila.', pesas, {tres: true});
+add('Comparar', 'Pesas verticales', 'El cambio por área en vertical.', pesas, {vertical: true});
+// Tiempo
+add('Tiempo', 'Línea suave con área', 'Tendencia de usuarios activos con un lavado de color debajo.', lineas, {area: true});
+add('Tiempo', 'Línea recta con marcadores', 'Cada mes marcado con un punto; útil con pocos periodos.', lineas, {suave: false, marcadores: 'todos', et: M6, series: [['Finalizaciones', FIN]], rot: 'Finalizaciones por mes'});
+add('Tiempo', 'Línea con valores en cada punto', 'Con 6 a 8 meses, el valor de cada uno sobre la línea.', lineas, {marcadores: 'todos', etiquetas: 'todos', et: M6, series: [['Finalizaciones', FIN]], rot: 'Finalizaciones por mes'});
+add('Tiempo', 'Línea escalonada', 'Para valores que cambian de golpe, como usuarios con licencia.', lineas, {escalon: true, et: M12, series: [['Licencias', [120, 120, 150, 150, 150, 150, 180, 180, 180, 200, 200, 200]]], rot: 'Licencias contratadas'});
+add('Tiempo', 'Dos líneas con leyenda', 'Dos series comparables, con la etiqueta al final de cada línea.', lineas, {et: M6, series: [['Activos', [262, 255, 271, 290, 305, 322]], ['Completaron', [190, 184, 203, 221, 240, 276]]], rot: 'Usuarios por mes'});
+add('Tiempo', 'Cuatro líneas, una resaltada', 'Muchas áreas de contexto en gris y la que importa en color.', lineas, {et: M6, series: SERIES_AR, res: 3, rot: 'Usuarios activos por área'});
+add('Tiempo', 'Área apilada', 'Cómo crece el total y qué área aporta más.', areaApilada, {});
+add('Tiempo', 'Área apilada al 100%', 'El peso de cada área en el tiempo.', areaApilada, {pct: true});
+add('Tiempo', 'Línea con banda de rango', 'La línea del promedio dentro de su rango mínimo y máximo.', lineas, {et: M12, series: [['Promedio', [41, 44, 46, 45, 49, 52, 55, 54, 57, 60, 63, 66]]], banda: [[30, 32, 35, 33, 37, 40, 41, 40, 44, 46, 49, 51], [55, 58, 59, 60, 63, 66, 70, 69, 72, 75, 79, 82]], rot: 'Ingresos diarios: promedio y rango'});
+add('Tiempo', 'Línea con nota en el pico', 'Explica la causa de un pico con una nota y una línea guía.', lineas, {area: true, anot: {i: 9, t: 'Campaña de seguridad'}, et: M12, series: [['Activos', [180, 195, 210, 205, 230, 248, 262, 255, 271, 360, 305, 322]]]});
+add('Tiempo', 'Línea contra meta', 'La tendencia y la meta mensual como referencia.', lineas, {meta: 300});
+add('Tiempo', 'Línea sobre y bajo cero', 'Variación mensual: arriba en el color principal, abajo en el acento.', lineas, {negativo: 0, min: -40, et: M12, series: [['Variación', [12, 18, -6, -14, 22, 30, 8, -10, 16, 28, 14, 20]]], rot: 'Variación de usuarios activos por mes', marcadores: 'no'});
+add('Tiempo', 'Línea con el último tramo resaltado', 'Lo reciente en color y la historia en gris.', lineas, {tramo: 3});
+add('Tiempo', 'Paneles pequeños por área', 'Una mini gráfica por área con las demás de fondo.', multiples, {});
+add('Tiempo', 'Pendiente: antes y después', 'Cambio de cada área entre dos meses, con líneas.', pendiente, {});
+add('Tiempo', 'Pendiente con un área resaltada', 'El mismo cambio, con un área en color y el resto en gris.', pendiente, {res: 3});
+add('Tiempo', 'Ranking en el tiempo', 'Cómo se mueve cada curso en el ranking mes a mes.', bump, {});
+add('Tiempo', 'Línea de tiempo con hitos', 'Oleadas de un lanzamiento: lo pasado, lo actual y lo que viene.', lineaTiempo, {});
+add('Tiempo', 'Línea de tiempo vertical', 'Hitos con flechas de color, del inicio al cierre.', lineaTiempoV, {});
+add('Tiempo', 'Mini anillos sobre una línea', 'Un porcentaje por año sobre una línea de tiempo.', anillosTiempo, {});
+add('Tiempo', 'Calendario del mes', 'Cada día coloreado por los ingresos.', calendario, {});
+add('Tiempo', 'Calendario con valores', 'El mismo calendario con el número de ingresos de cada día.', calendario, {valores: true, ancho: 620});
+add('Tiempo', 'Calendario del año', 'Un cuadro por día, estilo GitHub, para reportes históricos.', calAnual, {});
+// Proporción
+add('Proporción', 'Anillo grueso', 'Un solo porcentaje contra su total, como la adopción.', anillo, {});
+add('Proporción', 'Anillo fino', 'La misma idea con un trazo fino y más aire.', anillo, {estilo: 'fino'});
+add('Proporción', 'Anillo sobre disco', 'Anillo sobre un disco claro, como en las infografías.', anillo, {estilo: 'disco'});
+add('Proporción', 'Anillo de extremo plano', 'Sin redondear el final del arco.', anillo, {estilo: 'plano', v: 0.74, etq: 'de las inscripciones terminadas', rot: 'Finalización de octubre'});
+add('Proporción', 'Medidor de arco abierto', 'Porcentaje sobre un arco de 240 grados.', medidor, {});
+add('Proporción', 'Medidor de semicírculo', 'Arco de 180 grados con los extremos marcados.', medidor, {barrido: 180});
+add('Proporción', 'Medidor con marcas', 'Marcas cada 10% para leer el valor con más precisión.', medidor, {ticks: true});
+add('Proporción', 'Medidor con aguja', 'Estilo velocímetro, con aguja.', medidor, {aguja: true, barrido: 240});
+add('Proporción', 'Medidor con bandas', 'Bandas de referencia y el valor como una barra delgada.', medidor, {bandas: true});
+add('Proporción', 'Dona con extremos redondeados', 'Cómo se reparte un total en pocas partes.', dona, {});
+add('Proporción', 'Dona fina', 'La misma dona con trazo delgado.', dona, {estilo: 'fina'});
+add('Proporción', 'Media dona', 'Un semicírculo con la leyenda debajo.', dona, {estilo: 'media'});
+add('Proporción', 'Dona con líneas guía', 'Cada parte con su rótulo afuera, unido por una línea.', dona, {estilo: 'guias'});
+add('Proporción', 'Pastel', 'El clásico: solo para 2 o 3 partes muy distintas.', dona, {estilo: 'pastel'});
+add('Proporción', 'Tres mini donas', 'Tres indicadores lado a lado.', miniDonas, {});
+add('Proporción', 'Anillos concéntricos', 'Un anillo por estado con su porcentaje en una píldora.', anillosConc, {});
+add('Proporción', 'Barras radiales', 'Un arco por área con el valor al inicio.', radiales, {});
+add('Proporción', 'Barra segmentada alta', 'Un total partido en partes con el porcentaje adentro.', segmentada, {});
+add('Proporción', 'Barra segmentada delgada', 'El total arriba en grande y una barra fina debajo.', segmentada, {alto: 'delgada'});
+add('Proporción', 'Waffle de cuadros', '68 de cada 100: cada cuadro es una persona.', waffle, {});
+add('Proporción', 'Waffle de círculos', 'El mismo waffle con puntos.', waffle, {forma: 'circulo'});
+add('Proporción', 'Waffles por área', 'Un cuadro de 100 por área para comparar adopciones.', waffle, {grupos: ADOP.slice(0, 4)});
+add('Proporción', 'Pictograma de 10 personas', '7 de cada 10, con personas dibujadas.', pictograma, {});
+add('Proporción', 'Pictograma de 100 personas', '74 de cada 100 en una cuadrícula de personas.', pictograma, {total: 100, v: 0.74});
+add('Proporción', 'Cuencos de porcentaje', 'Tres áreas con su porcentaje en medio círculo.', cuenco, {});
+add('Proporción', 'Treemap con un curso resaltado', 'Cuánto pesa cada curso; el más grande en color.', treemap, {});
+add('Proporción', 'Treemap en tonos', 'El mismo treemap con un tono por tamaño.', treemap, {estilo: 'secuencial'});
+add('Proporción', 'Lista de medidores', 'Nombre, barra y porcentaje por fila.', listaMedidores, {});
+add('Proporción', 'Anillo doble', 'Dos medidas en anillos concéntricos.', anilloDoble, {});
+add('Proporción', 'Mosaico', 'Áreas por estado: el ancho es el tamaño del área.', mosaico, {});
+add('Proporción', 'Escala de satisfacción', 'Respuestas de una encuesta centradas en el neutral.', likert, {});
+// Distribución
+add('Distribución', 'Histograma con barra resaltada', 'Cuántas personas hay en cada rango de horas.', histograma, {});
+add('Distribución', 'Histograma horizontal', 'Los rangos en filas, con el porcentaje de personas.', histograma, {horizontal: true});
+add('Distribución', 'Puntos por persona', 'Cada nota es un punto: muestra exámenes con solo dos notas.', puntos, {});
+add('Distribución', 'Rango por curso', 'Mínimo a máximo, el 50% central y la mediana.', rango, {});
+add('Distribución', 'Caja y bigotes', 'El boxplot clásico por curso.', rango, {boxplot: true});
+add('Distribución', 'Crestas', 'La forma de la distribución de horas por curso.', crestas, {});
+add('Distribución', 'Crestas con rango central', 'Crestas con una barra del 50% central bajo cada una.', crestas, {iqr: true});
+add('Distribución', 'Densidad con mediana', 'Una sola distribución suave con la mediana marcada.', densidad, {});
+add('Distribución', 'Violines', 'La distribución de cada curso en forma de violín.', violin, {});
+add('Distribución', 'Dispersión', 'Inscritos frente a tasa de finalización por curso.', dispersion, {etiquetas: true});
+add('Distribución', 'Burbujas', 'Lo mismo con el tamaño según las horas.', dispersion, {burbujas: true});
+add('Distribución', 'Dispersión con cuadrantes', 'Separa los cursos con muchos inscritos y poca finalización.', dispersion, {cuadrantes: true});
+add('Distribución', 'Dispersión con tendencia', 'Una recta de tendencia sobre los cursos.', dispersion, {tendencia: true, etiquetas: true});
+add('Distribución', 'Mapa de calor con valores', 'Ingresos por hora y día con el número en cada celda.', mapaCalor, {});
+add('Distribución', 'Mapa de calor solo color', 'El mismo mapa, más limpio, con escala.', mapaCalor, {valores: false});
+add('Distribución', 'Cohortes', 'Qué porcentaje de cada grupo de nuevos sigue activo.', mapaCalor, {cohortes: true, filas: COHORTES, cols: ['Mes 1', 'Mes 2', 'Mes 3', 'Mes 4', 'Mes 5', 'Mes 6']});
+add('Distribución', 'Matriz de burbujas', 'Curso por área; el tamaño es la cantidad.', matrizBurbujas, {});
+// Flujo y ranking
+add('Flujo y ranking', 'Embudo de barras', 'Inscritos, iniciaron, completaron y certificados.', embudo, {});
+add('Flujo y ranking', 'Embudo en trapecio', 'El embudo clásico, con el valor adentro.', embudo, {estilo: 'trapecio'});
+add('Flujo y ranking', 'Embudo con conversión al lado', 'El porcentaje que pasa de una etapa a otra, aparte.', embudo, {estilo: 'lateral'});
+add('Flujo y ranking', 'Embudo vertical', 'Columnas que se reducen, con el porcentaje que pasa.', embudo, {estilo: 'vertical'});
+add('Flujo y ranking', 'Cascada', 'Del total inicial al final: nuevos, reactivados y bajas.', cascada, {});
+add('Flujo y ranking', 'Flujo de Sankey', 'De qué área vienen las inscripciones y en qué estado quedan.', sankey, {});
+add('Flujo y ranking', 'Ruta en chevrones', 'Las etapas del programa con la cantidad en cada una.', chevrones, {});
+add('Flujo y ranking', 'Escalones acumulados', 'Personas acumuladas por oleada.', escalones, {});
+add('Flujo y ranking', 'Ciclo de pasos', 'El ciclo de cada curso obligatorio.', ciclo, {});
+add('Flujo y ranking', 'Podio', 'Las tres áreas con más cursos completados.', podio, {});
+add('Flujo y ranking', 'Tabla con barras', 'La tabla del ranking con una barra en cada fila.', tablaBarras, {});
+add('Flujo y ranking', 'Tabla de calor', 'Los valores de una tabla coloreados por tamaño.', mapaCalor, {filas: CORTOS.slice(0, 6).map((c, i) => [c, M6.map((_, j) => Math.round(20 + 30 * Math.abs(Math.sin((i + 2) * (j + 1)))))]), cols: M6});
+add('Flujo y ranking', 'Gantt del lanzamiento', 'Las oleadas en semanas, con la línea de hoy.', gantt, {});
+add('Flujo y ranking', 'Radar de una serie', 'Resultados por competencia de un área.', radar, {una: true});
+add('Flujo y ranking', 'Radar de dos series', 'Dos áreas comparadas por competencia.', radar, {});
+// Cifras
+add('Cifras', 'Tarjetas con tendencia', 'Tres cifras con su variación y la tendencia de seis meses.', cifras, {estilo: 'tarjetas'});
+add('Cifras', 'Tarjeta de color con tendencia', 'La primera tarjeta en el color de la marca.', cifras, {estilo: 'fondo'});
+add('Cifras', 'Cifra héroe', 'Un solo número grande, con regla y la tendencia al lado.', cifras, {estilo: 'heroe'});
+add('Cifras', 'Cifras con texto al lado', 'Número grande y una frase corta en la misma fila.', cifras, {estilo: 'lateral'});
+add('Cifras', 'Antes y ahora', 'El mes anterior en gris y el actual en grande, con la diferencia.', cifras, {estilo: 'comparativa'});
+add('Cifras', 'Cifra contra meta', 'El porcentaje, la barra, la meta y cuánto falta.', cifras, {estilo: 'meta'});
+add('Cifras', 'Cifra con anillo', 'Anillo pequeño con el dato y su explicación.', cifras, {estilo: 'anillo'});
+add('Cifras', 'Cifras con minicolumnas', 'Cada cifra con sus seis meses en columnas pequeñas.', cifras, {estilo: 'barritas'});
+add('Cifras', 'Cifras con píldora de variación', 'Filas con la cifra y la variación en una píldora.', cifras, {estilo: 'pildora'});
+add('Cifras', 'Semáforo de indicadores', 'Estado de cada indicador con punto, texto y etiqueta.', cifras, {estilo: 'semaforo'});
+add('Cifras', 'Tarjetas de ranking', 'Los tres cursos más completados en tarjetas.', cifras, {estilo: 'ranking'});
+add('Cifras', 'Cifra con desglose', 'El total y una barra segmentada de en qué se fue.', cifras, {estilo: 'desglose'});
+add('Cifras', 'Cifra con pictograma', '7 de cada 10 con personas al lado.', cifras, {estilo: 'pictograma'});
+add('Cifras', 'Brecha contra meta', 'Cuántos puntos le faltan o le sobran a cada área.', cifras, {estilo: 'brecha'});
+// Marca y tema
+add('Marca y tema', 'Columnas en azul y coral', 'Las columnas resaltadas con otra marca.', columnas, {res: -1}, 'azul');
+add('Marca y tema', 'Anillo en verde', 'El anillo con una marca verde.', anillo, {}, 'verde');
+add('Marca y tema', 'Línea con área sobre fondo oscuro', 'La tendencia en un deck de fondo oscuro.', lineas, {area: true}, 'oscuro');
+add('Marca y tema', 'Dona sobre fondo oscuro', 'La dona redondeada en fondo oscuro.', dona, {}, 'oscuro');
+add('Marca y tema', 'Ranking en azul', 'Barras con pista en la paleta azul.', barras, {}, 'azul');
+add('Marca y tema', 'Mapa de calor en verde', 'El mapa de calor con tonos verdes.', mapaCalor, {valores: false}, 'verde');
+add('Marca y tema', 'Embudo en azul', 'El embudo en tonos de azul.', embudo, {}, 'azul');
+add('Marca y tema', 'Waffle en verde', 'El waffle con la marca verde.', waffle, {}, 'verde');
+add('Marca y tema', 'Treemap sobre fondo oscuro', 'El treemap con fondo oscuro.', treemap, {}, 'oscuro');
+add('Marca y tema', 'Cifras sobre fondo oscuro', 'Las tarjetas de cifras en un deck oscuro.', cifras, {estilo: 'tarjetas'}, 'oscuro');
+add('Marca y tema', 'Barras radiales sobre fondo oscuro', 'Los arcos por área en fondo oscuro.', radiales, {}, 'oscuro');
+add('Marca y tema', 'Crestas en azul', 'Las crestas con tonos azules.', crestas, {}, 'azul');
+add('Marca y tema', 'Calendario sobre fondo oscuro', 'El calendario del mes en un deck oscuro.', calendario, {}, 'oscuro');
+add('Marca y tema', 'Pendiente en verde', 'El cambio por área con la marca verde.', pendiente, {}, 'verde');
+add('Marca y tema', 'Columnas agrupadas en azul y coral', 'Dos meses por área con los dos colores de la marca azul.', columnasGrupo, {}, 'azul');
+add('Marca y tema', 'Medidor en verde', 'El medidor de 240 grados en verde.', medidor, {}, 'verde');
+add('Marca y tema', 'Escala de satisfacción en azul', 'La encuesta con la paleta azul y coral.', likert, {}, 'azul');
+add('Marca y tema', 'Sankey sobre fondo oscuro', 'El flujo de inscripciones en fondo oscuro.', sankey, {}, 'oscuro');
+add('Marca y tema', 'Gantt en verde', 'El plan del lanzamiento en la paleta verde.', gantt, {}, 'verde');
+add('Marca y tema', 'Semáforo sobre fondo oscuro', 'Los indicadores de salud en un deck oscuro.', cifras, {estilo: 'semaforo'}, 'oscuro');
+
+function svgDe(g) {
+  let cuerpo = '';
+  try { cuerpo = g.fn(g.opts); } catch (e) { cuerpo = tx(500, 280, 'No se pudo dibujar esta gráfica', {s: 18, f: 'tinta3', a: 'middle'}); if (window.console) console.error(g.id, e); }
+  return `<svg class="kc pal-${g.pal}" viewBox="0 0 1000 560" role="img" aria-label="${esc(g.nombre)}">${cuerpo}</svg>`;
+}
+
+/* ============================================================ interfaz */
+const E = {votos: {}, filtro: 'todas', familia: 'Todas', vista: 'carrusel', idx: 0};
+const $ = id => document.getElementById(id);
+const LS = 'catalogo-graficas-votos';
+function cargarLocal() { try { const t = localStorage.getItem(LS); if (t) E.votos = JSON.parse(t) || {}; } catch (e) {} }
+function guardarLocal() { try { localStorage.setItem(LS, JSON.stringify(E.votos)); } catch (e) {} }
+function visibles() { return G.filter(g => (E.familia === 'Todas' || g.fam === E.familia) && (E.filtro === 'todas' || (E.filtro === 'pend' ? !E.votos[g.id] : E.votos[g.id] === E.filtro))); }
+function pintarConteo() {
+  const si = G.filter(g => E.votos[g.id] === 'si').length, no = G.filter(g => E.votos[g.id] === 'no').length;
+  $('n-si').textContent = si; $('n-no').textContent = no; $('n-pend').textContent = G.length - si - no;
+  const pr = $('prog'); pr.innerHTML = `<i class="p-si" style="width:${si / G.length * 100}%"></i><i class="p-no" style="width:${no / G.length * 100}%"></i>`;
+}
+function pintarCarrusel() {
+  const lista = visibles(), lienzo = $('lienzo');
+  if (!lista.length) { lienzo.innerHTML = `<div class="vacio">No hay gráficas con este filtro.</div>`; $('c-num').textContent = ''; $('c-nombre').textContent = ''; $('c-fam').textContent = ''; $('c-uso').textContent = ''; $('pos').textContent = '0 / 0'; $('b-si').disabled = $('b-no').disabled = true; return; }
+  $('b-si').disabled = $('b-no').disabled = false;
+  E.idx = Math.max(0, Math.min(E.idx, lista.length - 1));
+  const g = lista[E.idx]; lienzo.innerHTML = svgDe(g);
+  $('c-num').textContent = '#' + g.id.slice(1); $('c-nombre').textContent = g.nombre; $('c-fam').textContent = g.fam; $('c-uso').textContent = g.uso;
+  $('pos').textContent = `${E.idx + 1} / ${lista.length}`;
+  const v = E.votos[g.id]; $('b-si').setAttribute('aria-pressed', v === 'si'); $('b-no').setAttribute('aria-pressed', v === 'no');
+  try { history.replaceState(null, '', '#' + g.id); } catch (e) {}
+}
+function pintarRejilla() {
+  const lista = visibles(), r = $('rejilla');
+  if (!lista.length) { r.innerHTML = `<div class="vacio">No hay gráficas con este filtro.</div>`; return; }
+  r.innerHTML = lista.map((g, i) => { const v = E.votos[g.id] || ''; return `<button type="button" class="tarjeta ${v}" data-i="${i}" aria-label="${esc(g.nombre)}"><div class="marco">${svgDe(g)}</div><div class="t"><span class="num">#${g.id.slice(1)}</span><span>${esc(g.nombre)}</span></div>${v ? `<span class="sello ${v}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${v === 'no' ? ' style="transform:scaleY(-1)"' : ''}><use href="#ico-pulgar"/></svg></span>` : ''}</button>`; }).join('');
+}
+function pintar() { pintarConteo(); if (E.vista === 'carrusel') pintarCarrusel(); else pintarRejilla(); }
+function mover(d) { const n = visibles().length; if (!n) return; E.idx = (E.idx + d + n) % n; pintarCarrusel(); }
+
+/* ---- votos guardados (db) con respaldo en el navegador */
+let db = null, dbListo = false; const colas = {};
+function sync(estado, txt) { const el = $('sync'); el.className = 'estado-sync ' + estado; el.querySelector('span').textContent = txt; }
+function persistir(id, voto) {
+  guardarLocal(); if (!db) return;
+  const g = G.find(x => x.id === id);
+  colas[id] = (colas[id] || Promise.resolve()).then(() => voto ? db.doc('votos/' + id).set({voto, nombre: g.nombre, familia: g.fam, t: Date.now()}) : db.doc('votos/' + id).delete())
+    .catch(e => { sync('aviso', e && e.code === 'invalid_argument' ? 'Solo lectura: tus votos quedan en este navegador' : 'No se guardó el último voto; queda en este navegador'); });
+}
+function votar(v) {
+  const lista = visibles(); if (!lista.length) return; const g = lista[E.idx]; const nuevo = E.votos[g.id] === v ? null : v;
+  if (nuevo) E.votos[g.id] = nuevo; else delete E.votos[g.id];
+  persistir(g.id, nuevo); pintarConteo();
+  const antes = visibles();
+  if (nuevo && E.filtro === 'todas') { E.idx = Math.min(E.idx + 1, antes.length - 1); setTimeout(pintarCarrusel, 160); }
+  else { if (E.idx >= antes.length) E.idx = Math.max(0, antes.length - 1); pintarCarrusel(); }
+}
+async function conectar() {
+  const c = window.claude;
+  if (!c || typeof c.use !== 'function') { sync('', 'Votos en este navegador'); return; }
+  try {
+    db = await c.use('db');
+    if (!db) { sync('', 'Votos en este navegador'); return; }
+    const reloj = setTimeout(() => { if (!dbListo) sync('aviso', 'Sin respuesta del guardado; los votos quedan en este navegador'); }, 10000);
+    db.collection('votos').onSnapshot(snap => {
+      const remotos = {}; snap.docs.forEach(d => { const x = d.data(); if (x && (x.voto === 'si' || x.voto === 'no')) remotos[d.id] = x.voto; });
+      if (!snap.metadata.fromCache && !dbListo) {
+        dbListo = true; clearTimeout(reloj);
+        Object.keys(E.votos).forEach(id => { if (!remotos[id] && G.find(g => g.id === id)) { remotos[id] = E.votos[id]; persistir(id, E.votos[id]); } });
+        sync('ok', 'Votos guardados');
+      }
+      E.votos = remotos; guardarLocal(); pintar();
+    }, () => { clearTimeout(reloj); sync('aviso', 'No se pudo leer el guardado; los votos quedan en este navegador'); });
+  } catch (e) { sync('', 'Votos en este navegador'); }
+}
+function textoResultado() {
+  const linea_ = g => `#${g.id.slice(1)} ${g.nombre} (${g.fam})`;
+  const si = G.filter(g => E.votos[g.id] === 'si'), no = G.filter(g => E.votos[g.id] === 'no');
+  return `Me gusta (${si.length}):\n${si.map(linea_).join('\n') || '—'}\n\nNo me gusta (${no.length}):\n${no.map(linea_).join('\n') || '—'}`;
+}
+
+/* ---- eventos */
+function arrancar() {
+  cargarLocal();
+  const fams = ['Todas', ...FAM]; $('familias').innerHTML = fams.map(f => `<button type="button" class="chip" data-fam="${esc(f)}" aria-pressed="${f === 'Todas'}">${esc(f)} <span class="cuenta">${f === 'Todas' ? G.length : G.filter(g => g.fam === f).length}</span></button>`).join('');
+  $('familias').addEventListener('click', ev => { const b = ev.target.closest('[data-fam]'); if (!b) return; E.familia = b.dataset.fam; E.idx = 0; document.querySelectorAll('[data-fam]').forEach(x => x.setAttribute('aria-pressed', x === b)); pintar(); });
+  document.querySelectorAll('[data-filtro]').forEach(b => b.addEventListener('click', () => { E.filtro = b.dataset.filtro; E.idx = 0; document.querySelectorAll('[data-filtro]').forEach(x => x.setAttribute('aria-pressed', x === b)); pintar(); }));
+  document.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => { E.vista = b.dataset.vista; document.querySelectorAll('[data-vista]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('v-carrusel').hidden = E.vista !== 'carrusel'; $('v-cuadricula').hidden = E.vista !== 'cuadricula'; pintar(); }));
+  $('rejilla').addEventListener('click', ev => { const t = ev.target.closest('.tarjeta'); if (!t) return; E.idx = +t.dataset.i; document.querySelector('[data-vista="carrusel"]').click(); window.scrollTo({top: 0}); });
+  $('ant').addEventListener('click', () => mover(-1)); $('sig').addEventListener('click', () => mover(1));
+  $('b-si').addEventListener('click', () => votar('si')); $('b-no').addEventListener('click', () => votar('no'));
+  document.addEventListener('keydown', ev => { if (E.vista !== 'carrusel' || ev.target.closest('input,textarea,select')) return;
+    if (ev.key === 'ArrowRight') { mover(1); ev.preventDefault(); } else if (ev.key === 'ArrowLeft') { mover(-1); ev.preventDefault(); }
+    else if (ev.key === 'ArrowUp') { votar('si'); ev.preventDefault(); } else if (ev.key === 'ArrowDown') { votar('no'); ev.preventDefault(); } });
+  let x0 = null; const lam = $('lamina');
+  lam.addEventListener('pointerdown', ev => { x0 = ev.clientX; }); lam.addEventListener('pointerup', ev => { if (x0 === null) return; const d = ev.clientX - x0; x0 = null; if (Math.abs(d) > 50) mover(d < 0 ? 1 : -1); });
+  $('copiar').addEventListener('click', () => { const t = textoResultado();
+    const fallo = () => { $('caja-copia').hidden = false; const a = $('txt-copia'); a.value = t; a.focus(); a.select(); };
+    try { navigator.clipboard.writeText(t).then(() => { $('copiar').textContent = 'Copiado'; setTimeout(() => { $('copiar').textContent = 'Copiar resultado'; }, 1600); }, fallo); } catch (e) { fallo(); } });
+  const h = (location.hash || '').slice(1);
+  if (h === 'cuadricula') document.querySelector('[data-vista="cuadricula"]').click();
+  else { const i = G.findIndex(g => g.id === h); if (i >= 0) E.idx = i; }
+  pintar(); conectar();
+}
+if (typeof document !== 'undefined' && document.getElementById('lienzo')) arrancar();
+</script>

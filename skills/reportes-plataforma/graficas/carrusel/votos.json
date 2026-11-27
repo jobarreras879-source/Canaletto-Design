@@ -1,0 +1,766 @@
+{
+ "si": [
+  [
+   "g001",
+   "Columnas con el mes actual resaltado",
+   "Comparar"
+  ],
+  [
+   "g002",
+   "Columnas en un solo color",
+   "Comparar"
+  ],
+  [
+   "g003",
+   "Columnas con eje y rejilla",
+   "Comparar"
+  ],
+  [
+   "g004",
+   "Columnas de cápsula en tintes",
+   "Comparar"
+  ],
+  [
+   "g005",
+   "Columnas sobre pista",
+   "Comparar"
+  ],
+  [
+   "g007",
+   "Columnas sobre zócalo",
+   "Comparar"
+  ],
+  [
+   "g008",
+   "Columnas con meta",
+   "Comparar"
+  ],
+  [
+   "g009",
+   "Columnas con promedio",
+   "Comparar"
+  ],
+  [
+   "g010",
+   "Piruletas verticales",
+   "Comparar"
+  ],
+  [
+   "g011",
+   "Columnas agrupadas: dos meses",
+   "Comparar"
+  ],
+  [
+   "g012",
+   "Columnas agrupadas: tres meses",
+   "Comparar"
+  ],
+  [
+   "g013",
+   "Columnas apiladas por estado",
+   "Comparar"
+  ],
+  [
+   "g014",
+   "Columnas apiladas al 100%",
+   "Comparar"
+  ],
+  [
+   "g015",
+   "Columnas positivas y negativas",
+   "Comparar"
+  ],
+  [
+   "g016",
+   "Barras de ranking con pista",
+   "Comparar"
+  ],
+  [
+   "g018",
+   "Barras con posición",
+   "Comparar"
+  ],
+  [
+   "g019",
+   "Barras con el valor adentro",
+   "Comparar"
+  ],
+  [
+   "g020",
+   "Barras con el primero resaltado",
+   "Comparar"
+  ],
+  [
+   "g021",
+   "Barras de progreso con punto",
+   "Comparar"
+  ],
+  [
+   "g023",
+   "Barras con marca del mes anterior",
+   "Comparar"
+  ],
+  [
+   "g024",
+   "Barras apiladas por curso",
+   "Comparar"
+  ],
+  [
+   "g025",
+   "Barras apiladas al 100%",
+   "Comparar"
+  ],
+  [
+   "g026",
+   "Barras divergentes",
+   "Comparar"
+  ],
+  [
+   "g027",
+   "Barras en espejo",
+   "Comparar"
+  ],
+  [
+   "g028",
+   "Barras de bala contra meta",
+   "Comparar"
+  ],
+  [
+   "g029",
+   "Barras verticales de progreso",
+   "Comparar"
+  ],
+  [
+   "g030",
+   "Pesas: antes y después",
+   "Comparar"
+  ],
+  [
+   "g031",
+   "Pesas de tres meses",
+   "Comparar"
+  ],
+  [
+   "g032",
+   "Pesas verticales",
+   "Comparar"
+  ],
+  [
+   "g033",
+   "Línea suave con área",
+   "Tiempo"
+  ],
+  [
+   "g034",
+   "Línea recta con marcadores",
+   "Tiempo"
+  ],
+  [
+   "g035",
+   "Línea con valores en cada punto",
+   "Tiempo"
+  ],
+  [
+   "g036",
+   "Línea escalonada",
+   "Tiempo"
+  ],
+  [
+   "g037",
+   "Dos líneas con leyenda",
+   "Tiempo"
+  ],
+  [
+   "g038",
+   "Cuatro líneas, una resaltada",
+   "Tiempo"
+  ],
+  [
+   "g039",
+   "Área apilada",
+   "Tiempo"
+  ],
+  [
+   "g040",
+   "Área apilada al 100%",
+   "Tiempo"
+  ],
+  [
+   "g041",
+   "Línea con banda de rango",
+   "Tiempo"
+  ],
+  [
+   "g042",
+   "Línea con nota en el pico",
+   "Tiempo"
+  ],
+  [
+   "g043",
+   "Línea contra meta",
+   "Tiempo"
+  ],
+  [
+   "g044",
+   "Línea sobre y bajo cero",
+   "Tiempo"
+  ],
+  [
+   "g045",
+   "Línea con el último tramo resaltado",
+   "Tiempo"
+  ],
+  [
+   "g046",
+   "Paneles pequeños por área",
+   "Tiempo"
+  ],
+  [
+   "g047",
+   "Pendiente: antes y después",
+   "Tiempo"
+  ],
+  [
+   "g048",
+   "Pendiente con un área resaltada",
+   "Tiempo"
+  ],
+  [
+   "g049",
+   "Ranking en el tiempo",
+   "Tiempo"
+  ],
+  [
+   "g050",
+   "Línea de tiempo con hitos",
+   "Tiempo"
+  ],
+  [
+   "g051",
+   "Línea de tiempo vertical",
+   "Tiempo"
+  ],
+  [
+   "g052",
+   "Mini anillos sobre una línea",
+   "Tiempo"
+  ],
+  [
+   "g053",
+   "Calendario del mes",
+   "Tiempo"
+  ],
+  [
+   "g054",
+   "Calendario con valores",
+   "Tiempo"
+  ],
+  [
+   "g055",
+   "Calendario del año",
+   "Tiempo"
+  ],
+  [
+   "g056",
+   "Anillo grueso",
+   "Proporción"
+  ],
+  [
+   "g057",
+   "Anillo fino",
+   "Proporción"
+  ],
+  [
+   "g058",
+   "Anillo sobre disco",
+   "Proporción"
+  ],
+  [
+   "g059",
+   "Anillo de extremo plano",
+   "Proporción"
+  ],
+  [
+   "g060",
+   "Medidor de arco abierto",
+   "Proporción"
+  ],
+  [
+   "g061",
+   "Medidor de semicírculo",
+   "Proporción"
+  ],
+  [
+   "g062",
+   "Medidor con marcas",
+   "Proporción"
+  ],
+  [
+   "g063",
+   "Medidor con aguja",
+   "Proporción"
+  ],
+  [
+   "g064",
+   "Medidor con bandas",
+   "Proporción"
+  ],
+  [
+   "g065",
+   "Dona con extremos redondeados",
+   "Proporción"
+  ],
+  [
+   "g066",
+   "Dona fina",
+   "Proporción"
+  ],
+  [
+   "g067",
+   "Media dona",
+   "Proporción"
+  ],
+  [
+   "g068",
+   "Dona con líneas guía",
+   "Proporción"
+  ],
+  [
+   "g069",
+   "Pastel",
+   "Proporción"
+  ],
+  [
+   "g070",
+   "Tres mini donas",
+   "Proporción"
+  ],
+  [
+   "g071",
+   "Anillos concéntricos",
+   "Proporción"
+  ],
+  [
+   "g072",
+   "Barras radiales",
+   "Proporción"
+  ],
+  [
+   "g073",
+   "Barra segmentada alta",
+   "Proporción"
+  ],
+  [
+   "g074",
+   "Barra segmentada delgada",
+   "Proporción"
+  ],
+  [
+   "g075",
+   "Waffle de cuadros",
+   "Proporción"
+  ],
+  [
+   "g076",
+   "Waffle de círculos",
+   "Proporción"
+  ],
+  [
+   "g077",
+   "Waffles por área",
+   "Proporción"
+  ],
+  [
+   "g078",
+   "Pictograma de 10 personas",
+   "Proporción"
+  ],
+  [
+   "g079",
+   "Pictograma de 100 personas",
+   "Proporción"
+  ],
+  [
+   "g080",
+   "Cuencos de porcentaje",
+   "Proporción"
+  ],
+  [
+   "g081",
+   "Treemap con un curso resaltado",
+   "Proporción"
+  ],
+  [
+   "g082",
+   "Treemap en tonos",
+   "Proporción"
+  ],
+  [
+   "g083",
+   "Lista de medidores",
+   "Proporción"
+  ],
+  [
+   "g084",
+   "Anillo doble",
+   "Proporción"
+  ],
+  [
+   "g085",
+   "Mosaico",
+   "Proporción"
+  ],
+  [
+   "g086",
+   "Escala de satisfacción",
+   "Proporción"
+  ],
+  [
+   "g087",
+   "Histograma con barra resaltada",
+   "Distribución"
+  ],
+  [
+   "g088",
+   "Histograma horizontal",
+   "Distribución"
+  ],
+  [
+   "g090",
+   "Rango por curso",
+   "Distribución"
+  ],
+  [
+   "g091",
+   "Caja y bigotes",
+   "Distribución"
+  ],
+  [
+   "g092",
+   "Crestas",
+   "Distribución"
+  ],
+  [
+   "g094",
+   "Densidad con mediana",
+   "Distribución"
+  ],
+  [
+   "g095",
+   "Violines",
+   "Distribución"
+  ],
+  [
+   "g096",
+   "Dispersión",
+   "Distribución"
+  ],
+  [
+   "g097",
+   "Burbujas",
+   "Distribución"
+  ],
+  [
+   "g098",
+   "Dispersión con cuadrantes",
+   "Distribución"
+  ],
+  [
+   "g099",
+   "Dispersión con tendencia",
+   "Distribución"
+  ],
+  [
+   "g100",
+   "Mapa de calor con valores",
+   "Distribución"
+  ],
+  [
+   "g101",
+   "Mapa de calor solo color",
+   "Distribución"
+  ],
+  [
+   "g102",
+   "Cohortes",
+   "Distribución"
+  ],
+  [
+   "g103",
+   "Matriz de burbujas",
+   "Distribución"
+  ],
+  [
+   "g104",
+   "Embudo de barras",
+   "Flujo y ranking"
+  ],
+  [
+   "g105",
+   "Embudo en trapecio",
+   "Flujo y ranking"
+  ],
+  [
+   "g106",
+   "Embudo con conversión al lado",
+   "Flujo y ranking"
+  ],
+  [
+   "g107",
+   "Embudo vertical",
+   "Flujo y ranking"
+  ],
+  [
+   "g108",
+   "Cascada",
+   "Flujo y ranking"
+  ],
+  [
+   "g110",
+   "Ruta en chevrones",
+   "Flujo y ranking"
+  ],
+  [
+   "g111",
+   "Escalones acumulados",
+   "Flujo y ranking"
+  ],
+  [
+   "g112",
+   "Ciclo de pasos",
+   "Flujo y ranking"
+  ],
+  [
+   "g113",
+   "Podio",
+   "Flujo y ranking"
+  ],
+  [
+   "g114",
+   "Tabla con barras",
+   "Flujo y ranking"
+  ],
+  [
+   "g115",
+   "Tabla de calor",
+   "Flujo y ranking"
+  ],
+  [
+   "g116",
+   "Gantt del lanzamiento",
+   "Flujo y ranking"
+  ],
+  [
+   "g117",
+   "Radar de una serie",
+   "Flujo y ranking"
+  ],
+  [
+   "g118",
+   "Radar de dos series",
+   "Flujo y ranking"
+  ],
+  [
+   "g119",
+   "Tarjetas con tendencia",
+   "Cifras"
+  ],
+  [
+   "g120",
+   "Tarjeta de color con tendencia",
+   "Cifras"
+  ],
+  [
+   "g121",
+   "Cifra héroe",
+   "Cifras"
+  ],
+  [
+   "g122",
+   "Cifras con texto al lado",
+   "Cifras"
+  ],
+  [
+   "g123",
+   "Antes y ahora",
+   "Cifras"
+  ],
+  [
+   "g124",
+   "Cifra contra meta",
+   "Cifras"
+  ],
+  [
+   "g125",
+   "Cifra con anillo",
+   "Cifras"
+  ],
+  [
+   "g126",
+   "Cifras con minicolumnas",
+   "Cifras"
+  ],
+  [
+   "g130",
+   "Cifra con desglose",
+   "Cifras"
+  ],
+  [
+   "g131",
+   "Cifra con pictograma",
+   "Cifras"
+  ],
+  [
+   "g132",
+   "Brecha contra meta",
+   "Cifras"
+  ],
+  [
+   "g133",
+   "Columnas en azul y coral",
+   "Marca y tema"
+  ],
+  [
+   "g134",
+   "Anillo en verde",
+   "Marca y tema"
+  ],
+  [
+   "g135",
+   "Línea con área sobre fondo oscuro",
+   "Marca y tema"
+  ],
+  [
+   "g136",
+   "Dona sobre fondo oscuro",
+   "Marca y tema"
+  ],
+  [
+   "g137",
+   "Ranking en azul",
+   "Marca y tema"
+  ],
+  [
+   "g138",
+   "Mapa de calor en verde",
+   "Marca y tema"
+  ],
+  [
+   "g139",
+   "Embudo en azul",
+   "Marca y tema"
+  ],
+  [
+   "g140",
+   "Waffle en verde",
+   "Marca y tema"
+  ],
+  [
+   "g141",
+   "Treemap sobre fondo oscuro",
+   "Marca y tema"
+  ],
+  [
+   "g142",
+   "Cifras sobre fondo oscuro",
+   "Marca y tema"
+  ],
+  [
+   "g143",
+   "Barras radiales sobre fondo oscuro",
+   "Marca y tema"
+  ],
+  [
+   "g144",
+   "Crestas en azul",
+   "Marca y tema"
+  ],
+  [
+   "g145",
+   "Calendario sobre fondo oscuro",
+   "Marca y tema"
+  ],
+  [
+   "g146",
+   "Pendiente en verde",
+   "Marca y tema"
+  ],
+  [
+   "g147",
+   "Columnas agrupadas en azul y coral",
+   "Marca y tema"
+  ],
+  [
+   "g148",
+   "Medidor en verde",
+   "Marca y tema"
+  ],
+  [
+   "g149",
+   "Escala de satisfacción en azul",
+   "Marca y tema"
+  ],
+  [
+   "g151",
+   "Gantt en verde",
+   "Marca y tema"
+  ],
+  [
+   "g152",
+   "Semáforo sobre fondo oscuro",
+   "Marca y tema"
+  ]
+ ],
+ "no": [
+  [
+   "g006",
+   "Columnas con tapa",
+   "Comparar"
+  ],
+  [
+   "g017",
+   "Barras con el nombre arriba",
+   "Comparar"
+  ],
+  [
+   "g022",
+   "Barras con bloque numerado",
+   "Comparar"
+  ],
+  [
+   "g089",
+   "Puntos por persona",
+   "Distribución"
+  ],
+  [
+   "g093",
+   "Crestas con rango central",
+   "Distribución"
+  ],
+  [
+   "g109",
+   "Flujo de Sankey",
+   "Flujo y ranking"
+  ],
+  [
+   "g127",
+   "Cifras con píldora de variación",
+   "Cifras"
+  ],
+  [
+   "g128",
+   "Semáforo de indicadores",
+   "Cifras"
+  ],
+  [
+   "g129",
+   "Tarjetas de ranking",
+   "Cifras"
+  ],
+  [
+   "g150",
+   "Sankey sobre fondo oscuro",
+   "Marca y tema"
+  ]
+ ]
+}
