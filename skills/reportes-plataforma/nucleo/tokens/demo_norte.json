@@ -1,0 +1,64 @@
+{
+ "$schema": "../../schemas/marca.schema.json",
+ "id": "demo_norte",
+ "nombre": "Norte Analítica (ficticia)",
+ "ficticio": true,
+ "descripcion": "Consultora inventada con decks de fondo oscuro.",
+ "color": {
+  "primario": "2BA597",
+  "acento": "C4862A",
+  "extra": [],
+  "fondo": "1E2427",
+  "superficie": "283035",
+  "tinta": null,
+  "positivo": null,
+  "negativo": null
+ },
+ "tipografia": {
+  "titulos": "Segoe UI Semibold",
+  "texto": "Segoe UI",
+  "cifras": "Segoe UI Semibold",
+  "escala": {
+   "portada": 34,
+   "titulo": 20,
+   "subtitulo": 13,
+   "texto": 11,
+   "rotulo": 9,
+   "nota": 8,
+   "cifra": 30
+  },
+  "tracking_grande": -2
+ },
+ "espaciado": {
+  "unidad": 0.08,
+  "margen": 0.45,
+  "margen_superior": 0.3,
+  "pie_y": 5.27,
+  "columnas": 12,
+  "medianil": 0.2
+ },
+ "forma": {
+  "radio": 0.06,
+  "borde": 0,
+  "sombra": "ninguna"
+ },
+ "graficas": {
+  "pista": true,
+  "grosor_linea": 2.0,
+  "preferidas": [],
+  "evitar": []
+ },
+ "logo": {
+  "archivo": null,
+  "pastilla": null
+ },
+ "formato": {
+  "locale": "en-US",
+  "moneda": "USD",
+  "fecha": "MMM d, yyyy"
+ },
+ "lienzo": {
+  "ancho": 10,
+  "alto": 5.625
+ }
+}

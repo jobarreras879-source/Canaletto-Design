@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jobarreras879-source/Canaletto-Design/schemas/datos.schema.json",
+  "title": "Dataset normalizado de Canaletto",
+  "description": "Contrato entre las integraciones (TalentLMS, CSV, Excel, API...) y los generadores (dashboards, presentaciones, gráficas). Un valor que falta es null, nunca 0. No lleva datos personales (nombres, correos, teléfonos).",
+  "type": "object",
+  "required": ["version", "fuente", "periodo", "kpis", "series"],
+  "additionalProperties": false,
+  "$defs": {
+    "numero_o_nulo": {"type": ["number", "null"]},
+    "fecha": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "formato": {"enum": ["num", "pct", "moneda", "horas", "decimal"]}
+  },
+  "properties": {
+    "$schema": {"type": "string"},
+    "version": {"const": 1},
+    "titulo": {"type": "string"},
+    "fuente": {
+      "type": "object",
+      "required": ["tipo"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {"enum": ["talentlms", "talentcards", "csv", "excel", "google_sheets", "sql", "api", "manual", "demo"]},
+        "descripcion": {"type": "string"},
+        "generado": {"type": "string"},
+        "ficticio": {"type": "boolean"}
+      }
+    },
+    "periodo": {
+      "type": "object",
+      "required": ["etiqueta"],
+      "additionalProperties": false,
+      "properties": {
+        "inicio": {"$ref": "#/$defs/fecha"},
+        "fin": {"$ref": "#/$defs/fecha"},
+        "etiqueta": {"type": "string", "description": "Como se escribe en el entregable: 'Octubre 2026', 'T3 2026'"},
+        "anterior": {"type": ["string", "null"], "description": "Etiqueta del periodo de comparación"}
+      }
+    },
+    "formato": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "locale": {"type": "string", "pattern": "^[a-z]{2}-[A-Z]{2}$"},
+        "moneda": {"type": "string", "pattern": "^[A-Z]{3}$"}
+      }
+    },
+    "kpis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "nombre", "valor"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "nombre": {"type": "string"},
+          "valor": {"$ref": "#/$defs/numero_o_nulo"},
+          "anterior": {"$ref": "#/$defs/numero_o_nulo"},
+          "meta": {"$ref": "#/$defs/numero_o_nulo"},
+          "unidad": {"type": "string"},
+          "formato": {"$ref": "#/$defs/formato"},
+          "subir_es_bueno": {"type": "boolean"},
+          "tendencia": {"type": "array", "items": {"$ref": "#/$defs/numero_o_nulo"}},
+          "nota": {"type": "string"}
+        }
+      }
+    },
+    "series": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "nombre", "tipo", "puntos"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "nombre": {"type": "string"},
+          "tipo": {"enum": ["temporal", "categorica", "composicion", "distribucion", "relacion", "etapas", "plan"]},
+          "objetivo": {"enum": ["comparacion", "tendencia", "distribucion", "correlacion", "composicion", "jerarquia", "kpi",
+                                "progreso", "flujo", "geografico", "financiero", "estadistico"]},
+          "unidad": {"type": "string"},
+          "formato": {"$ref": "#/$defs/formato"},
+          "puntos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["x"],
+              "additionalProperties": false,
+              "properties": {
+                "x": {"type": ["string", "number"]},
+                "y": {"$ref": "#/$defs/numero_o_nulo"},
+                "y2": {"$ref": "#/$defs/numero_o_nulo", "description": "Segunda medida (antes/después, dispersión) o fin de una tarea"},
+                "z": {"$ref": "#/$defs/numero_o_nulo"},
+                "grupo": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "tablas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "columnas", "filas"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "nombre": {"type": "string"},
+          "columnas": {"type": "array", "items": {"type": "string"}},
+          "filas": {"type": "array", "items": {"type": "array"}}
+        }
+      }
+    },
+    "notas": {"type": "array", "items": {"type": "string"}}
+  }
+}

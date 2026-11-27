@@ -1,0 +1,3 @@
+-r requirements.txt
+# Opcional: render a PNG con LibreOffice en macOS y Linux (PDF -> PNG)
+pymupdf>=1.24

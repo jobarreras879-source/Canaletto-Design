@@ -51,3 +51,6 @@ Cada hallazgo lleva dónde está y cómo corregirlo (en el JSON de hallazgos o e
 - No modifiques archivos del cliente. Si escribes algo temporal, hazlo en el directorio de scratchpad de la sesión.
 - Distingue bloqueo de gusto: solo es bloqueo lo que un cliente notaría como error. No bloquees por preferencias.
 - Si todo está bien, dilo en pocas líneas. No rellenes el informe.
+
+## Dashboards y presentaciones genéricas (sin Excel)
+Cuando el entregable no es un reporte mensual de TalentLMS, revisa el dataset con `datos/scripts/validar_datos.py`, corre `revision/scripts/lint_pptx.py <deck> --perfil <perfil> --json revision.json` y mira los PNG. Escribe tus notas de 0 a 10 en `evaluacion.json` (formato en `revision/rubrica.md`), solo de lo que miraste, y da la puntuación con `revision/scripts/puntuar.py`. "Excel: no aplica" en el formato de salida.

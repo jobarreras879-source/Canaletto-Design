@@ -45,3 +45,4 @@ Lista solo las diapositivas con veredicto distinto de DEJAR y resume el resto en
   - Si falta un dato del perfil, el campo ya existe: "Detectamos X personas sin <dato>; si nos comparten el dato, lo importamos a la plataforma".
 - No inventes problemas para justificar tu intervención. "NO CAMBIAR NADA" es una respuesta válida y barata.
 - Sé breve: cada token de tu respuesta cuesta créditos al usuario.
+- Mide contra `nucleo/sistema_diseno.md` (§9, patrones genéricos) y, si te pasan el resultado de `revision/scripts/lint_pptx.py`, no repitas lo que ya marcó: tu valor está en lo que solo se ve mirando (jerarquía, composición, si el título dice la conclusión).

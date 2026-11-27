@@ -1,0 +1,60 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Python ${{ matrix.python }} en ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.12"]
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Dependencias
+        run: python -m pip install -r requirements.txt
+      - name: Pruebas unitarias, de integración, de esquemas y de peor caso
+        run: python -m unittest discover -s tests -v
+      - name: Privacidad (árbol e historial)
+        run: python scripts/escanear_privacidad.py --historial
+      - name: Catálogo de gráficas al día
+        run: |
+          python skills/reportes-plataforma/graficas/scripts/construir_catalogo.py
+          git diff --exit-code -- skills/reportes-plataforma/graficas/catalogo.json
+
+  instalacion:
+    name: Instalación con npx skills
+    runs-on: ubuntu-latest
+    env:
+      PYTHONIOENCODING: utf-8
+      CANALETTO_PRUEBA_NPX: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Lista, instala y corre un script desde la copia instalada
+        run: python -m unittest discover -s tests -p "test_repositorio.py" -v

@@ -1,5 +1,23 @@
+# Python
 __pycache__/
 *.pyc
+.venv/
+venv/
+
+# Office y sistema
 ~$*
 .DS_Store
 Thumbs.db
+
+# Salidas que se regeneran
+**/salida/
+**/_reporte/
+skills/reportes-plataforma/graficas/galeria/peor_caso/*.pptx
+
+# Datos y marcas reales: nunca en el repositorio
+marcas/
+skills/reportes-plataforma/motor/clientes/*.json
+skills/reportes-plataforma/motor/temas/*.py
+*.env
+.env
+!.env.example

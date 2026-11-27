@@ -1,0 +1,2 @@
+# Las dependencias viven dentro de la skill para que viajen con la instalación de npx skills
+-r skills/reportes-plataforma/requirements.txt

@@ -1,0 +1,31 @@
+{
+ "$schema": "../../schemas/dashboard.schema.json",
+ "titulo": "La adopción subió a 71%; falta Mantenimiento",
+ "subtitulo": "Bosque Educación · capacitación del personal",
+ "perfil": "demo_bosque",
+ "datos": "../../datos/ejemplos/bosque.json",
+ "audiencia": "operativo",
+ "dominio": "capacitacion",
+ "kpis": [
+  "activos",
+  "completados",
+  "horas",
+  "adopcion",
+  "inversion"
+ ],
+ "paneles": [
+  {
+   "serie": "finalizaciones",
+   "titulo": "Finalizaciones por mes",
+   "grafica": "linea"
+  },
+  {
+   "serie": "adopcion_area",
+   "titulo": "Adopción por área (meta 75%)"
+  },
+  {
+   "serie": "horas_persona",
+   "titulo": "Horas por persona en octubre"
+  }
+ ]
+}

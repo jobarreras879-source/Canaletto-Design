@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jobarreras879-source/Canaletto-Design/schemas/presentacion.schema.json",
+  "title": "Especificación de una presentación genérica de Canaletto",
+  "description": "Secuencia de diapositivas, cada una con una composición del catálogo (presentaciones/composiciones.md). Rutas relativas a este archivo.",
+  "type": "object",
+  "required": ["titulo", "perfil", "datos", "diapositivas"],
+  "additionalProperties": false,
+  "$defs": {
+    "panel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "serie": {"type": "string"},
+        "grafica": {"type": "string"},
+        "titulo": {"type": "string"},
+        "opciones": {"type": "object"}
+      },
+      "required": ["serie"]
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titulo"],
+      "properties": {
+        "titulo": {"type": "string", "maxLength": 80},
+        "texto": {"type": "string", "maxLength": 260},
+        "cifra": {"type": "string", "maxLength": 14},
+        "rotulo_cifra": {"type": "string", "maxLength": 40}
+      }
+    }
+  },
+  "properties": {
+    "$schema": {"type": "string"},
+    "titulo": {"type": "string"},
+    "tipo": {"enum": ["ejecutiva", "mensual", "comercial", "educativa", "capacitacion", "financiera", "resultados", "proyecto", "comparativa"]},
+    "perfil": {"type": "string"},
+    "datos": {"type": "string"},
+    "diapositivas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["composicion"],
+        "additionalProperties": false,
+        "properties": {
+          "composicion": {"enum": ["portada", "seccion", "cifras", "grafica", "dos_graficas", "grafica_cifras", "hallazgos", "cierre"]},
+          "titulo": {"type": "string", "maxLength": 90},
+          "subtitulo": {"type": "string", "maxLength": 120},
+          "lectura": {"type": "string", "maxLength": 260, "description": "Panel de lectura: una causa, una decisión o una advertencia (2–3 líneas)"},
+          "kpis": {"type": "array", "items": {"type": "string"}, "maxItems": 4},
+          "panel": {"$ref": "#/$defs/panel"},
+          "paneles": {"type": "array", "items": {"$ref": "#/$defs/panel"}, "maxItems": 2},
+          "items": {"type": "array", "items": {"$ref": "#/$defs/item"}, "maxItems": 3}
+        }
+      }
+    }
+  }
+}

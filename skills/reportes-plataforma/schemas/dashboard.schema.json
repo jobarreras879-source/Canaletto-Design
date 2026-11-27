@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jobarreras879-source/Canaletto-Design/schemas/dashboard.schema.json",
+  "title": "Especificación de un dashboard estático de Canaletto",
+  "description": "Qué KPI y qué paneles lleva un dashboard, con qué perfil de marca y de qué dataset normalizado. Las rutas son relativas a este archivo.",
+  "type": "object",
+  "required": ["titulo", "perfil", "datos", "kpis", "paneles"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "titulo": {"type": "string", "minLength": 1, "maxLength": 90},
+    "subtitulo": {"type": "string"},
+    "perfil": {"type": "string", "description": "id de un perfil de marca o ruta a su .json"},
+    "datos": {"type": "string", "description": "ruta al dataset normalizado (schemas/datos.schema.json)"},
+    "tipo": {"enum": ["estatico", "interactivo"], "default": "estatico",
+             "description": "Solo 'estatico' en PPTX. 'interactivo' se rechaza: un PPTX no filtra ni tiene tooltips."},
+    "audiencia": {"enum": ["ejecutivo", "operativo", "analitico"], "default": "ejecutivo"},
+    "dominio": {"enum": ["ejecutivo", "rrhh", "capacitacion", "ventas", "finanzas", "marketing", "operaciones", "proyectos", "tecnologia", "web"]},
+    "kpis": {"type": "array", "items": {"type": "string"}, "maxItems": 5},
+    "tendencias": {"type": "object", "additionalProperties": {"type": "string"},
+                   "description": "KPI -> id de una serie temporal cuyos valores se dibujan como minilínea en la tarjeta"},
+    "paneles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "titulo": {"type": "string"},
+          "serie": {"type": "string"},
+          "kpi": {"type": "string"},
+          "grafica": {"type": "string", "description": "función del kit o 'auto' (selector)"},
+          "ancho": {"type": "integer", "minimum": 1, "maximum": 3},
+          "opciones": {"type": "object"}
+        },
+        "oneOf": [{"required": ["serie"]}, {"required": ["kpi"]}]
+      }
+    },
+    "nota": {"type": "string"}
+  }
+}

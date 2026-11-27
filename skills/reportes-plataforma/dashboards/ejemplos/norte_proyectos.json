@@ -1,0 +1,45 @@
+{
+ "$schema": "../../schemas/dashboard.schema.json",
+ "titulo": "Revenue up 11%, margin down 1.8 points",
+ "subtitulo": "Norte Analítica · projects and finance",
+ "perfil": "demo_norte",
+ "datos": "../../datos/ejemplos/norte.json",
+ "audiencia": "analitico",
+ "dominio": "proyectos",
+ "kpis": [
+  "ingresos",
+  "margen",
+  "a_tiempo",
+  "utilizacion"
+ ],
+ "tendencias": {
+  "ingresos": "ingresos_mes"
+ },
+ "paneles": [
+  {
+   "serie": "puente_margen",
+   "titulo": "Margin bridge, Q2 to Q3 (USD k)",
+   "opciones": {
+    "base_cero": false
+   }
+  },
+  {
+   "serie": "proyectos",
+   "titulo": "Hours vs margin by industry",
+   "opciones": {
+    "tendencia": true,
+    "etiquetas": "ninguna",
+    "resaltar": [
+     "Public sector"
+    ]
+   }
+  },
+  {
+   "serie": "plan",
+   "titulo": "Program plan (weeks)",
+   "opciones": {
+    "hoy": 12
+   }
+  }
+ ]
+}

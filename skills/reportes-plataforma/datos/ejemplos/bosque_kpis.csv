@@ -1,0 +1,6 @@
+id,nombre,valor,anterior,meta,unidad,formato,subir_es_bueno
+activos,Personas activas,1.284,1.190,,personas,num,si
+completados,Cursos completados,2.316,1.988,,inscripciones,num,si
+horas,Horas de formación,"6.842,5",6.120,,horas,horas,si
+adopcion,Adopción,"0,712","0,664","0,75",%,pct,si
+inversion,Inversión del mes,48.200,51.000,,EUR,moneda,no

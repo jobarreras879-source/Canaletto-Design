@@ -18,7 +18,7 @@ from collections import Counter
 
 from PIL import Image, ImageDraw, ImageOps
 
-CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
+from _navegador import chrome_o_error  # noqa: E402  (Chrome en Windows, macOS o Linux)
 
 
 def recortar(entrada, salida, max_lado=700, umbral_alfa=8):
@@ -61,7 +61,7 @@ def svg_a_png(svg_texto, salida, ancho=1200, alto=None):
     open(tmp_html, 'w', encoding='utf-8').write(
         '<html><body style="margin:0;background:transparent"><img src="file:///%s" style="width:%dpx;height:%dpx;'
         'display:block"></body></html>' % (os.path.abspath(tmp_svg).replace('\\', '/'), ancho, alto))
-    subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
+    subprocess.run([chrome_o_error(), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
                     '--default-background-color=00000000', '--window-size=%d,%d' % (ancho, alto),
                     '--screenshot=%s' % os.path.abspath(salida), tmp_html],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)

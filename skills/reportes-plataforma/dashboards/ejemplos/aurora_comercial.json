@@ -1,0 +1,31 @@
+{
+ "$schema": "../../schemas/dashboard.schema.json",
+ "titulo": "Ventas de octubre: 2.4% sobre la meta",
+ "subtitulo": "Aurora Logística · tablero comercial",
+ "perfil": "demo_aurora",
+ "datos": "../../datos/ejemplos/aurora.json",
+ "tipo": "estatico",
+ "audiencia": "ejecutivo",
+ "dominio": "ventas",
+ "kpis": [
+  "ventas",
+  "pedidos",
+  "a_tiempo",
+  "reclamos"
+ ],
+ "tendencias": {
+  "ventas": "ventas_mes"
+ },
+ "paneles": [
+  {
+   "serie": "ventas_mes",
+   "titulo": "Ventas por mes (millones de COP)",
+   "grafica": "columnas",
+   "ancho": 2
+  },
+  {
+   "serie": "desvio_region",
+   "titulo": "Desviación contra presupuesto por región"
+  }
+ ]
+}

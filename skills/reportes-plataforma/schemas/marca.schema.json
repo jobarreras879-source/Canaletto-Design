@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jobarreras879-source/Canaletto-Design/schemas/marca.schema.json",
+  "title": "Perfil de marca de Canaletto (design tokens)",
+  "description": "Colores, tipografía, espaciado, formas, gráficas, logo y formatos de una marca. Los perfiles reales de clientes viven fuera del repositorio (<proyecto>/marcas/); en nucleo/tokens/ solo hay perfiles ficticios.",
+  "type": "object",
+  "required": ["id", "nombre", "color", "tipografia"],
+  "additionalProperties": false,
+  "$defs": {
+    "hex": {"type": "string", "pattern": "^#?[0-9A-Fa-f]{6}$"},
+    "hex_o_nulo": {"oneOf": [{"$ref": "#/$defs/hex"}, {"type": "null"}]},
+    "pulgadas": {"type": "number", "minimum": 0, "maximum": 20}
+  },
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "pattern": "^[a-z0-9_-]+$"},
+    "nombre": {"type": "string", "minLength": 1},
+    "ficticio": {"type": "boolean", "description": "true en los perfiles de demostración"},
+    "descripcion": {"type": "string"},
+    "color": {
+      "type": "object",
+      "required": ["primario"],
+      "additionalProperties": false,
+      "properties": {
+        "primario": {"$ref": "#/$defs/hex", "description": "Color principal: el dato que importa, títulos de acento"},
+        "acento": {"$ref": "#/$defs/hex_o_nulo", "description": "Segundo color de la marca (segunda serie)"},
+        "extra": {"type": "array", "items": {"$ref": "#/$defs/hex"}, "maxItems": 6, "description": "Más colores de serie, ya validados con dataviz"},
+        "fondo": {"$ref": "#/$defs/hex", "description": "Superficie de la diapositiva"},
+        "superficie": {"$ref": "#/$defs/hex_o_nulo", "description": "Paneles y tarjetas (si la marca los usa)"},
+        "tinta": {"$ref": "#/$defs/hex_o_nulo", "description": "Texto principal; null = se calcula con contraste suficiente"},
+        "positivo": {"$ref": "#/$defs/hex_o_nulo"},
+        "negativo": {"$ref": "#/$defs/hex_o_nulo"}
+      }
+    },
+    "tipografia": {
+      "type": "object",
+      "required": ["texto"],
+      "additionalProperties": false,
+      "properties": {
+        "titulos": {"type": "string"},
+        "texto": {"type": "string"},
+        "cifras": {"type": "string"},
+        "escala": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "portada": {"type": "number", "minimum": 20, "maximum": 72},
+            "titulo": {"type": "number", "minimum": 14, "maximum": 40},
+            "subtitulo": {"type": "number", "minimum": 10, "maximum": 24},
+            "texto": {"type": "number", "minimum": 9, "maximum": 18},
+            "rotulo": {"type": "number", "minimum": 7.5, "maximum": 14},
+            "nota": {"type": "number", "minimum": 7, "maximum": 11},
+            "cifra": {"type": "number", "minimum": 18, "maximum": 72}
+          }
+        },
+        "tracking_grande": {"type": "number", "description": "Espaciado en centésimas de punto por pt de tamaño para 20 pt o más (apple-design §15); por defecto -2"}
+      }
+    },
+    "espaciado": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unidad": {"$ref": "#/$defs/pulgadas", "description": "Paso base de la retícula (pulgadas)"},
+        "margen": {"$ref": "#/$defs/pulgadas"},
+        "margen_superior": {"$ref": "#/$defs/pulgadas"},
+        "pie_y": {"$ref": "#/$defs/pulgadas"},
+        "columnas": {"type": "integer", "minimum": 1, "maximum": 24},
+        "medianil": {"$ref": "#/$defs/pulgadas"}
+      }
+    },
+    "forma": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "radio": {"$ref": "#/$defs/pulgadas"},
+        "borde": {"type": "number", "minimum": 0, "maximum": 6, "description": "Grosor de borde en pt (0 = sin borde)"},
+        "sombra": {"enum": ["ninguna", "suave"]}
+      }
+    },
+    "graficas": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pista": {"type": "boolean"},
+        "grosor_linea": {"type": "number", "minimum": 1, "maximum": 4},
+        "preferidas": {"type": "array", "items": {"type": "string"}, "description": "Funciones del kit que la marca ya usa"},
+        "evitar": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "logo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "archivo": {"type": ["string", "null"], "description": "Ruta relativa al perfil; null si no hay logo"},
+        "pastilla": {"$ref": "#/$defs/hex_o_nulo", "description": "Fondo detrás del logo cuando su color no se lee"}
+      }
+    },
+    "formato": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "locale": {"type": "string", "pattern": "^[a-z]{2}-[A-Z]{2}$"},
+        "moneda": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "fecha": {"type": "string", "description": "Ejemplo: 'd MMM yyyy'"}
+      }
+    },
+    "lienzo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ancho": {"type": "number"},
+        "alto": {"type": "number"}
+      }
+    }
+  }
+}

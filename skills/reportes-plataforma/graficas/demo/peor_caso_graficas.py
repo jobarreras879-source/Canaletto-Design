@@ -17,7 +17,7 @@ SKILL = os.path.dirname(os.path.dirname(AQUI))
 sys.path.insert(0, os.path.join(SKILL, 'graficas', 'scripts'))
 sys.path.insert(0, os.path.join(SKILL, 'motor', 'scripts'))
 
-from graficas import Graficas, paleta  # noqa: E402
+from graficas import Graficas, paleta, formatos, numero, pct  # noqa: E402
 from demo_graficas import diapositiva  # noqa: E402
 
 LARGO = 'Capacitación_obligatoria_de_seguridad_industrial_para_planta_norte_2026_versión_final'
@@ -64,6 +64,33 @@ def main():
     g.linea(s, 4.1, 3.6, 2.4, 1.5, ['oct'], [('Activos', [1])])
     g.cifra(s, 6.9, 2.6, 2.6, 1.1, '1', 'Usuario activo', delta=0, periodo='vs septiembre', tendencia=[1, 1])
     g.pesas(s, 6.9, 3.75, 2.65, 1.35, ['Único'], [1], [1])
+
+    # 4 · gráficas nuevas al límite, vacías y con un solo dato
+    s = diapositiva(prs, g, 'Gráficas nuevas: al límite, vacías y con un solo dato', 4)
+    g.apiladas(s, 0.45, 0.95, 3.0, 1.9, [LARGO, 'B', 'C'], [('Completados', [125430, 1, 0]), ('Sin iniciar', [98450, 0, 0])])
+    g.apiladas(s, 3.65, 0.95, 2.9, 1.9, ['Único'], [('Completados', [1])], orientacion='barras', porcentaje=True)
+    g.divergentes(s, 6.75, 0.95, 2.8, 1.9, [LARGO, 'Sin cambio', 'Baja fuerte'], [1250000, 0, -980000])
+    g.cascada(s, 0.45, 3.05, 3.0, 2.05, [('Inicio', 0, 'total'), ('Altas', 0, 'delta'), ('Cierre', 0, 'total')])
+    g.histograma(s, 3.65, 3.05, 2.9, 2.05, [5.0])
+    g.gantt(s, 6.75, 3.05, 2.8, 2.05, [(LARGO, 0, 0)], hoy=0)
+
+    # 5 · idiomas, monedas, decimales, negativos, huecos y paleta de bajo contraste
+    s = diapositiva(prs, g, 'Idiomas, monedas, negativos, huecos y bajo contraste', 5)
+    f_es = formatos('es-ES', 'EUR')
+    g.columnas(s, 0.45, 0.95, 3.0, 1.9, ['T1', 'T2', 'T3', 'T4'], [1250000.5, 980000.25, None, 2400000.75],
+               formato=f_es['moneda_compacta'], resaltar=-1)
+    f_br = formatos('pt-BR', 'BRL')
+    g.barras(s, 3.65, 0.95, 2.9, 1.9, ['Treinamento de segurança do trabalho', 'Atendimento ao cliente', 'Integração'],
+             [1234.56, 987.6, 12.3], formato=lambda v: f_br['moneda'](v, 2))
+    g.linea(s, 6.75, 0.95, 2.8, 1.9, ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            [('Net change', [-12.5, 8.25, None, 14.0, -3.75, 22.5])], minimo_cero=False, formato=lambda v: numero(v, 1, 'en-US'))
+    g.bala(s, 0.45, 3.05, 3.0, 2.05, ['Casi nada', 'Todo', 'Por encima'], [0.001, 1.0, 1.35], 0.75, maximo=1.0,
+           formato=lambda v: pct(v, 1))
+    baja = Graficas(paleta('F2E94E', acento='F7D9A8'))      # amarillo pálido: el validador de dataviz lo rechaza
+    baja.columnas(s, 3.65, 3.05, 2.9, 1.75, ['a', 'b', 'c'], [3, 5, 8], resaltar=-1)
+    g._texto(s.shapes, 3.65, 4.85, 2.9, 0.3, 'Paleta de bajo contraste: el texto se ajusta solo, las barras no. '
+             'Corre validate_palette.js y usa un paso más oscuro.', 7.5, g.p['tinta3'], ajustar=True, anchor='t')
+    g.pendiente(s, 6.75, 3.05, 2.8, 2.05, ['Idéntico', 'Abajo'], [5, 9], [5, -2], nombres=('Antes', 'Después'))
 
     salida_dir = os.path.join(SKILL, 'graficas', 'galeria', 'peor_caso')
     os.makedirs(salida_dir, exist_ok=True)

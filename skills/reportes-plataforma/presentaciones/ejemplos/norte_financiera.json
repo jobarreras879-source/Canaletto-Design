@@ -1,0 +1,74 @@
+{
+ "$schema": "../../schemas/presentacion.schema.json",
+ "titulo": "Q3 business review",
+ "tipo": "financiera",
+ "perfil": "demo_norte",
+ "datos": "../../datos/ejemplos/norte.json",
+ "diapositivas": [
+  {
+   "composicion": "portada",
+   "titulo": "Q3 business review",
+   "subtitulo": "Norte Analítica · board meeting"
+  },
+  {
+   "composicion": "cifras",
+   "titulo": "Revenue beat target; margin slipped 1.8 points",
+   "kpis": [
+    "ingresos",
+    "margen",
+    "a_tiempo",
+    "utilizacion"
+   ]
+  },
+  {
+   "composicion": "grafica",
+   "titulo": "Volume added more margin than staff costs took away",
+   "panel": {
+    "serie": "puente_margen",
+    "titulo": "Margin bridge, Q2 to Q3 (USD thousands)",
+    "opciones": {
+     "base_cero": false
+    }
+   },
+   "lectura": "Staff cost rose with the Build phase of two public-sector programs; it should ease after the November rollout."
+  },
+  {
+   "composicion": "dos_graficas",
+   "titulo": "Larger projects run at thinner margins",
+   "paneles": [
+    {
+     "serie": "proyectos",
+     "titulo": "Hours vs margin by industry",
+     "opciones": {
+      "tendencia": true,
+      "etiquetas": "ninguna",
+      "resaltar": [
+       "Public sector"
+      ]
+     }
+    },
+    {
+     "serie": "plan",
+     "titulo": "Program plan (weeks)",
+     "opciones": {
+      "hoy": 12
+     }
+    }
+   ]
+  },
+  {
+   "composicion": "cierre",
+   "titulo": "Next steps",
+   "items": [
+    {
+     "titulo": "Reprice public-sector renewals",
+     "texto": "Owner: sales · proposal for the December board"
+    },
+    {
+     "titulo": "Cap subcontracting at 8% of cost",
+     "texto": "Owner: delivery · from Q4"
+    }
+   ]
+  }
+ ]
+}

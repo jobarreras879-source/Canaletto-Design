@@ -1,0 +1,6 @@
+id,nombre,valor,anterior,meta,unidad,formato,subir_es_bueno
+ventas,Ventas del mes,1.842.500.000,1.716.300.000,1.800.000.000,COP,moneda,si
+pedidos,Pedidos entregados,12.480,11.935,,pedidos,num,si
+ticket,Ticket promedio,147.636,143.800,,COP,moneda,si
+a_tiempo,Entregas a tiempo,"0,934","0,951","0,95",%,pct,si
+reclamos,Reclamos,212,187,,tickets,num,no

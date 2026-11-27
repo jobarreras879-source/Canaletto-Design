@@ -1,0 +1,93 @@
+{
+ "$schema": "../../schemas/presentacion.schema.json",
+ "titulo": "Resultados comerciales · octubre 2026",
+ "tipo": "ejecutiva",
+ "perfil": "demo_aurora",
+ "datos": "../../datos/ejemplos/aurora.json",
+ "diapositivas": [
+  {
+   "composicion": "portada",
+   "titulo": "Resultados comerciales de octubre",
+   "subtitulo": "Aurora Logística · comité de dirección"
+  },
+  {
+   "composicion": "cifras",
+   "titulo": "Octubre cerró 2.4% sobre la meta de ventas",
+   "kpis": [
+    "ventas",
+    "pedidos",
+    "a_tiempo",
+    "reclamos"
+   ],
+   "lectura": "La entrega a tiempo bajó por segundo mes y los reclamos subieron 13%: el crecimiento está presionando la operación del Caribe."
+  },
+  {
+   "composicion": "grafica",
+   "titulo": "Doce meses de crecimiento, con octubre como récord",
+   "panel": {
+    "serie": "ventas_mes",
+    "grafica": "columnas",
+    "titulo": "Ventas por mes (millones de COP)"
+   },
+   "lectura": "Desde marzo las ventas crecen todos los meses salvo julio. Octubre suma 126 millones sobre septiembre."
+  },
+  {
+   "composicion": "dos_graficas",
+   "titulo": "Andina sostiene el mes; Caribe queda 29 millones abajo",
+   "paneles": [
+    {
+     "serie": "ventas_region",
+     "titulo": "Ventas por región (millones)"
+    },
+    {
+     "serie": "desvio_region",
+     "titulo": "Desviación contra presupuesto"
+    }
+   ]
+  },
+  {
+   "composicion": "grafica_cifras",
+   "titulo": "Uno de cada doce prospectos termina en venta",
+   "panel": {
+    "serie": "embudo",
+    "titulo": "Embudo comercial de octubre"
+   },
+   "kpis": [
+    "ticket",
+    "pedidos"
+   ]
+  },
+  {
+   "composicion": "hallazgos",
+   "titulo": "Dos decisiones para noviembre",
+   "items": [
+    {
+     "titulo": "Reforzar la flota del Caribe",
+     "texto": "La región perdió presupuesto y concentra los retrasos. Dos rutas nuevas cubrirían la demanda de diciembre.",
+     "cifra": "−29",
+     "rotulo_cifra": "millones contra presupuesto"
+    },
+    {
+     "titulo": "Cuidar la entrega a tiempo",
+     "texto": "Bajó de 95% a 93%. Fijar una alerta semanal por ruta antes de que la temporada alta la empuje más abajo.",
+     "cifra": "93%",
+     "rotulo_cifra": "entregas a tiempo"
+    }
+   ]
+  },
+  {
+   "composicion": "cierre",
+   "titulo": "Próximos pasos",
+   "items": [
+    {
+     "titulo": "Aprobar dos rutas para el Caribe",
+     "texto": "Responsable: operaciones · antes del 15 de noviembre"
+    },
+    {
+     "titulo": "Alerta semanal de entregas por ruta",
+     "texto": "Responsable: calidad · desde la semana 46"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "$schema": "../../schemas/marca.schema.json",
+ "id": "demo_bosque",
+ "nombre": "Bosque Educación (ficticia)",
+ "ficticio": true,
+ "descripcion": "Institución educativa inventada. Verde y mostaza, tipografía Century Gothic.",
+ "color": {
+  "primario": "2E7D4F",
+  "acento": "BA7F0A",
+  "extra": [],
+  "fondo": "FBFAF6",
+  "superficie": "F1EFE7",
+  "tinta": null,
+  "positivo": null,
+  "negativo": null
+ },
+ "tipografia": {
+  "titulos": "Century Gothic",
+  "texto": "Segoe UI",
+  "cifras": "Century Gothic",
+  "escala": {
+   "portada": 34,
+   "titulo": 20,
+   "subtitulo": 13,
+   "texto": 11,
+   "rotulo": 9,
+   "nota": 8,
+   "cifra": 30
+  },
+  "tracking_grande": -2
+ },
+ "espaciado": {
+  "unidad": 0.08,
+  "margen": 0.45,
+  "margen_superior": 0.3,
+  "pie_y": 5.27,
+  "columnas": 12,
+  "medianil": 0.2
+ },
+ "forma": {
+  "radio": 0.06,
+  "borde": 0,
+  "sombra": "ninguna"
+ },
+ "graficas": {
+  "pista": true,
+  "grosor_linea": 2.0,
+  "preferidas": [],
+  "evitar": []
+ },
+ "logo": {
+  "archivo": null,
+  "pastilla": null
+ },
+ "formato": {
+  "locale": "es-ES",
+  "moneda": "EUR",
+  "fecha": "d MMM yyyy"
+ },
+ "lienzo": {
+  "ancho": 10,
+  "alto": 5.625
+ }
+}

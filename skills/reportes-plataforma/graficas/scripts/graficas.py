@@ -11,7 +11,7 @@ marcas finas, extremo del dato redondeado y base recta, rejilla en línea fina s
 nunca en el color del dato, un solo eje, color por la función del dato y nada de adornos.
 
 Uso:
-    import sys; sys.path.insert(0, r'<skill>\\graficas\\scripts')
+    import sys; sys.path.insert(0, '<carpeta de la skill>/graficas/scripts')
     from graficas import Graficas, paleta
     g = Graficas(paleta('0E7C86', acento='F2A33A'), fuente='Segoe UI', fuente_cifras='Segoe UI Semibold')
     g.columnas(diapositiva, 0.6, 1.3, 4.2, 3.0, ['may', 'jun', 'jul'], [212, 298, 402], resaltar=-1)
@@ -207,16 +207,43 @@ _ARCHIVOS = {
 _CACHE_FUENTES = {}
 
 
+def _carpetas_fuentes():
+    """Carpetas de fuentes de Windows, macOS (Office instala las suyas ahí) y Linux."""
+    casa = os.path.expanduser('~')
+    rutas = [os.environ.get('CANALETTO_FUENTES'),
+             os.path.join(os.environ.get('WINDIR', r'C:\Windows'), 'Fonts'),
+             os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Microsoft', 'Windows', 'Fonts'),
+             '/Library/Fonts', os.path.join(casa, 'Library', 'Fonts'),
+             '/Applications/Microsoft PowerPoint.app/Contents/Resources/DFonts',
+             '/usr/share/fonts', '/usr/local/share/fonts', os.path.join(casa, '.fonts'),
+             os.path.join(casa, '.local', 'share', 'fonts')]
+    return [r for r in rutas if r and os.path.isdir(r)]
+
+
+def _buscar_archivo_fuente(archivo):
+    objetivo = archivo.lower()
+    for carpeta in _carpetas_fuentes():
+        directo = os.path.join(carpeta, archivo)
+        if os.path.exists(directo):
+            return directo
+        for raiz, _, archivos in os.walk(carpeta):        # Linux y macOS guardan fuentes en subcarpetas
+            for a in archivos:
+                if a.lower() == objetivo:
+                    return os.path.join(raiz, a)
+    return None
+
+
 def _fuente_pil(fuente, negrita):
     clave = (fuente.lower(), bool(negrita))
     if clave in _CACHE_FUENTES:
         return _CACHE_FUENTES[clave]
     f = None
     archivo = _ARCHIVOS.get(clave) or _ARCHIVOS.get((fuente.lower(), False))
-    if archivo:
+    ruta = _buscar_archivo_fuente(archivo) if archivo else None
+    if ruta:
         try:
             from PIL import ImageFont
-            f = ImageFont.truetype(os.path.join(os.environ.get('WINDIR', r'C:\Windows'), 'Fonts', archivo), 200)
+            f = ImageFont.truetype(ruta, 200)
         except Exception:
             f = None
     _CACHE_FUENTES[clave] = f
@@ -224,10 +251,13 @@ def _fuente_pil(fuente, negrita):
 
 
 def ancho_texto(txt, size, fuente='Segoe UI', negrita=False):
-    """Ancho aproximado en pulgadas con la fuente real de Windows (4% de holgura por el render)."""
+    """Ancho aproximado en pulgadas con la fuente real (4% de holgura por el render).
+
+    Si la fuente no está instalada (Linux sin Office, CI), usa una estimación conservadora: 0.56 em por
+    carácter, un poco más ancha que Segoe UI, para que los recortes con "…" sigan del lado seguro."""
     f = _fuente_pil(fuente, negrita)
     if f is None:
-        return len(txt) * size * 0.54 / 72.0
+        return len(txt) * size * 0.56 / 72.0
     return f.getlength(txt) * size / 200.0 / 72.0 * 1.04
 
 
@@ -246,14 +276,87 @@ def recortar(txt, ancho, size, fuente='Segoe UI', negrita=False):
     return (txt[:lo].rstrip() + '…') if lo else '…'
 
 
+def _redondear(v, dec):
+    """Redondeo comercial (la mitad hacia arriba): 2.5 -> 3 y 1.25 -> 1.3, como espera quien lee un reporte.
+    El formato de Python redondea al par (2.5 -> 2), que en una cifra publicada parece un error."""
+    from decimal import ROUND_HALF_UP, Decimal
+    return Decimal(repr(abs(v))).quantize(Decimal(1).scaleb(-dec), rounding=ROUND_HALF_UP)
+
+
 def num(v, dec=0):
-    """1224 -> '1,224' (miles con coma, como en los reportes)."""
-    return f'{v:,.{dec}f}'
+    """1224 -> '1,224' (miles con coma, como en los reportes). Negativos con el signo menos tipográfico."""
+    q = _redondear(v, dec)
+    return ('−' if v < 0 and q != 0 else '') + f'{q:,.{dec}f}'
 
 
 def pct(r, dec=0):
     """0.63 -> '63%'."""
-    return f'{r * 100:.{dec}f}%'
+    q = _redondear(r * 100, dec)
+    return ('−' if r < 0 and q != 0 else '') + f'{q:.{dec}f}%'
+
+
+# Separadores de miles y decimales por idioma, y símbolo de moneda (antes o después de la cifra).
+LOCALES = {'es-MX': (',', '.'), 'en-US': (',', '.'), 'es-US': (',', '.'), 'es-CO': ('.', ','),
+           'es-ES': ('.', ','), 'es-AR': ('.', ','), 'es-CL': ('.', ','), 'es-PE': (',', '.'),
+           'pt-BR': ('.', ','), 'de-DE': ('.', ','), 'fr-FR': (' ', ','), 'en-GB': (',', '.')}
+MONEDAS = {'MXN': ('$', False), 'USD': ('US$', False), 'EUR': ('€', True), 'BRL': ('R$', False),
+           'COP': ('$', False), 'PEN': ('S/', False), 'CLP': ('$', False), 'ARS': ('$', False),
+           'GBP': ('£', False), 'GTQ': ('Q', False)}
+
+
+def numero(v, dec=0, locale='es-MX'):
+    """Número con los separadores del idioma: numero(1224.5, 1, 'es-ES') -> '1.224,5'. Negativos con '−'."""
+    miles, decimal = LOCALES.get(locale, (',', '.'))
+    q = _redondear(v, dec)
+    s = f'{q:,.{dec}f}'.replace(',', '\0').replace('.', decimal).replace('\0', miles)
+    return ('−' if v < 0 and q != 0 else '') + s
+
+
+def moneda(v, codigo='MXN', dec=0, locale='es-MX', compacta=False):
+    """Importe con su símbolo: moneda(1250000, 'EUR', locale='es-ES', compacta=True) -> '1,3 M €'.
+    compacta usa 'k' y 'M' para cifras grandes (ejes y tarjetas); nunca cambia el valor, solo su escritura."""
+    simbolo, despues = MONEDAS.get(codigo, (codigo + ' ', False))
+    sufijo = ''
+    if compacta and abs(v) >= 1e6:
+        v, sufijo, dec = v / 1e6, ' M', max(dec, 1)
+    elif compacta and abs(v) >= 1e4:
+        v, sufijo, dec = v / 1e3, ' k', max(dec, 0)
+    cifra = numero(v, dec, locale) + sufijo
+    if despues:
+        return cifra + ' ' + simbolo
+    return ('−' + simbolo + cifra[1:]) if cifra.startswith('−') else simbolo + cifra
+
+
+def formatos(locale='es-MX', codigo_moneda='MXN'):
+    """Funciones de formato para pasar a las gráficas (formato=...) según el perfil de marca."""
+    def _p(r, dec=0):
+        return numero(r * 100, dec, locale) + (' %' if locale.startswith(('fr', 'de')) else '%')
+    return {'num': lambda v, dec=0: numero(v, dec, locale), 'pct': _p,
+            'moneda': lambda v, dec=0: moneda(v, codigo_moneda, dec, locale),
+            'moneda_compacta': lambda v, dec=0: moneda(v, codigo_moneda, dec, locale, compacta=True)}
+
+
+class DatosNoValidos(ValueError):
+    """Los datos no se pueden dibujar tal cual en esta gráfica. El kit avisa en lugar de cambiarlos."""
+
+
+def _validar(valores, grafica, negativos=True, nulos=False):
+    """Revisa que los valores sean números. Nunca los corrige: si algo no encaja, lo dice y sugiere qué hacer."""
+    for v in valores:
+        if v is None:
+            if not nulos:
+                raise DatosNoValidos('%s: hay valores vacíos (None). Quita esas filas o pon el valor real; '
+                                     'el kit no rellena datos.' % grafica)
+            continue
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or math.isnan(v) or math.isinf(v):
+            raise DatosNoValidos('%s: %r no es un número.' % (grafica, v))
+        if v < 0 and not negativos:
+            raise DatosNoValidos('%s: hay valores negativos (%s). Usa divergentes(), cascada() o una línea '
+                                 'sin mínimo en cero.' % (grafica, num(v)))
+
+
+def _reales(valores):
+    return [v for v in valores if v is not None]
 
 
 # ----------------------------------------------------------------------------- formas
@@ -565,6 +668,29 @@ def _persona(shapes, x, y, w, color):
 
 # ----------------------------------------------------------------------------- gráficas
 
+# Textos fijos de las gráficas por idioma (Graficas(..., idioma='en')). Lo demás lo escribe quien llama.
+TEXTOS = {
+    'es': {'sin_datos_periodo': 'Sin datos en el periodo', 'sin_datos': 'Sin datos', 'sd': 's/d', 'otros': 'Otros (%d)',
+           'promedio': 'Promedio', 'mes_anterior': 'Mes anterior', 'mes_actual': 'Mes actual', 'menos': 'Menos', 'mas': 'Más',
+           'sin_cambio': 'Sin cambio', 'escala_desde': 'La escala empieza en %s, no en cero', 'resultado': 'Resultado',
+           'meta': 'Meta', 'n': 'n = %s', 'sin_dato': ' · %s sin dato', 'fuera_rango': ' · %s fuera del rango',
+           'tendencia': 'Tendencia lineal · r = %s', 'terminado': 'Terminado', 'en_curso': 'En curso',
+           'pendiente': 'Pendiente', 'hoy': 'Hoy', 'dias': ['L', 'M', 'M', 'J', 'V', 'S', 'D'], 'periodo': 'S%d', 'pasa': '%s pasa'},
+    'en': {'sin_datos_periodo': 'No data for this period', 'sin_datos': 'No data', 'sd': 'n/a', 'otros': 'Other (%d)',
+           'promedio': 'Average', 'mes_anterior': 'Previous month', 'mes_actual': 'This month', 'menos': 'Less', 'mas': 'More',
+           'sin_cambio': 'No change', 'escala_desde': 'Axis starts at %s, not zero', 'resultado': 'Actual', 'meta': 'Target',
+           'n': 'n = %s', 'sin_dato': ' · %s missing', 'fuera_rango': ' · %s out of range', 'tendencia': 'Linear trend · r = %s',
+           'terminado': 'Done', 'en_curso': 'In progress', 'pendiente': 'Planned', 'hoy': 'Today',
+           'dias': ['M', 'T', 'W', 'T', 'F', 'S', 'S'], 'periodo': 'W%d', 'pasa': '%s convert'},
+    'pt': {'sin_datos_periodo': 'Sem dados no período', 'sin_datos': 'Sem dados', 'sd': 's/d', 'otros': 'Outros (%d)',
+           'promedio': 'Média', 'mes_anterior': 'Mês anterior', 'mes_actual': 'Mês atual', 'menos': 'Menos', 'mas': 'Mais',
+           'sin_cambio': 'Sem mudança', 'escala_desde': 'A escala começa em %s, não em zero', 'resultado': 'Resultado',
+           'meta': 'Meta', 'n': 'n = %s', 'sin_dato': ' · %s sem dado', 'fuera_rango': ' · %s fora do intervalo',
+           'tendencia': 'Tendência linear · r = %s', 'terminado': 'Concluído', 'en_curso': 'Em andamento',
+           'pendiente': 'Pendente', 'hoy': 'Hoje', 'dias': ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'], 'periodo': 'S%d', 'pasa': '%s passa'},
+}
+
+
 class Graficas:
     """Dibuja las gráficas con la paleta y las fuentes de un cliente.
 
@@ -572,10 +698,15 @@ class Graficas:
     fuente_cifras: cifras y valores destacados (la versión semibold de la misma familia).
     """
 
-    def __init__(self, p, fuente='Segoe UI', fuente_cifras='Segoe UI Semibold'):
+    def __init__(self, p, fuente='Segoe UI', fuente_cifras='Segoe UI Semibold', idioma='es'):
         self.p = p
         self.f = fuente
         self.fc = fuente_cifras
+        self.idioma = idioma if idioma in TEXTOS else 'es'
+
+    def t(self, clave):
+        """Texto fijo de las gráficas en el idioma de la instancia (TEXTOS)."""
+        return TEXTOS[self.idioma][clave]
 
     # ------------------------------------------------------------ piezas comunes
     def _grupo(self, s, nombre):
@@ -614,6 +745,21 @@ class Graficas:
     def _recortar(self, txt, ancho, size, cifra=False):
         return recortar(txt, ancho, size, self.fc if cifra else self.f)
 
+    def _dos_lineas(self, txt, ancho, size):
+        """El texto en una línea si cabe; si no, en dos partidas en el espacio más equilibrado; si aun así no
+        cabe, cada línea se recorta con "…". Nunca más de dos líneas."""
+        txt = str(txt)
+        if self._ancho(txt, size) <= ancho or ' ' not in txt:
+            return self._recortar(txt, ancho, size)
+        palabras = txt.split(' ')
+        mejor = None
+        for i in range(1, len(palabras)):
+            a, b = ' '.join(palabras[:i]), ' '.join(palabras[i:])
+            peor = max(self._ancho(a, size), self._ancho(b, size))
+            if mejor is None or peor < mejor[0]:
+                mejor = (peor, a, b)
+        return self._recortar(mejor[1], ancho, size) + '\n' + self._recortar(mejor[2], ancho, size)
+
     def leyenda(self, shapes, x, y, items, size=8.5, forma='cuadro', hueco=0.22):
         """Leyenda en una fila: muestra de color + nombre. Devuelve el ancho usado."""
         xx = x
@@ -630,8 +776,9 @@ class Graficas:
             xx += w + hueco
         return xx - x - hueco
 
-    def _vacio(self, sh, x, y, w, h, txt='Sin datos en el periodo'):
+    def _vacio(self, sh, x, y, w, h, txt=None):
         """Lo que se ve cuando no hay datos: un aviso tranquilo, nunca una gráfica rota."""
+        txt = txt or self.t('sin_datos_periodo')
         _rect(sh, x, y, w, h, self.p['pista'], radio=0.06, alfa=0.5)
         self._texto(sh, x, y, w, h, txt, 9.5, self.p['tinta3'], align='c')
 
@@ -645,17 +792,28 @@ class Graficas:
 
     # ------------------------------------------------------------ 1. columnas
     def columnas(self, s, x, y, w, h, etiquetas, valores, resaltar=None, series=None, formato=num,
-                 valores_visibles='auto', eje=None, grosor_max=0.34, size=9):
+                 valores_visibles='auto', eje=None, grosor_max=0.34, size=9, referencias=None):
         """Columnas verticales. Una serie con un mes o curso resaltado (el resto en gris) o hasta 3 series
         agrupadas con leyenda. resaltar acepta índice (-1 = la última). Base recta, extremo redondeado.
         valores_visibles: 'auto' (todos si son 8 o menos), 'todos', 'resaltada' o 'ninguno'. Si no se ven
-        todos los valores, el eje con sus marcas aparece solo (eje=None), para que todo se pueda leer."""
+        todos los valores, el eje con sus marcas aparece solo (eje=None), para que todo se pueda leer.
+        Un valor None es un dato que falta: se marca "s/d" (sin dato) y no se dibuja columna.
+        referencias = [(valor, 'Meta'), ...] o 'promedio': líneas finas de referencia con su rótulo.
+        Negativos: usa divergentes() (positivos y negativos) o cascada(); aquí se rechazan."""
         p = self.p
         g = self._grupo(s, 'Gráfica: columnas')
         sh = g.shapes
         multi = bool(valores) and isinstance(valores[0], (list, tuple))
         datos = [list(v) for v in valores] if multi else [list(valores)]
         n, k = len(etiquetas), len(datos)
+        _validar([v for d in datos for v in d], 'columnas', negativos=False, nulos=True)
+        if n == 0:
+            self._vacio(sh, x, y, w, h)
+            return g
+        if referencias == 'promedio':
+            reales = _reales(datos[0])
+            referencias = [(sum(reales) / len(reales), self.t('promedio'))] if reales else []
+        referencias = list(referencias or [])
         if k > 1 and not series:
             raise ValueError('Con varias series pasa series=[nombres] para la leyenda.')
         todos = valores_visibles == 'todos' or (valores_visibles == 'auto' and n * k <= 8)
@@ -665,18 +823,19 @@ class Graficas:
         if k > 1:
             self.leyenda(sh, x, y, [(series[i], self._serie(i)) for i in range(k)], size=size - 0.5)
             y0 = y + 0.3
-        vmax = max([max(d) for d in datos] + [0]) or 1
+        vmax = max([max(_reales(d) or [0]) for d in datos] + [v for v, _ in referencias] + [0]) or 1
         izq = 0
         tk = None
+        der_ref = (max(self._ancho(n_, size - 1) for _, n_ in referencias) + 0.12) if referencias else 0
         if eje:
-            tk = _ticks(vmax, entero=all(float(v).is_integer() for d in datos for v in d))
+            tk = _ticks(vmax, entero=all(float(v).is_integer() for d in datos for v in _reales(d)))
             vmax = tk[-1]
             izq = max(self._ancho(formato(t), size - 1) for t in tk) + 0.1
         alto_val = 0.24 if valores_visibles != 'ninguno' else 0.06
         base = y + h - 0.3
         techo = y0 + alto_val
         plot_h = base - techo
-        px, pw = x + izq, w - izq
+        px, pw = x + izq, w - izq - der_ref
         if tk:
             for t in tk[1:]:
                 yy = base - t / vmax * plot_h
@@ -692,6 +851,10 @@ class Graficas:
             gx = px + slot * i + (slot - ancho_grupo) / 2
             for j in range(k):
                 v = datos[j][i]
+                if v is None:
+                    self._texto(sh, gx + j * (bw + hueco) - 0.2, base - 0.22, bw + 0.4, 0.2, self.t('sd'), size - 1,
+                                p['tinta3'], align='c', anchor='b')
+                    continue
                 if k > 1:
                     color = self._serie(j)
                 else:
@@ -709,6 +872,12 @@ class Graficas:
             fuerte = idx_res is not None and i == idx_res
             self._texto(sh, px + slot * i, base + 0.06, slot, 0.2, etq, size - 0.5,
                         p['tinta'] if fuerte else p['tinta2'], cifra=fuerte, align='c', anchor='t')
+        for valor, nombre in referencias:          # meta o promedio: línea fina sólida y rótulo a la derecha
+            yy = base - valor / vmax * plot_h
+            _filete(sh, px, yy, px + pw, yy, p['tinta2'], grosor=1.0)
+            self._texto(sh, px + pw + 0.08, yy - 0.19, der_ref, 0.18, nombre, size - 1, p['tinta2'], anchor='b')
+            self._texto(sh, px + pw + 0.08, yy + 0.01, der_ref, 0.18, formato(valor), size - 1, p['tinta'], cifra=True,
+                        anchor='t')
         return g
 
     # ------------------------------------------------------------ 2. barras
@@ -724,11 +893,12 @@ class Graficas:
         if not filas:
             self._vacio(sh, x, y, w, h)
             return g
+        _validar(valores, 'barras', negativos=False)
         if ordenar:
             filas.sort(key=lambda t: -t[1])
         if len(filas) > max_filas:
             resto = sum(v for _, v in filas[max_filas - 1:])
-            filas = filas[:max_filas - 1] + [('Otros (%d)' % (len(filas) - max_filas + 1), resto)]
+            filas = filas[:max_filas - 1] + [(self.t('otros') % (len(filas) - max_filas + 1), resto)]
         n = len(filas)
         vmax = max([v for _, v in filas] + [0]) or 1
         col_val = max(self._ancho(formato(v), size, True) for _, v in filas) + 0.12
@@ -788,10 +958,11 @@ class Graficas:
         return g
 
     # ------------------------------------------------------------ 4. pesas
-    def pesas(self, s, x, y, w, h, etiquetas, antes, despues, nombres=('Mes anterior', 'Mes actual'),
+    def pesas(self, s, x, y, w, h, etiquetas, antes, despues, nombres=None,
               formato=num, minimo=None, maximo=None, size=9):
         """Antes y después por fila (dumbbell): dos tonos del mismo color unidos por una línea fina."""
         p = self.p
+        nombres = nombres or (self.t('mes_anterior'), self.t('mes_actual'))
         g = self._grupo(s, 'Gráfica: pesas')
         sh = g.shapes
         c_antes, c_despues = p['medio'], p['primario']
@@ -831,25 +1002,36 @@ class Graficas:
     def linea(self, s, x, y, w, h, etiquetas, series, suave=True, area=None, formato=num, eje=True,
               marcar_ultimo=True, size=9, minimo_cero=True):
         """Línea en el tiempo. series = [(nombre, valores), ...] (hasta 4, con leyenda si son 2 o más).
-        Una sola serie lleva lavado de área en degradado. Etiqueta al final de cada línea."""
+        Una sola serie lleva lavado de área en degradado. Etiqueta al final de cada línea.
+        Un None es un periodo sin dato: la línea se corta ahí (no se une por encima del hueco).
+        Con negativos, pasa minimo_cero=False."""
         p = self.p
         g = self._grupo(s, 'Gráfica: línea')
         sh = g.shapes
         k = len(series)
+        for _, vals in series:
+            _validar(vals, 'linea', negativos=not minimo_cero, nulos=True)
+        if not etiquetas or not any(_reales(vals) for _, vals in series):
+            self._vacio(sh, x, y, w, h)
+            return g
         area = (k == 1) if area is None else area
         y0 = y
         if k > 1:
             self.leyenda(sh, x, y, [(series[i][0], self._serie(i)) for i in range(k)], size=size - 0.5, forma='linea')
             y0 = y + 0.32
-        todos = [v for _, vals in series for v in vals]
+        todos = [v for _, vals in series for v in _reales(vals)]
         vmax = max(todos + [0]) or 1
         vmin = 0 if minimo_cero else min(todos)
-        tk = _ticks(vmax - vmin, entero=all(float(v).is_integer() for v in todos)) if eje else None
-        if tk:
-            tk = [vmin + t for t in tk]
+        tk = None
+        if eje:
+            entero = all(float(v).is_integer() for v in todos)
+            paso = _ticks((vmax - vmin) or 1, entero=entero)[1]
+            vmin = math.floor(vmin / paso + 1e-9) * paso         # marcas redondas que pasan por el cero
+            tope = math.ceil(vmax / paso - 1e-9) * paso
+            tk = [round(vmin + i * paso, 10) for i in range(int(round((tope - vmin) / paso)) + 1)]
             vmax = tk[-1]
         izq = (max(self._ancho(formato(t), size - 1) for t in tk) + 0.12) if tk else 0
-        der = max(self._ancho(formato(vals[-1]), size, True) for _, vals in series) + 0.16
+        der = max(self._ancho(formato(_reales(vals)[-1]), size, True) for _, vals in series if _reales(vals)) + 0.16
         base = y + h - 0.3
         techo = y0 + 0.08
         px, pw = x + izq, w - izq - der
@@ -865,7 +1047,7 @@ class Graficas:
         if tk:
             for t in tk:
                 yy = cy(t)
-                _filete(sh, px, yy, px + pw, yy, p['rejilla'])
+                _filete(sh, px, yy, px + pw, yy, p['tinta3'] if (t == 0 and vmin < 0) else p['rejilla'])
                 self._texto(sh, x, yy - 0.09, izq - 0.1, 0.18, formato(t), size - 1, p['tinta3'], align='r')
         else:
             _filete(sh, px, base, px + pw, base, p['rejilla'])
@@ -882,23 +1064,39 @@ class Graficas:
                         p['tinta2'], align='c', anchor='t')
         for j, (nombre, vals) in enumerate(series):
             color = self._serie(j) if k > 1 else p['primario']
-            xs = [cx(i) for i in range(len(vals))]
-            ys = [cy(v) for v in vals]
-            if len(vals) < 2:                     # un solo punto: sin línea, solo el punto y su valor
-                if vals:
+            tramos, actual = [], []               # tramos sin huecos: un None corta la línea
+            for i, v in enumerate(vals):
+                if v is None:
+                    if actual:
+                        tramos.append(actual)
+                    actual = []
+                else:
+                    actual.append(i)
+            if actual:
+                tramos.append(actual)
+            for tramo in tramos:
+                xs = [cx(i) for i in tramo]
+                ys = [cy(vals[i]) for i in tramo]
+                if len(tramo) < 2:                # punto suelto: sin línea, solo el punto
                     _circulo(sh, xs[0], ys[0], 0.12, color, anillo=p['fondo'])
-                    self._texto(sh, xs[0] + 0.1, ys[0] - 0.11, der, 0.22, formato(vals[0]), size, p['tinta'], cifra=True)
-                continue
-            pts = _suavizar(xs, ys) if (suave and len(vals) > 2) else list(zip(xs, ys))
-            if area:
-                poly = [(pts[0][0], base)] + pts + [(pts[-1][0], base)]
-                a = _poligono(sh, poly, color, alfa=0.2)
-                _degradado_vertical(a, color, 0.22, 0.02)
-            _poligono(sh, pts, None, linea=color, grosor=2.0, cerrar=False, cap='rnd', redondo=True)
-            if marcar_ultimo:
-                _circulo(sh, xs[-1], ys[-1], 0.12, color, anillo=p['fondo'])
-                etq = formato(vals[-1])
-                self._texto(sh, xs[-1] + 0.1, ys[-1] - 0.11, der, 0.22, etq, size, p['tinta'], cifra=True)
+                    continue
+                pts = _suavizar(xs, ys) if (suave and len(tramo) > 2) else list(zip(xs, ys))
+                if area:
+                    piso = cy(0) if vmin < 0 < vmax else base           # con negativos, el área va hasta el cero
+                    poly = [(pts[0][0], piso)] + pts + [(pts[-1][0], piso)]
+                    a = _poligono(sh, poly, color, alfa=0.2)
+                    _degradado_vertical(a, color, 0.22, 0.02)
+                _poligono(sh, pts, None, linea=color, grosor=2.0, cerrar=False, cap='rnd', redondo=True)
+            ultimo = max((i for i, v in enumerate(vals) if v is not None), default=None)
+            if ultimo is not None and (marcar_ultimo or len(_reales(vals)) == 1):
+                ux, uy = cx(ultimo), cy(vals[ultimo])
+                _circulo(sh, ux, uy, 0.12, color, anillo=p['fondo'])
+                self._texto(sh, ux + 0.1, uy - 0.11, der, 0.22, formato(vals[ultimo]), size, p['tinta'], cifra=True)
+        if k == 1:                                         # el hueco se nombra: "s/d" sobre la base, donde falta el dato
+            for i, v in enumerate(series[0][1]):
+                if v is None:
+                    self._texto(sh, cx(i) - 0.3, base - 0.2, 0.6, 0.18, self.t('sd'), size - 1.5, p['tinta3'], align='c',
+                                anchor='b')
         return g
 
     # ------------------------------------------------------------ 6. minilínea
@@ -1164,8 +1362,9 @@ class Graficas:
             if conversion and i > 0 and etapas[i - 1][1]:
                 tasa = pct(v / etapas[i - 1][1])
                 ty = y + fila_h * i - 0.09
-                tw_ = self._ancho(tasa + ' pasa', size - 1) + 0.04
-                self._texto(sh, bx + bw / 2 - tw_ / 2 + 0.07, ty, tw_, 0.18, tasa + ' pasa', size - 1, p['tinta2'], align='l')
+                txt_ = self.t('pasa') % tasa
+                tw_ = self._ancho(txt_, size - 1) + 0.04
+                self._texto(sh, bx + bw / 2 - tw_ / 2 + 0.07, ty, tw_, 0.18, txt_, size - 1, p['tinta2'], align='l')
                 _triangulo(sh, bx + bw / 2 - tw_ / 2 - 0.04, ty + 0.09, 0.07, p['tinta3'], arriba=False)
         return g
 
@@ -1200,11 +1399,11 @@ class Graficas:
                     self._texto(sh, cx_, cy_, cw - 0.03, ch - 0.03, etq, size - 1, sobre(tonos[k], p), align='c')
         if escala:
             ey = y + h - 0.16
-            self._texto(sh, gx, ey - 0.02, 0.5, 0.18, 'Menos', 8, p['tinta3'])
-            ex = gx + self._ancho('Menos', 8) + 0.08
+            self._texto(sh, gx, ey - 0.02, 0.5, 0.18, self.t('menos'), 8, p['tinta3'])
+            ex = gx + self._ancho(self.t('menos'), 8) + 0.08
             for k, t in enumerate(tonos):
                 _rect(sh, ex + k * 0.2, ey + 0.015, 0.16, 0.14, t, radio=0.03)
-            self._texto(sh, ex + clases * 0.2 + 0.04, ey - 0.02, 0.5, 0.18, 'Más', 8, p['tinta3'])
+            self._texto(sh, ex + clases * 0.2 + 0.04, ey - 0.02, 0.5, 0.18, self.t('mas'), 8, p['tinta3'])
         return g
 
     def calendario(self, s, x, y, w, h, anio, mes, por_dia, formato=num, clases=5, size=8.5):
@@ -1215,7 +1414,7 @@ class Graficas:
         tonos = secuencial(p, clases)
         primero, dias = calendar.monthrange(anio, mes)      # 0 = lunes
         semanas = math.ceil((primero + dias) / 7)
-        nombres = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
+        nombres = self.t('dias')
         alto_cab = 0.24
         alto_esc = 0.3
         cw = w / 7
@@ -1232,11 +1431,11 @@ class Graficas:
             _rect(sh, cx_, cy_, cw - 0.04, ch - 0.04, tonos[k], radio=0.05)
             self._texto(sh, cx_ + 0.05, cy_ + 0.03, cw - 0.1, 0.16, str(dia), size - 1.5, sobre(tonos[k], p), anchor='t')
         ey = y + h - 0.16
-        self._texto(sh, x, ey - 0.02, 0.5, 0.18, 'Menos', 8, p['tinta3'])
-        ex = x + self._ancho('Menos', 8) + 0.08
+        self._texto(sh, x, ey - 0.02, 0.5, 0.18, self.t('menos'), 8, p['tinta3'])
+        ex = x + self._ancho(self.t('menos'), 8) + 0.08
         for k, t in enumerate(tonos):
             _rect(sh, ex + k * 0.2, ey + 0.015, 0.16, 0.14, t, radio=0.03)
-        self._texto(sh, ex + clases * 0.2 + 0.04, ey - 0.02, 0.5, 0.18, 'Más', 8, p['tinta3'])
+        self._texto(sh, ex + clases * 0.2 + 0.04, ey - 0.02, 0.5, 0.18, self.t('mas'), 8, p['tinta3'])
         return g
 
     # ------------------------------------------------------------ 16. treemap
@@ -1252,7 +1451,7 @@ class Graficas:
             return g
         if len(partes) > max_partes:
             resto = partes[max_partes - 1:]
-            partes = partes[:max_partes - 1] + [('Otros (%d)' % len(resto), sum(v for _, v in resto))]
+            partes = partes[:max_partes - 1] + [(self.t('otros') % len(resto), sum(v for _, v in resto))]
         total = sum(v for _, v in partes) or 1
         rects = _squarify([v for _, v in partes], x, y, w, h)
         hueco = 0.025
@@ -1375,7 +1574,7 @@ class Graficas:
         yy = iy + 0.24 + alto_v + 0.04
         if delta is not None:
             if delta == 0:
-                txt = 'Sin cambio' + (' ' + periodo if periodo else '')
+                txt = self.t('sin_cambio') + (' ' + periodo if periodo else '')
                 self._texto(sh, ix, yy, iw, 0.2, txt, 9, p['tinta2'])
             else:
                 bueno = (delta > 0) == subir_es_bueno
@@ -1421,4 +1620,533 @@ class Graficas:
                         tinta, cifra=i == actual, align='c', anchor='t')
             if cifra:
                 self._texto(sh, hx - ancho / 2, bloque_y + 0.4, ancho, 0.22, cifra, size, tinta, cifra=True, align='c', anchor='t')
+        return g
+
+    # ============================================================ gráficas portadas del carrusel (v1.1)
+    # Cada una salió de un diseño aprobado en el carrusel (id gNNN en graficas/catalogo.json).
+
+    # ------------------------------------------------------------ 21. apiladas (g013, g014, g024, g025)
+    def apiladas(self, s, x, y, w, h, etiquetas, series, orientacion='columnas', porcentaje=False, formato=num,
+                 colores='serie', totales=True, size=9):
+        """Columnas o barras apiladas: cómo se compone cada total. series = [(nombre, valores), ...].
+        porcentaje=True apila al 100% (la composición sin importar el tamaño). colores: 'serie' (identidad,
+        orden fijo de la marca), 'ordinal' (estados con orden: completados → sin iniciar) o lista de hex.
+        Hasta 5 partes; más partes se agrupan en "Otros" antes de llamar. Valores negativos o vacíos se rechazan."""
+        p = self.p
+        g = self._grupo(s, 'Gráfica: apiladas')
+        sh = g.shapes
+        k, n = len(series), len(etiquetas)
+        for _, vals in series:
+            _validar(vals, 'apiladas', negativos=False)
+            if len(vals) != n:
+                raise DatosNoValidos('apiladas: cada serie debe tener %d valores (uno por etiqueta).' % n)
+        if n == 0 or k == 0:
+            self._vacio(sh, x, y, w, h)
+            return g
+        if k > 5:
+            raise DatosNoValidos('apiladas: %d partes son demasiadas para leerlas; agrupa las menores en "Otros".' % k)
+        if colores == 'ordinal':
+            cols = ordinal(p, k)
+        elif colores == 'serie':
+            cols = [self._serie(j) for j in range(k)]
+        else:
+            cols = [_hex(c) for c in colores]
+        tot = [sum(series[j][1][i] for j in range(k)) for i in range(n)]
+        fmt_seg = pct if porcentaje else formato
+        self.leyenda(sh, x, y, [(series[j][0], cols[j]) for j in range(k)], size=size - 0.5)
+        y0 = y + 0.32
+        gap = 0.028                                           # 2 px de superficie entre partes
+        if orientacion == 'barras':
+            col_etq = min(max(self._ancho(e, size) for e in etiquetas) + 0.14, w * 0.36)
+            col_tot = (max(self._ancho(formato(t), size, True) for t in tot) + 0.14) if (totales and not porcentaje) else 0.05
+            tx0, tw = x + col_etq, w - col_etq - col_tot
+            fila_h = (y + h - y0) / n
+            grosor = min(0.26, fila_h * 0.58)
+            vmax = 1 if porcentaje else (max(tot) or 1)
+            for i in range(n):
+                by = y0 + fila_h * i + (fila_h - grosor) / 2
+                self._texto(sh, x, by - 0.04, col_etq - 0.14, grosor + 0.08,
+                            self._recortar(etiquetas[i], col_etq - 0.14, size), size, p['tinta'], align='r')
+                if tot[i] == 0:
+                    self._texto(sh, tx0, by, tw, grosor, self.t('sin_datos'), size - 1, p['tinta3'])
+                    continue
+                xx = tx0
+                vivos = [j for j in range(k) if series[j][1][i] > 0]
+                for j in vivos:
+                    val = series[j][1][i] / tot[i] if porcentaje else series[j][1][i]
+                    largo = tw * val / vmax - (gap if j != vivos[-1] else 0)
+                    if largo <= 0.002:
+                        continue
+                    if j == vivos[-1]:
+                        _barra(sh, xx, by, largo, grosor, cols[j])
+                    else:
+                        _rect(sh, xx, by, largo, grosor, cols[j])
+                    etq = fmt_seg(val)
+                    if self._ancho(etq, size - 1, True) + 0.1 < largo and grosor >= 0.15:
+                        self._texto(sh, xx + 0.05, by, largo - 0.05, grosor, etq, size - 1, sobre(cols[j], p), cifra=True)
+                    xx += largo + gap
+                if totales and not porcentaje:
+                    self._texto(sh, xx + 0.06, by - 0.04, col_tot, grosor + 0.08, formato(tot[i]), size, p['tinta'],
+                                cifra=True)
+            return g
+        # columnas
+        vmax = 1 if porcentaje else (max(tot) or 1)
+        tk = [0, 0.25, 0.5, 0.75, 1] if porcentaje else _ticks(vmax, entero=all(float(t).is_integer() for t in tot))
+        vmax = tk[-1]
+        fmt_eje = pct if porcentaje else formato
+        izq = max(self._ancho(fmt_eje(t), size - 1) for t in tk) + 0.1
+        base = y + h - 0.3
+        techo = y0 + (0.24 if (totales and not porcentaje) else 0.04)
+        plot_h = base - techo
+        px, pw = x + izq, w - izq
+        for t in tk[1:]:
+            yy = base - t / vmax * plot_h
+            _filete(sh, px, yy, px + pw, yy, p['rejilla'])
+            self._texto(sh, x, yy - 0.09, izq - 0.08, 0.18, fmt_eje(t), size - 1, p['tinta3'], align='r')
+        slot = pw / n
+        bw = min(0.6, slot * 0.58)
+        for i in range(n):
+            cxc = px + slot * (i + 0.5)
+            self._texto(sh, px + slot * i, base + 0.06, slot, 0.2, self._recortar(etiquetas[i], slot - 0.04, size - 0.5),
+                        size - 0.5, p['tinta2'], align='c', anchor='t')
+            if tot[i] == 0:
+                self._texto(sh, cxc - 0.3, base - 0.22, 0.6, 0.2, self.t('sd'), size - 1, p['tinta3'], align='c', anchor='b')
+                continue
+            yb = base
+            vivos = [j for j in range(k) if series[j][1][i] > 0]
+            for j in vivos:
+                val = series[j][1][i] / tot[i] if porcentaje else series[j][1][i]
+                alto = plot_h * val / vmax - (gap if j != vivos[-1] else 0)
+                if alto <= 0.002:
+                    continue
+                if j == vivos[-1]:
+                    _columna(sh, cxc - bw / 2, yb, bw, alto, cols[j])
+                else:
+                    _rect(sh, cxc - bw / 2, yb - alto, bw, alto, cols[j])
+                etq = fmt_seg(val)
+                if alto >= 0.2 and self._ancho(etq, size - 1, True) + 0.06 < bw:
+                    self._texto(sh, cxc - bw / 2, yb - alto, bw, alto, etq, size - 1, sobre(cols[j], p), cifra=True,
+                                align='c')
+                yb -= alto + gap
+            if totales and not porcentaje:
+                self._texto(sh, cxc - slot / 2, yb - 0.22, slot, 0.2, formato(tot[i]), size, p['tinta'], cifra=True,
+                            align='c', anchor='b')
+        _filete(sh, px, base, px + pw, base, p['rejilla'])
+        return g
+
+    # ------------------------------------------------------------ 22. divergentes (g026, g015)
+    def divergentes(self, s, x, y, w, h, etiquetas, valores, formato=con_signo, ordenar=True, size=9):
+        """Cambio por fila: a la derecha lo que subió (primario) y a la izquierda lo que bajó (acento o gris).
+        El signo va escrito en cada valor, así que la dirección no depende solo del color."""
+        p = self.p
+        g = self._grupo(s, 'Gráfica: divergentes')
+        sh = g.shapes
+        _validar(valores, 'divergentes')
+        filas = list(zip(etiquetas, valores))
+        if not filas:
+            self._vacio(sh, x, y, w, h)
+            return g
+        if ordenar:
+            filas.sort(key=lambda t: -t[1])
+        n = len(filas)
+        c_pos, c_neg = p['primario'], (p['acento'] or p['gris'])
+        col_etq = min(max(self._ancho(e, size) for e, _ in filas) + 0.16, w * 0.34)
+        lab = max(self._ancho(formato(v), size, True) for _, v in filas) + 0.1
+        px, pw = x + col_etq, w - col_etq
+        pos = max([v for _, v in filas if v > 0] + [0])
+        neg = max([-v for _, v in filas if v < 0] + [0])
+        util = max(pw - 2 * lab, 0.2)
+        esc = util / ((pos + neg) or 1)
+        cero = px + lab + neg * esc
+        fila_h = h / n
+        grosor = min(0.2, fila_h * 0.5)
+        for i, (e, v) in enumerate(filas):
+            cy = y + fila_h * (i + 0.5)
+            self._texto(sh, x, cy - 0.1, col_etq - 0.16, 0.2, self._recortar(e, col_etq - 0.16, size), size,
+                        p['tinta'], align='r')
+            largo = abs(v) * esc
+            if v >= 0:
+                _barra(sh, cero, cy - grosor / 2, largo, grosor, c_pos)
+                self._texto(sh, cero + largo + 0.06, cy - 0.1, lab, 0.2, formato(v), size, p['tinta'], cifra=True)
+            else:
+                _barra_izq(sh, cero, cy - grosor / 2, largo, grosor, c_neg)
+                self._texto(sh, cero - largo - 0.06 - lab, cy - 0.1, lab, 0.2, formato(v), size, p['tinta'],
+                            cifra=True, align='r')
+        _filete(sh, cero, y, cero, y + h, p['tinta3'], grosor=1.0)
+        return g
+
+    # ------------------------------------------------------------ 23. cascada (g116)
+    def cascada(self, s, x, y, w, h, pasos, formato=num, base_cero=True, verificar=True, size=9):
+        """Del total inicial al final, paso a paso. pasos = [(nombre, valor, 'total' | 'delta'), ...].
+        Los totales van en el tono oscuro, las subidas en primario y las bajadas en acento, con el signo escrito.
+        base_cero=False recorta la escala para ver cambios chicos frente a totales grandes y lo anota
+        ("Escala desde X") en la gráfica. verificar=True comprueba que cada total sea la suma de lo anterior
+        y, si no cuadra, avisa en lugar de dibujar una cascada que no suma."""
+        p = self.p
+        g = self._grupo(s, 'Gráfica: cascada')
+        sh = g.shapes
+        if not pasos:
+            self._vacio(sh, x, y, w, h)
+            return g
+        _validar([v for _, v, _ in pasos], 'cascada')
+        nivel, tramos = None, []
+        for nombre, v, tipo in pasos:
+            if tipo == 'total':
+                if verificar and nivel is not None and abs(nivel - v) > 1e-6:
+                    raise DatosNoValidos('cascada: "%s" vale %s pero lo anterior suma %s. Agrega el paso que falta '
+                                         'o pasa verificar=False si la diferencia es conocida.'
+                                         % (nombre, num(v), num(nivel)))
+                tramos.append((nombre, 0, v, 'total', v))
+                nivel = v
+            else:
+                ini = nivel or 0
+                tramos.append((nombre, ini, ini + v, 'delta', v))
+                nivel = ini + v
+        vmax = max([max(a, b) for _, a, b, _, _ in tramos] + [0]) or 1
+        vmin = 0
+        if not base_cero:
+            bajos = [min(a, b) for _, a, b, t, _ in tramos if t == 'delta'] + [b for _, a, b, t, _ in tramos if t == 'total']
+            rango = vmax - min(bajos)
+            vmin = max(0, min(bajos) - rango * 0.35)
+            paso_r = 10 ** math.floor(math.log10(max(rango * 2, 1)))
+            vmin = math.floor(vmin / paso_r) * paso_r
+        n = len(tramos)
+        slot = w / n
+        # rótulos que no caben en una línea van en dos (partidos en un espacio) antes de recortarse con "…"
+        lineas = [self._dos_lineas(nombre, slot - 0.04, size - 0.5) for nombre, *_ in tramos]
+        alto_rot = 0.36 if any('\n' in r for r in lineas) else 0.2
+        base = y + h - (0.2 if vmin > 0 else 0) - alto_rot - 0.1
+        techo = y + 0.26
+        plot_h = base - techo
+
+        def yy(v):
+            return base - (v - vmin) / ((vmax - vmin) or 1) * plot_h
+        bw = min(0.8, slot * 0.6)
+        c_neg = p['acento'] or p['gris']
+        for i, (nombre, a, b, tipo, v) in enumerate(tramos):
+            cxc = x + slot * (i + 0.5)
+            if tipo == 'total':
+                arriba, abajo, color, etq = yy(b), base, p['oscuro'], formato(v)
+            else:
+                arriba, abajo = yy(max(a, b)), yy(min(a, b))
+                color = p['primario'] if v >= 0 else c_neg
+                etq = con_signo(v) if formato is num else formato(v)
+            _rect(sh, cxc - bw / 2, arriba, bw, max(abajo - arriba, 0.02), color, radio=0.03)
+            self._texto(sh, cxc - slot / 2, arriba - 0.22, slot, 0.2, etq, size, p['tinta'], cifra=True, align='c',
+                        anchor='b')
+            self._texto(sh, x + slot * i, base + 0.06, slot, alto_rot, lineas[i], size - 0.5, p['tinta2'], align='c',
+                        anchor='t')
+            if i < n - 1:                                     # conector fino al nivel donde sigue el siguiente paso
+                _filete(sh, cxc + bw / 2, yy(b), cxc + slot - bw / 2, yy(b), p['tinta3'], grosor=0.75)
+        _filete(sh, x, base, x + w, base, p['rejilla'])
+        if vmin > 0:                                          # el recorte de escala siempre queda escrito
+            self._texto(sh, x, y + h - 0.2, w, 0.18, self.t('escala_desde') % formato(vmin),
+                        size - 1.5, p['tinta3'], anchor='b')
+        return g
+
+    # ------------------------------------------------------------ 24. bala (g028)
+    def bala(self, s, x, y, w, h, etiquetas, valores, meta, bandas=(0.5, 0.75), maximo=1.0, formato=pct,
+             nombres=None, size=9):
+        """Cada fila contra su meta (bullet chart): bandas de referencia en tonos claros, el resultado como una
+        barra delgada oscura y la meta como una marca vertical. meta: un número o uno por fila."""
+        p = self.p
+        nombres = nombres or (self.t('resultado'), self.t('meta'))
+        g = self._grupo(s, 'Gráfica: bala')
+        sh = g.shapes
+        _validar(valores, 'bala', negativos=False)
+        n = len(etiquetas)
+        if n == 0:
+            self._vacio(sh, x, y, w, h)
+            return g
+        metas = list(meta) if isinstance(meta, (list, tuple)) else [meta] * n
+        _validar(metas, 'bala (meta)', negativos=False)
+        tope = max([maximo] + list(valores) + metas)
+        self.leyenda(sh, x, y, [(nombres[0], p['oscuro'])], size=size - 0.5)
+        lx = x + self._ancho(nombres[0], size - 0.5) + 0.5      # muestra de la meta: la misma marca vertical
+        _rect(sh, lx, y + 0.02, 0.03, 0.15, p['tinta'])
+        self._texto(sh, lx + 0.09, y, 1.2, 0.17, nombres[1], size - 0.5, p['tinta2'])
+        y0 = y + 0.34
+        col_etq = min(max(self._ancho(e, size) for e in etiquetas) + 0.16, w * 0.34)
+        col_val = max(self._ancho(formato(v), size, True) for v in valores) + 0.14
+        tx0, tw = x + col_etq, w - col_etq - col_val
+        fila_h = (y + h - y0) / n
+        alto = min(0.3, fila_h * 0.62)
+        tonos = [mezclar(p['primario'], p['fondo'], t) for t in (0.74, 0.82, 0.9)]     # de la banda baja a la alta
+        limites = [b * maximo for b in bandas] + [tope]
+        for i, e in enumerate(etiquetas):
+            cy = y0 + fila_h * (i + 0.5)
+            self._texto(sh, x, cy - 0.1, col_etq - 0.16, 0.2, self._recortar(e, col_etq - 0.16, size), size,
+                        p['tinta'], align='r')
+            for b in range(len(limites) - 1, -1, -1):           # de la banda más ancha a la más corta
+                _rect(sh, tx0, cy - alto / 2, tw * limites[b] / tope, alto, tonos[min(b, 2)], radio=0.02)
+            _barra(sh, tx0, cy - alto * 0.2, tw * valores[i] / tope, alto * 0.4, p['oscuro'], radio=0.02)
+            mx_ = tx0 + tw * metas[i] / tope
+            _rect(sh, mx_ - 0.015, cy - alto * 0.68, 0.03, alto * 1.36, p['tinta'])
+            self._texto(sh, tx0 + tw + 0.1, cy - 0.1, col_val, 0.2, formato(valores[i]), size, p['tinta'], cifra=True)
+        return g
+
+    # ------------------------------------------------------------ 25. pendiente (g045, g046)
+    def pendiente(self, s, x, y, w, h, etiquetas, antes, despues, nombres=None,
+                  resaltar=None, formato=num, size=9):
+        """Cambio de cada fila entre dos momentos (slope chart). Sin resaltar: lo que sube en primario y lo que
+        baja en acento; con resaltar=i, esa fila en color y el resto en gris. Los rótulos se separan solos."""
+        p = self.p
+        nombres = nombres or (self.t('mes_anterior'), self.t('mes_actual'))
+        g = self._grupo(s, 'Gráfica: pendiente')
+        sh = g.shapes
+        _validar(list(antes) + list(despues), 'pendiente')
+        n = len(etiquetas)
+        if n == 0:
+            self._vacio(sh, x, y, w, h)
+            return g
+        izq_t = ['%s  %s' % (e, formato(a)) for e, a in zip(etiquetas, antes)]
+        der_t = ['%s  %s' % (formato(b), e) for e, b in zip(etiquetas, despues)]
+        lw = min(max(self._ancho(t, size) for t in izq_t) + 0.14, w * 0.38)
+        rw = min(max(self._ancho(t, size, True) for t in der_t) + 0.14, w * 0.38)
+        xa, xb = x + lw, x + w - rw
+        top, bot = y + 0.42, y + h - 0.1
+        self._texto(sh, xa - 1, y, 2, 0.2, nombres[0], size, p['tinta2'], align='c')
+        self._texto(sh, xb - 1, y, 2, 0.2, nombres[1], size, p['tinta2'], align='c')
+        _filete(sh, xa, top - 0.08, xa, bot, p['rejilla'], grosor=1.0)
+        _filete(sh, xb, top - 0.08, xb, bot, p['rejilla'], grosor=1.0)
+        lo, hi = min(list(antes) + list(despues)), max(list(antes) + list(despues))
+
+        def yy(v):
+            return bot - (v - lo) / (hi - lo) * (bot - top) if hi != lo else (top + bot) / 2
+        la = _separar([yy(v) for v in antes], 0.2)
+        lb = _separar([yy(v) for v in despues], 0.2)
+        c_baja = p['acento'] or p['medio']
+        res = None if resaltar is None else resaltar % n
+        for i in sorted(range(n), key=lambda i: i == res):       # el resaltado se dibuja al final, encima
+            sube = despues[i] >= antes[i]
+            fuerte = res is None or i == res
+            color = (p['primario'] if sube else c_baja) if res is None else (p['primario'] if fuerte else p['gris'])
+            _poligono(sh, [(xa, yy(antes[i])), (xb, yy(despues[i]))], None, linea=color,
+                      grosor=2.25 if fuerte else 1.5, cerrar=False, cap='rnd')
+            _circulo(sh, xa, yy(antes[i]), 0.12, color, anillo=p['fondo'])
+            _circulo(sh, xb, yy(despues[i]), 0.12, color, anillo=p['fondo'])
+            tinta = p['tinta'] if fuerte else p['tinta3']
+            self._texto(sh, x, la[i] - 0.1, lw - 0.14, 0.2, self._recortar(izq_t[i], lw - 0.14, size), size, tinta,
+                        align='r')
+            self._texto(sh, xb + 0.14, lb[i] - 0.1, rw - 0.14, 0.2, self._recortar(der_t[i], rw - 0.14, size), size,
+                        tinta, cifra=fuerte)
+        return g
+
+    # ------------------------------------------------------------ 26. histograma (g087, g088)
+    def histograma(self, s, x, y, w, h, valores, clases=None, rango=None, resaltar='max', formato_clase=None,
+                   unidad='', size=9):
+        """Cuántos casos caen en cada rango (distribución). clases: número de rangos (por defecto, regla de
+        Sturges entre 5 y 12). Los None se excluyen y se anotan ("n = 316 · 4 sin dato"): nada se oculta."""
+        p = self.p
+        g = self._grupo(s, 'Gráfica: histograma')
+        sh = g.shapes
+        _validar(valores, 'histograma', nulos=True)
+        reales = _reales(valores)
+        faltan = len(valores) - len(reales)
+        if not reales:
+            self._vacio(sh, x, y, w, h)
+            return g
+        k = clases or max(5, min(12, int(math.ceil(math.log2(len(reales)) + 1))))
+        lo, hi = rango or (min(reales), max(reales))
+        if hi <= lo:
+            hi = lo + 1
+        ancho_c = (hi - lo) / k
+        cuenta = [0] * k
+        for v in reales:
+            if lo <= v <= hi:
+                cuenta[min(k - 1, int((v - lo) / ancho_c))] += 1
+        fuera = len(reales) - sum(cuenta)
+        res = cuenta.index(max(cuenta)) if resaltar == 'max' else resaltar
+        entero = float(ancho_c).is_integer() and float(lo).is_integer()
+        fc = formato_clase or (lambda v: numero(v, 0 if entero else 1) + unidad)
+        tk = _ticks(max(cuenta), entero=True)
+        vmax = tk[-1]
+        izq = max(self._ancho(num(t), size - 1) for t in tk) + 0.1
+        base = y + h - 0.5
+        techo = y + 0.24
+        plot_h = base - techo
+        px, pw = x + izq, w - izq
+        for t in tk[1:]:
+            yy = base - t / vmax * plot_h
+            _filete(sh, px, yy, px + pw, yy, p['rejilla'])
+            self._texto(sh, x, yy - 0.09, izq - 0.08, 0.18, num(t), size - 1, p['tinta3'], align='r')
+        cw = pw / k
+        for i, c in enumerate(cuenta):
+            alto = c / vmax * plot_h
+            color = p['primario'] if (res is not None and i == res) else p['suave']
+            _columna(sh, px + cw * i + 0.014, base, cw - 0.028, alto, color, radio=0.03)
+            if res is not None and i == res:
+                self._texto(sh, px + cw * i - 0.3, base - alto - 0.22, cw + 0.6, 0.2, num(c), size, p['tinta'],
+                            cifra=True, align='c', anchor='b')
+        cada = max(1, int(math.ceil(k / max(1, int(pw / 0.55)))))
+        for i in range(0, k + 1, cada):
+            if i == k:                                         # el último rótulo termina en el borde, no lo pasa
+                self._texto(sh, px + pw - 0.8, base + 0.06, 0.8, 0.18, fc(lo + ancho_c * i), size - 1, p['tinta2'],
+                            align='r', anchor='t')
+            else:
+                self._texto(sh, px + cw * i - 0.4, base + 0.06, 0.8, 0.18, fc(lo + ancho_c * i), size - 1, p['tinta2'],
+                            align='c', anchor='t')
+        _filete(sh, px, base, px + pw, base, p['rejilla'])
+        nota = self.t('n') % num(sum(cuenta))
+        if faltan:
+            nota += self.t('sin_dato') % num(faltan)
+        if fuera:
+            nota += self.t('fuera_rango') % num(fuera)
+        self._texto(sh, px, y + h - 0.2, pw, 0.18, nota, size - 1.5, p['tinta3'], align='r', anchor='b')
+        return g
+
+    # ------------------------------------------------------------ 27. dispersión (g096 a g099)
+    def dispersion(self, s, x, y, w, h, puntos, eje_x='', eje_y='', formato_x=num, formato_y=num, tamanos=False,
+                   tendencia=False, cuadrantes=False, etiquetas='auto', resaltar=(), size=9):
+        """Relación entre dos medidas. puntos = [(nombre, x, y) o (nombre, x, y, z)]. tamanos=True dibuja
+        burbujas con área proporcional a z. tendencia=True agrega la recta de mínimos cuadrados y anota r.
+        cuadrantes=True parte por las medianas. etiquetas: 'auto' (todas si son 12 o menos), 'todas' o
+        'ninguna'; los nombres en resaltar siempre llevan rótulo y van en el acento."""
+        p = self.p
+        g = self._grupo(s, 'Gráfica: dispersión')
+        sh = g.shapes
+        if not puntos:
+            self._vacio(sh, x, y, w, h)
+            return g
+        xs_ = [pt[1] for pt in puntos]
+        ys_ = [pt[2] for pt in puntos]
+        _validar(xs_ + ys_, 'dispersion')
+        if tamanos:
+            _validar([pt[3] for pt in puntos], 'dispersion (tamaño)', negativos=False)
+
+        def eje(vals):
+            lo, hi = min(vals), max(vals)
+            if 0 <= lo < (hi - lo) * 0.6:
+                lo = 0
+            paso = _ticks((hi - lo) or 1)[1]
+            lo = math.floor(lo / paso + 1e-9) * paso                # marcas redondas: 40%, 60%... y no 48%, 68%
+            tope = math.ceil(hi / paso - 1e-9) * paso
+            return [round(lo + i * paso, 10) for i in range(int(round((tope - lo) / paso)) + 1)]
+        tkx, tky = eje(xs_), eje(ys_)
+        izq = max(self._ancho(formato_y(t), size - 1) for t in tky) + 0.12
+        base = y + h - 0.48
+        techo = y + 0.24
+        px, pw = x + izq, w - izq - 0.1
+
+        def X(v):
+            return px + (v - tkx[0]) / ((tkx[-1] - tkx[0]) or 1) * pw
+
+        def Y(v):
+            return base - (v - tky[0]) / ((tky[-1] - tky[0]) or 1) * (base - techo)
+        for t in tky:
+            _filete(sh, px, Y(t), px + pw, Y(t), p['rejilla'])
+            self._texto(sh, x, Y(t) - 0.09, izq - 0.1, 0.18, formato_y(t), size - 1, p['tinta3'], align='r')
+        for t in tkx:
+            _filete(sh, X(t), techo, X(t), base, p['rejilla'])
+            self._texto(sh, X(t) - 0.4, base + 0.05, 0.8, 0.18, formato_x(t), size - 1, p['tinta3'], align='c',
+                        anchor='t')
+        if eje_x:
+            self._texto(sh, px, base + 0.24, pw, 0.18, eje_x, size - 1, p['tinta2'], align='r', anchor='t')
+        if eje_y:
+            self._texto(sh, x, y, w, 0.18, eje_y, size - 1, p['tinta2'], anchor='t')
+        if cuadrantes:
+            mxv, myv = sorted(xs_)[len(xs_) // 2], sorted(ys_)[len(ys_) // 2]
+            _filete(sh, X(mxv), techo, X(mxv), base, p['tinta3'], grosor=1.0)
+            _filete(sh, px, Y(myv), px + pw, Y(myv), p['tinta3'], grosor=1.0)
+        nota = ''
+        if tendencia and len(puntos) >= 3:
+            n = len(puntos)
+            mx_, my_ = sum(xs_) / n, sum(ys_) / n
+            sxx = sum((a - mx_) ** 2 for a in xs_)
+            syy = sum((b - my_) ** 2 for b in ys_)
+            if sxx > 0 and syy > 0:
+                sxy = sum((a - mx_) * (b - my_) for a, b in zip(xs_, ys_))
+                b1 = sxy / sxx
+                b0 = my_ - b1 * mx_
+                x1, x2 = min(xs_), max(xs_)
+                y1, y2 = b0 + b1 * x1, b0 + b1 * x2
+                if tky[0] <= y1 <= tky[-1] and tky[0] <= y2 <= tky[-1]:
+                    _poligono(sh, [(X(x1), Y(y1)), (X(x2), Y(y2))], None, linea=p['tinta3'], grosor=1.5, cerrar=False)
+                nota = self.t('tendencia') % numero(sxy / math.sqrt(sxx * syy), 2)
+        zmax = max([pt[3] for pt in puntos] + [0]) if tamanos else 0
+        mostrar = (etiquetas == 'todas') or (etiquetas == 'auto' and len(puntos) <= 12)
+        for pt in sorted(puntos, key=lambda t: -(t[3] if tamanos else 0)):     # las burbujas grandes atrás
+            nombre, a, b = pt[0], pt[1], pt[2]
+            d_max = min(0.42, (base - techo) * 0.24)          # la burbuja mayor cabe en el panel
+            d = (0.1 + (d_max - 0.1) * math.sqrt(pt[3] / zmax)) if (tamanos and zmax) else 0.13
+            fuerte = nombre in resaltar
+            color = p['acento'] if (fuerte and p['acento']) else p['primario']
+            forma = _circulo(sh, X(a), Y(b), d, color, anillo=p['fondo'])
+            if tamanos:
+                _relleno(forma, color, alfa=0.6)
+            if mostrar or fuerte:
+                etq_size = size - 1
+                derecha = px + pw - (X(a) + d / 2 + 0.05)
+                izquierda = X(a) - d / 2 - 0.05 - px
+                largo = self._ancho(nombre, etq_size, fuerte) + 0.04
+                if derecha >= min(largo, 0.8) or derecha >= izquierda:   # a la derecha si cabe; si no, a la izquierda
+                    ancho = min(1.3, max(derecha, 0.3))
+                    self._texto(sh, X(a) + d / 2 + 0.05, Y(b) - 0.1, ancho, 0.2, self._recortar(nombre, ancho, etq_size),
+                                etq_size, p['tinta'] if fuerte else p['tinta2'], cifra=fuerte)
+                else:
+                    ancho = min(1.3, max(izquierda, 0.3))
+                    self._texto(sh, X(a) - d / 2 - 0.05 - ancho, Y(b) - 0.1, ancho, 0.2,
+                                self._recortar(nombre, ancho, etq_size), etq_size, p['tinta'] if fuerte else p['tinta2'],
+                                cifra=fuerte, align='r')
+        if nota:
+            self._texto(sh, px, y + h - 0.2, pw, 0.18, nota, size - 1.5, p['tinta3'], anchor='b')
+        return g
+
+    # ------------------------------------------------------------ 28. gantt (g123)
+    def gantt(self, s, x, y, w, h, tareas, hoy=None, inicio=None, fin=None, etiqueta_periodo=None, size=9):
+        """Plan en el tiempo: tareas = [(nombre, inicio, fin)] en periodos numéricos (semana 0, 1, 2...).
+        hoy marca la línea del día: lo terminado en tono medio, lo que está en curso en primario y lo que viene
+        en la pista. etiqueta_periodo(i) da el rótulo del eje (por defecto S1, S2...)."""
+        p = self.p
+        g = self._grupo(s, 'Gráfica: gantt')
+        sh = g.shapes
+        if not tareas:
+            self._vacio(sh, x, y, w, h)
+            return g
+        _validar([t[1] for t in tareas] + [t[2] for t in tareas], 'gantt')
+        for nombre, a, b in tareas:
+            if b < a:
+                raise DatosNoValidos('gantt: "%s" termina (%s) antes de empezar (%s).' % (nombre, b, a))
+        ini = min(t[1] for t in tareas) if inicio is None else inicio
+        fin_ = max(t[2] for t in tareas) if fin is None else fin
+        rot = etiqueta_periodo or (lambda i: self.t('periodo') % (i + 1))
+        c_pend = p['pista'] if not p['oscuro_fondo'] else p['gris']      # en fondo oscuro la pista casi no se ve
+        y0 = y + 0.3
+        if hoy is not None:
+            self.leyenda(sh, x, y, [(self.t('terminado'), p['medio']), (self.t('en_curso'), p['primario']), (self.t('pendiente'), c_pend)],
+                         size=size - 0.5)
+            y0 = y + 0.6
+        col_etq = min(max(self._ancho(t[0], size) for t in tareas) + 0.16, w * 0.34)
+        px, pw = x + col_etq, w - col_etq
+
+        def X(v):
+            return px + (v - ini) / ((fin_ - ini) or 1) * pw
+        n = len(tareas)
+        bajo = y + h - (0.24 if hoy is not None else 0.04)
+        fila_h = (bajo - y0) / n
+        span = max(1, int(math.ceil(fin_ - ini)))
+        cada = max(1, int(math.ceil(span / max(1, int(pw / 0.45)))))
+        for i in range(0, span + 1, cada):
+            xx = X(ini + i)
+            _filete(sh, xx, y0 - 0.02, xx, bajo, p['rejilla'])
+            if i < span:
+                self._texto(sh, xx, y0 - 0.24, max(0.3, pw / span * cada), 0.18, rot(int(ini + i)), size - 1.5,
+                            p['tinta3'], anchor='b')
+        for i, (nombre, a, b) in enumerate(tareas):
+            cy = y0 + fila_h * (i + 0.5)
+            alto = min(0.24, fila_h * 0.56)
+            self._texto(sh, x, cy - 0.1, col_etq - 0.16, 0.2, self._recortar(nombre, col_etq - 0.16, size), size,
+                        p['tinta'], align='r')
+            if hoy is None:
+                color = p['primario']
+            elif b <= hoy:
+                color = p['medio']
+            elif a <= hoy:
+                color = p['primario']
+            else:
+                color = c_pend
+            _rect(sh, X(a), cy - alto / 2, max(X(b) - X(a), 0.04), alto, color, radio=0.05)
+        if hoy is not None:
+            _filete(sh, X(hoy), y0 - 0.02, X(hoy), bajo, p['tinta'], grosor=1.5)
+            self._texto(sh, X(hoy) + 0.05, bajo + 0.03, 0.6, 0.18, self.t('hoy'), size - 1, p['tinta'], cifra=True, anchor='t')
         return g

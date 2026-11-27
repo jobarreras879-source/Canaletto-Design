@@ -25,7 +25,7 @@ from urllib.parse import urljoin, urlparse
 from PIL import Image, ImageDraw
 
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36'
-CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
+from _navegador import chrome_o_error  # noqa: E402  (Chrome en Windows, macOS o Linux)
 EXT = r'\.(?:png|jpe?g|svg|webp|gif)'
 EXCLUIR_DEF = (r'menu|nav-bar|podcast|apple-touch|avatar|gravatar|award|g2-|capterra|flag|webinar|ebook|'
                r'author|visualwebsiteoptimizer|pixel|spacer|emoji')
@@ -66,7 +66,7 @@ def rasterizar_svg(svg, png, ancho=900):
     open(html, 'w', encoding='utf-8').write(
         '<html><body style="margin:0;background:transparent"><img src="file:///%s" style="width:%dpx;height:%dpx;'
         'display:block"></body></html>' % (svg.replace('\\', '/'), ancho, alto))
-    subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
+    subprocess.run([chrome_o_error(), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
                     '--default-background-color=00000000', '--window-size=%d,%d' % (ancho, alto),
                     '--screenshot=%s' % png, html], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
     os.remove(html)
@@ -174,7 +174,7 @@ def main():
 
     # captura de la portada en tramos
     cap = os.path.join(dest, 'captura_web.png')
-    subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--window-size=1440,4200',
+    subprocess.run([chrome_o_error(), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--window-size=1440,4200',
                     '--screenshot=%s' % cap, a.urls[0]], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                    timeout=90)
     if os.path.exists(cap):

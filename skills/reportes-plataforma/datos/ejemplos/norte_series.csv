@@ -1,0 +1,33 @@
+serie,nombre,tipo,objetivo,unidad,formato,x,y,y2,z,grupo
+plan,Program plan (weeks),plan,progreso,semanas,num,Discovery,0,3,,
+plan,Program plan (weeks),plan,progreso,semanas,num,Design,2,6,,
+plan,Program plan (weeks),plan,progreso,semanas,num,Build,5,12,,
+plan,Program plan (weeks),plan,progreso,semanas,num,Pilot,11,14,,
+plan,Program plan (weeks),plan,progreso,semanas,num,Rollout,13,18,,
+plan,Program plan (weeks),plan,progreso,semanas,num,Close,17,19,,
+puente_margen,Margin bridge (USD thousands),etapas,financiero,USD,num,Q2 margin,789,,,total
+puente_margen,Margin bridge (USD thousands),etapas,financiero,USD,num,Price,64,,,delta
+puente_margen,Margin bridge (USD thousands),etapas,financiero,USD,num,Volume,112,,,delta
+puente_margen,Margin bridge (USD thousands),etapas,financiero,USD,num,Staff cost,-98,,,delta
+puente_margen,Margin bridge (USD thousands),etapas,financiero,USD,num,Subcontracting,-28,,,delta
+puente_margen,Margin bridge (USD thousands),etapas,financiero,USD,num,Q3 margin,839,,,total
+proyectos,Projects: hours vs margin,relacion,correlacion,horas,num,Retail,1820,0.41,320,
+proyectos,Projects: hours vs margin,relacion,correlacion,horas,num,Banking,2410,0.33,510,
+proyectos,Projects: hours vs margin,relacion,correlacion,horas,num,Health,960,0.45,180,
+proyectos,Projects: hours vs margin,relacion,correlacion,horas,num,Energy,1580,0.29,290,
+proyectos,Projects: hours vs margin,relacion,correlacion,horas,num,Public sector,2950,0.22,460,
+proyectos,Projects: hours vs margin,relacion,correlacion,horas,num,Education,720,0.48,110,
+proyectos,Projects: hours vs margin,relacion,correlacion,horas,num,Telecom,1340,0.37,240,
+proyectos,Projects: hours vs margin,relacion,correlacion,horas,num,Logistics,1105,0.43,205,
+ingresos_mes,Revenue by month (USD thousands),temporal,tendencia,USD,num,Nov,1610,,,
+ingresos_mes,Revenue by month (USD thousands),temporal,tendencia,USD,num,Dec,1544,,,
+ingresos_mes,Revenue by month (USD thousands),temporal,tendencia,USD,num,Jan,1702,,,
+ingresos_mes,Revenue by month (USD thousands),temporal,tendencia,USD,num,Feb,1688,,,
+ingresos_mes,Revenue by month (USD thousands),temporal,tendencia,USD,num,Mar,1815,,,
+ingresos_mes,Revenue by month (USD thousands),temporal,tendencia,USD,num,Apr,1790,,,
+ingresos_mes,Revenue by month (USD thousands),temporal,tendencia,USD,num,May,1866,,,
+ingresos_mes,Revenue by month (USD thousands),temporal,tendencia,USD,num,Jun,1902,,,
+ingresos_mes,Revenue by month (USD thousands),temporal,tendencia,USD,num,Jul,1880,,,
+ingresos_mes,Revenue by month (USD thousands),temporal,tendencia,USD,num,Aug,1945,,,
+ingresos_mes,Revenue by month (USD thousands),temporal,tendencia,USD,num,Sep,1962,,,
+ingresos_mes,Revenue by month (USD thousands),temporal,tendencia,USD,num,Oct,2184,,,

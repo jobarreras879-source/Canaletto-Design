@@ -1,6 +1,9 @@
 # Catálogo de gráficas
 
-Qué gráfica va con cada dato de los reportes, cómo se llama en el kit y cuándo no usarla. El kit es `graficas/scripts/graficas.py` (python-pptx, formas nativas y editables). Lee este archivo antes de poner o cambiar una gráfica en un deck.
+Qué gráfica va con cada dato, cómo se llama en el kit y cuándo no usarla. El kit es `graficas/scripts/graficas.py` (python-pptx, formas nativas y editables). Lee este archivo antes de poner o cambiar una gráfica.
+
+- **Selector:** `python graficas/scripts/selector.py <objetivo> [--categorias N --series N --negativos ...]` propone la función según el objetivo (comparación, tendencia, distribución, correlación, composición, jerarquía, KPI, progreso, flujo, geográfico, financiero, estadístico) y la forma de los datos. Nunca propone un diseño rechazado ni una función que no exista.
+- **Catálogo con metadatos:** `graficas/catalogo.json` (lo arma `graficas/scripts/construir_catalogo.py` desde el carrusel y los votos): id, nombre, categoría, casos de uso, estructura de datos, cantidad recomendada, formatos, accesibilidad, ejemplo, estado y limitaciones de los 152 diseños.
 
 ## Contenido
 1. Cómo se usa el kit
@@ -14,18 +17,20 @@ Qué gráfica va con cada dato de los reportes, cómo se llama en el kit y cuán
 
 ```python
 import sys
-sys.path.insert(0, r'<skill>\graficas\scripts')
-from graficas import Graficas, paleta, num, pct, con_signo
+sys.path.insert(0, '<carpeta de la skill>/graficas/scripts')
+from graficas import Graficas, paleta, num, pct, con_signo, formatos
 
 p = paleta('008C99', acento='C27A12')                 # colores de la marca del cliente
-g = Graficas(p, fuente='Segoe UI', fuente_cifras='Segoe UI Semibold')
+g = Graficas(p, fuente='Segoe UI', fuente_cifras='Segoe UI Semibold', idioma='es')   # también 'en' y 'pt'
+# con un perfil de tokens: from marca import cargar, graficas_de; g = graficas_de(cargar('demo_aurora'))
 g.columnas(diapositiva, 0.45, 1.25, 4.2, 3.7, ['may', 'jun', 'jul'], [212, 298, 402], resaltar=-1)
 ```
 
 - Medidas en pulgadas sobre la diapositiva de 10 × 5.625 in (márgenes 0.45 a 9.55). Cada gráfica queda agrupada: se mueve como una sola pieza.
 - `paleta(fondo='1E2427')` para decks de fondo oscuro: tintas, pistas y rejilla se recalculan solas.
 - Solo fuentes de Windows y Office. Las cifras de 20 pt o más llevan el tracking de `apple-design` §15 de forma automática.
-- Formatos: `num(1224)` da "1,224"; `pct(0.68)` da "68%"; `con_signo(-8)` da "−8".
+- Formatos: `num(1224)` da "1,224"; `pct(0.68)` da "68%"; `con_signo(-8)` da "−8". Por idioma y moneda: `formatos('es-ES', 'EUR')` devuelve `num`, `pct`, `moneda` y `moneda_compacta` ("1,3 M €"); `numero(1224.5, 1, 'pt-BR')` da "1.224,5".
+- **Datos que no encajan:** el kit nunca los cambia. Un `None` se marca "s/d" (columnas, línea) o corta la línea; el histograma anota cuántos faltan. Negativos donde no caben (columnas, barras, apiladas) o una cascada que no suma levantan `DatosNoValidos` con la sugerencia de qué gráfica usar.
 
 | Función | Para qué |
 |---|---|
@@ -50,6 +55,15 @@ g.columnas(diapositiva, 0.45, 1.25, 4.2, 3.7, ['may', 'jun', 'jul'], [212, 298, 
 | `rango(..., etiquetas, estadisticos)` | Mínimo, 50% central, mediana y máximo por fila |
 | `cifra(s, x, y, w, h, valor, etiqueta, delta=, periodo=, tendencia=)` | Tarjeta de una cifra con variación y tendencia |
 | `linea_tiempo(..., hitos, actual=)` | Oleadas o hitos de un lanzamiento |
+| `apiladas(..., etiquetas, series, orientacion='columnas' o 'barras', porcentaje=, colores='serie' o 'ordinal')` | Composición de cada total; al 100% para comparar la mezcla |
+| `divergentes(..., etiquetas, valores)` | Cambio o desviación con signo: lo que sube a la derecha, lo que baja a la izquierda |
+| `cascada(..., pasos=[(nombre, valor, 'total' o 'delta')], base_cero=)` | Del total inicial al final; verifica que sume y anota si la escala no empieza en cero |
+| `bala(..., etiquetas, valores, meta, bandas=)` | Cada fila contra su meta |
+| `pendiente(..., etiquetas, antes, despues, resaltar=)` | Cambio entre dos momentos |
+| `histograma(..., valores, clases=, rango=)` | Distribución, con n y faltantes anotados |
+| `dispersion(..., puntos=[(nombre, x, y[, z])], tamanos=, tendencia=, cuadrantes=)` | Relación entre dos medidas, con r si hay tendencia |
+| `gantt(..., tareas=[(nombre, inicio, fin)], hoy=)` | Plan de un proyecto o lanzamiento |
+| `columnas(..., referencias=[(350, 'Meta')] o 'promedio')` | Columnas con línea de meta o de promedio |
 
 ## 2. Paleta de marca y validación
 
@@ -83,7 +97,13 @@ Paletas de la galería que pasan todas las revisiones: teal `008C99` + ámbar `C
 | Notas por curso (examen que no mide) | `rango` | caja y bigotes (carrusel) | Promedios sin dispersión; puntos por persona (rechazado) |
 | Horas para terminar, por curso | `crestas` | `rango` | |
 | Cifras clave con variación | `cifra` con tendencia | | Cifras sin periodo de comparación |
-| Despliegue por oleadas | `linea_tiempo` | gantt (carrusel) | |
+| Despliegue por oleadas | `linea_tiempo` | `gantt` | |
+| Estado por área o curso (varios totales) | `apiladas` (`colores='ordinal'`) | `apiladas` al 100% | Varias donas |
+| Cambio por curso frente al mes anterior | `divergentes` | `pesas` | Columnas de dos colores sin signo |
+| Del registrado inicial al final (altas y bajas) | `cascada` | `cifra` con variación | Dos columnas sin el puente |
+| Adopción por área contra una meta | `bala` | `barras` | Semáforo sin cifras |
+| Horas por persona | `histograma` | `crestas` por grupo | El promedio solo |
+| Inscritos frente a finalización por curso | `dispersion` (`cuadrantes=True`) | `barras` de tasa | Doble eje |
 
 ## 4. Reglas de diseño
 
@@ -108,15 +128,15 @@ Vienen de `dataviz`, `impeccable`, `apple-design`, `emil-design-eng` y `taste-de
 
 Úsalos para decidir qué diseños pasan al kit de PowerPoint: primero los que tienen "si"; los de "no" no se proponen. Para portar uno, copia su lógica de la función del carrusel (mismos nombres: `columnas`, `barras`, `cascada`, `sankey`...) a un método de `Graficas` y agrégalo a la galería y al peor caso.
 
-Las 21 funciones de la tabla de arriba ya existen en PowerPoint. El resto del carrusel (cascada, Sankey, divergentes, espejo, pendiente, ranking en el tiempo, dispersión, histograma, puntos por persona, bala, radar, gantt, paneles pequeños, calendario anual, embudo en trapecio y las variantes de estilo) se porta según los votos.
+Estado en PowerPoint (nov/2026, `graficas/catalogo.json`): 51 diseños implementados, 2 equivalentes, 6 parciales, 23 variantes de estilo o paleta que no necesitan código propio, 60 aprobados por portar y 10 rechazados. En la v1.1 se portaron apiladas, divergentes, cascada, bala, pendiente, histograma, dispersión, gantt y las líneas de referencia de columnas. Pendientes de prioridad alta: escala de satisfacción (likert), área apilada, paneles pequeños, barras en espejo, tabla con barras, línea con una serie resaltada, lista de medidores y más estilos de cifra. Al portar uno, actualiza `clasificar()` en `construir_catalogo.py` y vuelve a generar el JSON.
 
 ## 6. Pruebas: galería y peor caso
 
 ```bash
-cd "<skill>\graficas\demo"
-python demo_graficas.py --png                                  # galería de 12 diapositivas
-python demo_graficas.py --primario 3554B0 --acento E8664D --png # probar la marca de un cliente
-python peor_caso_graficas.py                                   # al límite, vacío y todo en 1
+python graficas/demo/demo_graficas.py --png                                   # galería de 15 diapositivas
+python graficas/demo/demo_graficas.py --primario 3554B0 --acento E8664D --png  # probar la marca de un cliente
+python graficas/demo/peor_caso_graficas.py    # al límite, vacío, todo en 1, idiomas, monedas, negativos, huecos y bajo contraste
+python revision/scripts/lint_pptx.py graficas/galeria/galeria_graficas.pptx --perfil canaletto
 ```
 
-Salen en `graficas/galeria/` (PPTX, una imagen por diapositiva y la hoja de contactos). Corre las dos cada vez que cambies `graficas.py` y mira las imágenes: nada debe salirse de su caja, encimarse ni romperse.
+Salen en `graficas/galeria/` (PPTX, una imagen por diapositiva y la hoja de contactos). Corre las tres cada vez que cambies `graficas.py` y mira las imágenes: nada debe salirse de su caja, encimarse ni romperse. Las pruebas automáticas del repositorio (`tests/test_graficas.py`) repiten los casos extremos sin render.

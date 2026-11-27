@@ -1,0 +1,235 @@
+{
+ "version": 1,
+ "titulo": "Aurora Logística · Comercial",
+ "fuente": {
+  "tipo": "csv",
+  "descripcion": "ejemplo de Canaletto",
+  "generado": "2026-11-27",
+  "ficticio": true
+ },
+ "periodo": {
+  "etiqueta": "Octubre 2026",
+  "anterior": "Septiembre 2026"
+ },
+ "formato": {
+  "locale": "es-CO",
+  "moneda": "COP"
+ },
+ "kpis": [
+  {
+   "id": "ventas",
+   "nombre": "Ventas del mes",
+   "valor": 1842500000,
+   "anterior": 1716300000,
+   "meta": 1800000000,
+   "unidad": "COP",
+   "formato": "moneda",
+   "subir_es_bueno": true
+  },
+  {
+   "id": "pedidos",
+   "nombre": "Pedidos entregados",
+   "valor": 12480,
+   "anterior": 11935,
+   "unidad": "pedidos",
+   "formato": "num",
+   "subir_es_bueno": true
+  },
+  {
+   "id": "ticket",
+   "nombre": "Ticket promedio",
+   "valor": 147636,
+   "anterior": 143800,
+   "unidad": "COP",
+   "formato": "moneda",
+   "subir_es_bueno": true
+  },
+  {
+   "id": "a_tiempo",
+   "nombre": "Entregas a tiempo",
+   "valor": 0.934,
+   "anterior": 0.951,
+   "meta": 0.95,
+   "unidad": "%",
+   "formato": "pct",
+   "subir_es_bueno": true
+  },
+  {
+   "id": "reclamos",
+   "nombre": "Reclamos",
+   "valor": 212,
+   "anterior": 187,
+   "unidad": "tickets",
+   "formato": "num",
+   "subir_es_bueno": false
+  }
+ ],
+ "series": [
+  {
+   "id": "ventas_mes",
+   "nombre": "Ventas por mes (millones)",
+   "tipo": "temporal",
+   "puntos": [
+    {
+     "x": "nov",
+     "y": 1402
+    },
+    {
+     "x": "dic",
+     "y": 1520
+    },
+    {
+     "x": "ene",
+     "y": 1310
+    },
+    {
+     "x": "feb",
+     "y": 1355
+    },
+    {
+     "x": "mar",
+     "y": 1460
+    },
+    {
+     "x": "abr",
+     "y": 1498
+    },
+    {
+     "x": "may",
+     "y": 1552
+    },
+    {
+     "x": "jun",
+     "y": 1611
+    },
+    {
+     "x": "jul",
+     "y": 1590
+    },
+    {
+     "x": "ago",
+     "y": 1688
+    },
+    {
+     "x": "sep",
+     "y": 1716
+    },
+    {
+     "x": "oct",
+     "y": 1842
+    }
+   ],
+   "objetivo": "tendencia",
+   "unidad": "COP",
+   "formato": "num"
+  },
+  {
+   "id": "ventas_region",
+   "nombre": "Ventas por región (millones)",
+   "tipo": "categorica",
+   "puntos": [
+    {
+     "x": "Andina",
+     "y": 612
+    },
+    {
+     "x": "Caribe",
+     "y": 441
+    },
+    {
+     "x": "Pacífico",
+     "y": 318
+    },
+    {
+     "x": "Orinoquía",
+     "y": 156
+    },
+    {
+     "x": "Amazonía",
+     "y": 72
+    }
+   ],
+   "objetivo": "comparacion",
+   "unidad": "COP",
+   "formato": "num"
+  },
+  {
+   "id": "desvio_region",
+   "nombre": "Desviación contra presupuesto (millones)",
+   "tipo": "categorica",
+   "puntos": [
+    {
+     "x": "Andina",
+     "y": 22
+    },
+    {
+     "x": "Caribe",
+     "y": -29
+    },
+    {
+     "x": "Pacífico",
+     "y": 18
+    },
+    {
+     "x": "Orinoquía",
+     "y": -14
+    },
+    {
+     "x": "Amazonía",
+     "y": 12
+    }
+   ],
+   "objetivo": "financiero",
+   "unidad": "COP",
+   "formato": "num"
+  },
+  {
+   "id": "canal",
+   "nombre": "Ventas por canal",
+   "tipo": "composicion",
+   "puntos": [
+    {
+     "x": "Corporativo",
+     "y": 1050
+    },
+    {
+     "x": "Pymes",
+     "y": 512
+    },
+    {
+     "x": "Comercio electrónico",
+     "y": 280
+    }
+   ],
+   "objetivo": "composicion",
+   "unidad": "COP",
+   "formato": "num"
+  },
+  {
+   "id": "embudo",
+   "nombre": "Embudo comercial",
+   "tipo": "etapas",
+   "puntos": [
+    {
+     "x": "Prospectos",
+     "y": 4820
+    },
+    {
+     "x": "Contactados",
+     "y": 2310
+    },
+    {
+     "x": "Propuestas",
+     "y": 864
+    },
+    {
+     "x": "Cerrados",
+     "y": 402
+    }
+   ],
+   "objetivo": "flujo",
+   "unidad": "oportunidades",
+   "formato": "num"
+  }
+ ]
+}

@@ -1,0 +1,4925 @@
+{
+ "version": 1,
+ "fuente": "graficas/carrusel/catalogo_graficas.html + votos.json",
+ "categorias": {
+  "comparacion": "Comparar magnitudes entre categorías",
+  "tendencia": "Cambio en el tiempo",
+  "distribucion": "Cómo se reparten los valores",
+  "correlacion": "Relación entre dos o más medidas",
+  "composicion": "Partes de un total",
+  "jerarquia": "Peso de cada elemento dentro de un conjunto anidado",
+  "kpi": "Una cifra clave con su contexto",
+  "progreso": "Avance contra una meta o un plan",
+  "flujo": "Etapas, conversiones y movimientos",
+  "geografico": "Datos por lugar",
+  "financiero": "Importes, variaciones y conciliaciones",
+  "estadistico": "Dispersión, mediana y forma de los datos"
+ },
+ "estados": {
+  "implementada": "Existe en graficas.py con el mismo diseño",
+  "equivalente": "Se cubre con otra función del kit que dice lo mismo",
+  "parcial": "Existe, pero sin alguna opción del diseño",
+  "variante": "Mismo diseño con otro estilo o paleta; no necesita código propio",
+  "planificada": "Aprobado por el usuario y pendiente de portar",
+  "rechazada": "El usuario votó que no: no se propone"
+ },
+ "sin_diseno": {
+  "geografico": "No hay diseño aprobado. Para datos por país o región usa barras ordenadas; un mapa coroplético solo como imagen (no editable) y con la tabla al lado."
+ },
+ "graficas": [
+  {
+   "id": "g001",
+   "nombre": "Columnas con el mes actual resaltado",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Finalizaciones de los últimos meses: el mes del reporte en color y el resto en gris.",
+   "casos_uso": [
+    "Finalizaciones por mes",
+    "Ventas por trimestre",
+    "Altas por sede"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "2–12 periodos o categorías",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "El resaltado va en color y el resto en gris; el valor resaltado lleva rótulo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.columnas(s, x, y, w, h, ['may', 'jun', 'jul'], [212, 298, 402], resaltar=-1)",
+   "estado": "implementada",
+   "funcion_pptx": "columnas",
+   "renderer_carrusel": "columnas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g002",
+   "nombre": "Columnas en un solo color",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Cuando todos los periodos pesan lo mismo y no hay un mes que destacar.",
+   "casos_uso": [
+    "Finalizaciones por mes",
+    "Ventas por trimestre",
+    "Altas por sede"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "2–12 periodos o categorías",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "El resaltado va en color y el resto en gris; el valor resaltado lleva rótulo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.columnas(s, x, y, w, h, ['may', 'jun', 'jul'], [212, 298, 402], resaltar=-1)",
+   "estado": "implementada",
+   "funcion_pptx": "columnas",
+   "renderer_carrusel": "columnas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g003",
+   "nombre": "Columnas con eje y rejilla",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Muchos periodos: los valores se leen en el eje y no sobre cada columna.",
+   "casos_uso": [
+    "Finalizaciones por mes",
+    "Ventas por trimestre",
+    "Altas por sede"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "2–12 periodos o categorías",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "El resaltado va en color y el resto en gris; el valor resaltado lleva rótulo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.columnas(s, x, y, w, h, ['may', 'jun', 'jul'], [212, 298, 402], resaltar=-1)",
+   "estado": "implementada",
+   "funcion_pptx": "columnas",
+   "renderer_carrusel": "columnas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g004",
+   "nombre": "Columnas de cápsula en tintes",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Estilo infográfico: columnas redondeadas en tonos de un mismo color.",
+   "casos_uso": [
+    "Finalizaciones por mes",
+    "Ventas por trimestre",
+    "Altas por sede"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "2–12 periodos o categorías",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "El resaltado va en color y el resto en gris; el valor resaltado lleva rótulo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "variante",
+   "funcion_pptx": "columnas",
+   "renderer_carrusel": "columnas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Estilo decorativo (capsula) sin función nueva: se logra ajustando columnas()"
+  },
+  {
+   "id": "g005",
+   "nombre": "Columnas sobre pista",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Cada columna contra el máximo posible; el valor va dentro.",
+   "casos_uso": [
+    "Finalizaciones por mes",
+    "Ventas por trimestre",
+    "Altas por sede"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "2–12 periodos o categorías",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "El resaltado va en color y el resto en gris; el valor resaltado lleva rótulo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "variante",
+   "funcion_pptx": "columnas",
+   "renderer_carrusel": "columnas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Estilo decorativo (pista) sin función nueva: se logra ajustando columnas()"
+  },
+  {
+   "id": "g006",
+   "nombre": "Columnas con tapa",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Columna plana con una tapa oscura y el valor adentro.",
+   "casos_uso": [
+    "Finalizaciones por mes",
+    "Ventas por trimestre",
+    "Altas por sede"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "2–12 periodos o categorías",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "El resaltado va en color y el resto en gris; el valor resaltado lleva rótulo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "rechazada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "columnas",
+   "paleta_demo": "base",
+   "voto": "no",
+   "prioridad": null,
+   "limitaciones": "Estilo decorativo (tapa) sin función nueva: se logra ajustando columnas()"
+  },
+  {
+   "id": "g007",
+   "nombre": "Columnas sobre zócalo",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Cada mes parado sobre su rótulo, como en las infografías.",
+   "casos_uso": [
+    "Finalizaciones por mes",
+    "Ventas por trimestre",
+    "Altas por sede"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "2–12 periodos o categorías",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "El resaltado va en color y el resto en gris; el valor resaltado lleva rótulo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "variante",
+   "funcion_pptx": "columnas",
+   "renderer_carrusel": "columnas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Estilo decorativo (zocalo) sin función nueva: se logra ajustando columnas()"
+  },
+  {
+   "id": "g008",
+   "nombre": "Columnas con meta",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Muestra qué meses pasaron la meta de finalizaciones.",
+   "casos_uso": [
+    "Finalizaciones por mes",
+    "Ventas por trimestre",
+    "Altas por sede"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "2–12 periodos o categorías",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "El resaltado va en color y el resto en gris; el valor resaltado lleva rótulo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.columnas(s, x, y, w, h, meses, valores, resaltar=-1, referencias=[(350, 'Meta')])",
+   "estado": "implementada",
+   "funcion_pptx": "columnas",
+   "renderer_carrusel": "columnas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g009",
+   "nombre": "Columnas con promedio",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Una línea fina marca el promedio del semestre.",
+   "casos_uso": [
+    "Finalizaciones por mes",
+    "Ventas por trimestre",
+    "Altas por sede"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "2–12 periodos o categorías",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "El resaltado va en color y el resto en gris; el valor resaltado lleva rótulo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.columnas(s, x, y, w, h, meses, valores, resaltar=-1, referencias=[(350, 'Meta')])",
+   "estado": "implementada",
+   "funcion_pptx": "columnas",
+   "renderer_carrusel": "columnas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g010",
+   "nombre": "Piruletas verticales",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Más aire que las columnas cuando hay muchos periodos.",
+   "casos_uso": [
+    "Finalizaciones por mes",
+    "Ventas por trimestre",
+    "Altas por sede"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "2–12 periodos o categorías",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "El resaltado va en color y el resto en gris; el valor resaltado lleva rótulo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "variante",
+   "funcion_pptx": "columnas",
+   "renderer_carrusel": "columnas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Estilo decorativo (piruleta) sin función nueva: se logra ajustando columnas()"
+  },
+  {
+   "id": "g011",
+   "nombre": "Columnas agrupadas: dos meses",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "composicion"
+   ],
+   "descripcion": "Septiembre y octubre lado a lado por área.",
+   "casos_uso": [
+    "Dos o tres meses por área",
+    "Real contra plan por región"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num>=0])]",
+   "categorias_recomendadas": "2–6 categorías × 2–3 series",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.columnas(s, x, y, w, h, areas, [sep, oct], series=['Septiembre', 'Octubre'])",
+   "estado": "implementada",
+   "funcion_pptx": "columnas",
+   "renderer_carrusel": "columnasGrupo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Hasta 3 series"
+  },
+  {
+   "id": "g012",
+   "nombre": "Columnas agrupadas: tres meses",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "composicion"
+   ],
+   "descripcion": "Tres periodos por área, con leyenda.",
+   "casos_uso": [
+    "Dos o tres meses por área",
+    "Real contra plan por región"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num>=0])]",
+   "categorias_recomendadas": "2–6 categorías × 2–3 series",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.columnas(s, x, y, w, h, areas, [sep, oct], series=['Septiembre', 'Octubre'])",
+   "estado": "implementada",
+   "funcion_pptx": "columnas",
+   "renderer_carrusel": "columnasGrupo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Hasta 3 series"
+  },
+  {
+   "id": "g013",
+   "nombre": "Columnas apiladas por estado",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "composicion"
+   ],
+   "descripcion": "Inscripciones por área partidas en completadas, en progreso y sin iniciar.",
+   "casos_uso": [
+    "Dos o tres meses por área",
+    "Real contra plan por región"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num>=0])]",
+   "categorias_recomendadas": "2–6 categorías × 2–3 series",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.apiladas(s, x, y, w, h, areas, [('Completados', [...]), ('En progreso', [...])])",
+   "estado": "implementada",
+   "funcion_pptx": "apiladas",
+   "renderer_carrusel": "columnasGrupo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g014",
+   "nombre": "Columnas apiladas al 100%",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "composicion"
+   ],
+   "descripcion": "La composición de cada área, sin importar su tamaño.",
+   "casos_uso": [
+    "Dos o tres meses por área",
+    "Real contra plan por región"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num>=0])]",
+   "categorias_recomendadas": "2–6 categorías × 2–3 series",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.apiladas(s, x, y, w, h, areas, [('Completados', [...]), ('En progreso', [...])], porcentaje=True)",
+   "estado": "implementada",
+   "funcion_pptx": "apiladas",
+   "renderer_carrusel": "columnasGrupo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g015",
+   "nombre": "Columnas positivas y negativas",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "financiero"
+   ],
+   "descripcion": "Qué cursos subieron y cuáles bajaron frente al mes anterior.",
+   "casos_uso": [
+    "Variación por curso o producto"
+   ],
+   "datos": "etiquetas[str], valores[num]",
+   "categorias_recomendadas": "3–10 filas",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "El signo va escrito en cada valor",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.divergentes(s, x, y, w, h, cursos, variaciones)",
+   "estado": "equivalente",
+   "funcion_pptx": "divergentes",
+   "renderer_carrusel": "columnasNeg",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "En el kit va en barras horizontales, que leen mejor los nombres"
+  },
+  {
+   "id": "g016",
+   "nombre": "Barras de ranking con pista",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [],
+   "descripcion": "Los cursos con más finalizaciones, ordenados, con la pista de fondo.",
+   "casos_uso": [
+    "Ranking de cursos, productos o vendedores"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "3–10 filas (el resto en \"Otros\")",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Nombres largos recortados con \"…\", nunca encimados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.barras(s, x, y, w, h, cursos, valores, resaltar=0)",
+   "estado": "implementada",
+   "funcion_pptx": "barras",
+   "renderer_carrusel": "barras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Más de 10 filas se agrupan en \"Otros\""
+  },
+  {
+   "id": "g017",
+   "nombre": "Barras con el nombre arriba",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [],
+   "descripcion": "Para nombres largos de curso: el nombre va sobre su barra.",
+   "casos_uso": [
+    "Ranking de cursos, productos o vendedores"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "3–10 filas (el resto en \"Otros\")",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Nombres largos recortados con \"…\", nunca encimados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "rechazada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "barras",
+   "paleta_demo": "base",
+   "voto": "no",
+   "prioridad": null,
+   "limitaciones": "Estilo (arriba) que no cambia la lectura; no se porta"
+  },
+  {
+   "id": "g018",
+   "nombre": "Barras con posición",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [],
+   "descripcion": "Ranking con el número de puesto en un círculo.",
+   "casos_uso": [
+    "Ranking de cursos, productos o vendedores"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "3–10 filas (el resto en \"Otros\")",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Nombres largos recortados con \"…\", nunca encimados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "variante",
+   "funcion_pptx": "barras",
+   "renderer_carrusel": "barras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Estilo (rank) que no cambia la lectura; no se porta"
+  },
+  {
+   "id": "g019",
+   "nombre": "Barras con el valor adentro",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [],
+   "descripcion": "El valor va en blanco dentro de la barra cuando cabe.",
+   "casos_uso": [
+    "Ranking de cursos, productos o vendedores"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "3–10 filas (el resto en \"Otros\")",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Nombres largos recortados con \"…\", nunca encimados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "variante",
+   "funcion_pptx": "barras",
+   "renderer_carrusel": "barras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Estilo (dentro) que no cambia la lectura; no se porta"
+  },
+  {
+   "id": "g020",
+   "nombre": "Barras con el primero resaltado",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [],
+   "descripcion": "Destaca un solo curso y deja el resto en gris.",
+   "casos_uso": [
+    "Ranking de cursos, productos o vendedores"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "3–10 filas (el resto en \"Otros\")",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Nombres largos recortados con \"…\", nunca encimados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.barras(s, x, y, w, h, cursos, valores, resaltar=0)",
+   "estado": "implementada",
+   "funcion_pptx": "barras",
+   "renderer_carrusel": "barras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Más de 10 filas se agrupan en \"Otros\""
+  },
+  {
+   "id": "g021",
+   "nombre": "Barras de progreso con punto",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [],
+   "descripcion": "Porcentaje en un círculo al inicio y un punto al final de la barra.",
+   "casos_uso": [
+    "Ranking de cursos, productos o vendedores"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "3–10 filas (el resto en \"Otros\")",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Nombres largos recortados con \"…\", nunca encimados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "parcial",
+   "funcion_pptx": "barras",
+   "renderer_carrusel": "barras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Sin el círculo con el porcentaje al inicio"
+  },
+  {
+   "id": "g022",
+   "nombre": "Barras con bloque numerado",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [],
+   "descripcion": "Bloque oscuro con el puesto y la barra suave con el valor.",
+   "casos_uso": [
+    "Ranking de cursos, productos o vendedores"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "3–10 filas (el resto en \"Otros\")",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Nombres largos recortados con \"…\", nunca encimados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "rechazada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "barras",
+   "paleta_demo": "base",
+   "voto": "no",
+   "prioridad": null,
+   "limitaciones": "Estilo (bloque) que no cambia la lectura; no se porta"
+  },
+  {
+   "id": "g023",
+   "nombre": "Barras con marca del mes anterior",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [],
+   "descripcion": "Octubre en barra y septiembre como una marca fina.",
+   "casos_uso": [
+    "Ranking de cursos, productos o vendedores"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "3–10 filas (el resto en \"Otros\")",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Nombres largos recortados con \"…\", nunca encimados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "barras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Falta la marca fina del mes anterior; mientras, usa pesas()"
+  },
+  {
+   "id": "g024",
+   "nombre": "Barras apiladas por curso",
+   "familia": "Comparar",
+   "categoria": "composicion",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "Estado de las inscripciones de cada curso, con totales.",
+   "casos_uso": [
+    "Estado de inscripciones por curso",
+    "Canales por región"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num>=0])]",
+   "categorias_recomendadas": "3–8 filas × 2–5 partes",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_stacked"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Separación de 2 px entre partes",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.apiladas(s, x, y, w, h, cursos, series, orientacion='barras', colores='ordinal')",
+   "estado": "implementada",
+   "funcion_pptx": "apiladas",
+   "renderer_carrusel": "barrasApiladas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g025",
+   "nombre": "Barras apiladas al 100%",
+   "familia": "Comparar",
+   "categoria": "composicion",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "La proporción de cada estado por curso.",
+   "casos_uso": [
+    "Estado de inscripciones por curso",
+    "Canales por región"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num>=0])]",
+   "categorias_recomendadas": "3–8 filas × 2–5 partes",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_stacked"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Separación de 2 px entre partes",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.apiladas(s, x, y, w, h, cursos, series, orientacion='barras', porcentaje=True, colores='ordinal')",
+   "estado": "implementada",
+   "funcion_pptx": "apiladas",
+   "renderer_carrusel": "barrasApiladas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g026",
+   "nombre": "Barras divergentes",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "financiero"
+   ],
+   "descripcion": "Cambio por curso: a la derecha lo que subió, a la izquierda lo que bajó.",
+   "casos_uso": [
+    "Cambio frente al mes anterior",
+    "Desviación contra presupuesto"
+   ],
+   "datos": "etiquetas[str], valores[num]",
+   "categorias_recomendadas": "3–12 filas",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "El signo va escrito en cada valor; la dirección no depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.divergentes(s, x, y, w, h, cursos, [38, 24, -6, -12])",
+   "estado": "implementada",
+   "funcion_pptx": "divergentes",
+   "renderer_carrusel": "divergentes",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g027",
+   "nombre": "Barras en espejo",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [],
+   "descripcion": "Dos medidas por área frente a frente: inscritos y completaron.",
+   "casos_uso": [
+    "Inscritos frente a completaron por área",
+    "Pirámide de edades"
+   ],
+   "datos": "etiquetas[str], izquierda[num>=0], derecha[num>=0]",
+   "categorias_recomendadas": "3–8 filas",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "espejo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": null
+  },
+  {
+   "id": "g028",
+   "nombre": "Barras de bala contra meta",
+   "familia": "Comparar",
+   "categoria": "progreso",
+   "categorias_secundarias": [
+    "kpi"
+   ],
+   "descripcion": "Cada área contra la meta, con bandas de referencia.",
+   "casos_uso": [
+    "Adopción contra meta",
+    "Ventas contra cuota"
+   ],
+   "datos": "etiquetas[str], valores[num>=0], meta[num]",
+   "categorias_recomendadas": "1–8 filas",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "La meta es una marca con forma propia, no solo un color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.bala(s, x, y, w, h, areas, [0.82, 0.71, 0.48], meta=0.75)",
+   "estado": "implementada",
+   "funcion_pptx": "bala",
+   "renderer_carrusel": "bala",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g029",
+   "nombre": "Barras verticales de progreso",
+   "familia": "Comparar",
+   "categoria": "progreso",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "Porcentaje por área en barras delgadas con el valor arriba.",
+   "casos_uso": [
+    "Porcentaje de avance por área"
+   ],
+   "datos": "etiquetas[str], valores[0–1]",
+   "categorias_recomendadas": "3–8 categorías",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "progresoVertical",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": null
+  },
+  {
+   "id": "g030",
+   "nombre": "Pesas: antes y después",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Septiembre y octubre por área unidos por una línea.",
+   "casos_uso": [
+    "Mes anterior contra mes actual por área"
+   ],
+   "datos": "etiquetas[str], antes[num], despues[num]",
+   "categorias_recomendadas": "3–10 filas",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.pesas(s, x, y, w, h, areas, sep, oct)",
+   "estado": "implementada",
+   "funcion_pptx": "pesas",
+   "renderer_carrusel": "pesas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g031",
+   "nombre": "Pesas de tres meses",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Agosto, septiembre y octubre en la misma fila.",
+   "casos_uso": [
+    "Mes anterior contra mes actual por área"
+   ],
+   "datos": "etiquetas[str], antes[num], despues[num]",
+   "categorias_recomendadas": "3–10 filas",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "pesas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Variante de pesas (tres meses) aún no portada"
+  },
+  {
+   "id": "g032",
+   "nombre": "Pesas verticales",
+   "familia": "Comparar",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "El cambio por área en vertical.",
+   "casos_uso": [
+    "Mes anterior contra mes actual por área"
+   ],
+   "datos": "etiquetas[str], antes[num], despues[num]",
+   "categorias_recomendadas": "3–10 filas",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "pesas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Variante de pesas (vertical) aún no portada"
+  },
+  {
+   "id": "g033",
+   "nombre": "Línea suave con área",
+   "familia": "Tiempo",
+   "categoria": "tendencia",
+   "categorias_secundarias": [],
+   "descripcion": "Tendencia de usuarios activos con un lavado de color debajo.",
+   "casos_uso": [
+    "Usuarios activos por mes",
+    "Ingresos mensuales"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num|None])]",
+   "categorias_recomendadas": "5–24 periodos, hasta 4 series",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "line"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Línea de 2 pt y punto final con anillo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.linea(s, x, y, w, h, meses, [('Activos', valores)])",
+   "estado": "implementada",
+   "funcion_pptx": "linea",
+   "renderer_carrusel": "lineas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g034",
+   "nombre": "Línea recta con marcadores",
+   "familia": "Tiempo",
+   "categoria": "tendencia",
+   "categorias_secundarias": [],
+   "descripcion": "Cada mes marcado con un punto; útil con pocos periodos.",
+   "casos_uso": [
+    "Usuarios activos por mes",
+    "Ingresos mensuales"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num|None])]",
+   "categorias_recomendadas": "5–24 periodos, hasta 4 series",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "line"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Línea de 2 pt y punto final con anillo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.linea(s, x, y, w, h, meses, [('Finalizaciones', valores)], suave=False)",
+   "estado": "parcial",
+   "funcion_pptx": "linea",
+   "renderer_carrusel": "lineas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "El kit marca solo el último punto; marcadores y valores en cada punto aún no están"
+  },
+  {
+   "id": "g035",
+   "nombre": "Línea con valores en cada punto",
+   "familia": "Tiempo",
+   "categoria": "tendencia",
+   "categorias_secundarias": [],
+   "descripcion": "Con 6 a 8 meses, el valor de cada uno sobre la línea.",
+   "casos_uso": [
+    "Usuarios activos por mes",
+    "Ingresos mensuales"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num|None])]",
+   "categorias_recomendadas": "5–24 periodos, hasta 4 series",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "line"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Línea de 2 pt y punto final con anillo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.linea(s, x, y, w, h, meses, [('Finalizaciones', valores)], suave=False)",
+   "estado": "parcial",
+   "funcion_pptx": "linea",
+   "renderer_carrusel": "lineas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "El kit marca solo el último punto; marcadores y valores en cada punto aún no están"
+  },
+  {
+   "id": "g036",
+   "nombre": "Línea escalonada",
+   "familia": "Tiempo",
+   "categoria": "tendencia",
+   "categorias_secundarias": [],
+   "descripcion": "Para valores que cambian de golpe, como usuarios con licencia.",
+   "casos_uso": [
+    "Usuarios activos por mes",
+    "Ingresos mensuales"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num|None])]",
+   "categorias_recomendadas": "5–24 periodos, hasta 4 series",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "line"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Línea de 2 pt y punto final con anillo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "lineas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Opción de línea (escalón, banda, nota, meta, tramo o serie resaltada) aún no portada"
+  },
+  {
+   "id": "g037",
+   "nombre": "Dos líneas con leyenda",
+   "familia": "Tiempo",
+   "categoria": "tendencia",
+   "categorias_secundarias": [],
+   "descripcion": "Dos series comparables, con la etiqueta al final de cada línea.",
+   "casos_uso": [
+    "Usuarios activos por mes",
+    "Ingresos mensuales"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num|None])]",
+   "categorias_recomendadas": "5–24 periodos, hasta 4 series",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "line"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Línea de 2 pt y punto final con anillo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.linea(s, x, y, w, h, meses, [('Activos', valores)])",
+   "estado": "implementada",
+   "funcion_pptx": "linea",
+   "renderer_carrusel": "lineas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g038",
+   "nombre": "Cuatro líneas, una resaltada",
+   "familia": "Tiempo",
+   "categoria": "tendencia",
+   "categorias_secundarias": [],
+   "descripcion": "Muchas áreas de contexto en gris y la que importa en color.",
+   "casos_uso": [
+    "Usuarios activos por mes",
+    "Ingresos mensuales"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num|None])]",
+   "categorias_recomendadas": "5–24 periodos, hasta 4 series",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "line"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Línea de 2 pt y punto final con anillo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "lineas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Opción de línea (escalón, banda, nota, meta, tramo o serie resaltada) aún no portada"
+  },
+  {
+   "id": "g039",
+   "nombre": "Área apilada",
+   "familia": "Tiempo",
+   "categoria": "composicion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Cómo crece el total y qué área aporta más.",
+   "casos_uso": [
+    "Cómo crece el total y quién aporta"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num>=0])]",
+   "categorias_recomendadas": "6–24 periodos × 2–4 series",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "area_stacked"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "areaApilada",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": null
+  },
+  {
+   "id": "g040",
+   "nombre": "Área apilada al 100%",
+   "familia": "Tiempo",
+   "categoria": "composicion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "El peso de cada área en el tiempo.",
+   "casos_uso": [
+    "Cómo crece el total y quién aporta"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num>=0])]",
+   "categorias_recomendadas": "6–24 periodos × 2–4 series",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "area_stacked"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "areaApilada",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": null
+  },
+  {
+   "id": "g041",
+   "nombre": "Línea con banda de rango",
+   "familia": "Tiempo",
+   "categoria": "tendencia",
+   "categorias_secundarias": [],
+   "descripcion": "La línea del promedio dentro de su rango mínimo y máximo.",
+   "casos_uso": [
+    "Usuarios activos por mes",
+    "Ingresos mensuales"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num|None])]",
+   "categorias_recomendadas": "5–24 periodos, hasta 4 series",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "line"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Línea de 2 pt y punto final con anillo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "lineas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Opción de línea (escalón, banda, nota, meta, tramo o serie resaltada) aún no portada"
+  },
+  {
+   "id": "g042",
+   "nombre": "Línea con nota en el pico",
+   "familia": "Tiempo",
+   "categoria": "tendencia",
+   "categorias_secundarias": [],
+   "descripcion": "Explica la causa de un pico con una nota y una línea guía.",
+   "casos_uso": [
+    "Usuarios activos por mes",
+    "Ingresos mensuales"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num|None])]",
+   "categorias_recomendadas": "5–24 periodos, hasta 4 series",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "line"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Línea de 2 pt y punto final con anillo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "lineas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Opción de línea (escalón, banda, nota, meta, tramo o serie resaltada) aún no portada"
+  },
+  {
+   "id": "g043",
+   "nombre": "Línea contra meta",
+   "familia": "Tiempo",
+   "categoria": "tendencia",
+   "categorias_secundarias": [],
+   "descripcion": "La tendencia y la meta mensual como referencia.",
+   "casos_uso": [
+    "Usuarios activos por mes",
+    "Ingresos mensuales"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num|None])]",
+   "categorias_recomendadas": "5–24 periodos, hasta 4 series",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "line"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Línea de 2 pt y punto final con anillo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "lineas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Opción de línea (escalón, banda, nota, meta, tramo o serie resaltada) aún no portada"
+  },
+  {
+   "id": "g044",
+   "nombre": "Línea sobre y bajo cero",
+   "familia": "Tiempo",
+   "categoria": "tendencia",
+   "categorias_secundarias": [],
+   "descripcion": "Variación mensual: arriba en el color principal, abajo en el acento.",
+   "casos_uso": [
+    "Usuarios activos por mes",
+    "Ingresos mensuales"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num|None])]",
+   "categorias_recomendadas": "5–24 periodos, hasta 4 series",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "line"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Línea de 2 pt y punto final con anillo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.linea(s, x, y, w, h, meses, [('Variación', valores)], minimo_cero=False)",
+   "estado": "implementada",
+   "funcion_pptx": "linea",
+   "renderer_carrusel": "lineas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g045",
+   "nombre": "Línea con el último tramo resaltado",
+   "familia": "Tiempo",
+   "categoria": "tendencia",
+   "categorias_secundarias": [],
+   "descripcion": "Lo reciente en color y la historia en gris.",
+   "casos_uso": [
+    "Usuarios activos por mes",
+    "Ingresos mensuales"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num|None])]",
+   "categorias_recomendadas": "5–24 periodos, hasta 4 series",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "line"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Línea de 2 pt y punto final con anillo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "lineas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Opción de línea (escalón, banda, nota, meta, tramo o serie resaltada) aún no portada"
+  },
+  {
+   "id": "g046",
+   "nombre": "Paneles pequeños por área",
+   "familia": "Tiempo",
+   "categoria": "tendencia",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "Una mini gráfica por área con las demás de fondo.",
+   "casos_uso": [
+    "Una mini tendencia por área"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores)]",
+   "categorias_recomendadas": "3–9 paneles",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Misma escala en todos los paneles",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "multiples",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": null
+  },
+  {
+   "id": "g047",
+   "nombre": "Pendiente: antes y después",
+   "familia": "Tiempo",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Cambio de cada área entre dos meses, con líneas.",
+   "casos_uso": [
+    "Cambio entre dos momentos por área"
+   ],
+   "datos": "etiquetas[str], antes[num], despues[num]",
+   "categorias_recomendadas": "2–8 filas",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "line_markers"
+   },
+   "accesibilidad": [
+    "Valor y nombre escritos en ambos extremos",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.pendiente(s, x, y, w, h, areas, sep, oct, nombres=('Septiembre', 'Octubre'))",
+   "estado": "implementada",
+   "funcion_pptx": "pendiente",
+   "renderer_carrusel": "pendiente",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g048",
+   "nombre": "Pendiente con un área resaltada",
+   "familia": "Tiempo",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "El mismo cambio, con un área en color y el resto en gris.",
+   "casos_uso": [
+    "Cambio entre dos momentos por área"
+   ],
+   "datos": "etiquetas[str], antes[num], despues[num]",
+   "categorias_recomendadas": "2–8 filas",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "line_markers"
+   },
+   "accesibilidad": [
+    "Valor y nombre escritos en ambos extremos",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.pendiente(s, x, y, w, h, areas, sep, oct, nombres=('Septiembre', 'Octubre'), resaltar=3)",
+   "estado": "implementada",
+   "funcion_pptx": "pendiente",
+   "renderer_carrusel": "pendiente",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g049",
+   "nombre": "Ranking en el tiempo",
+   "familia": "Tiempo",
+   "categoria": "tendencia",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "Cómo se mueve cada curso en el ranking mes a mes.",
+   "casos_uso": [
+    "Cómo se mueve un ranking mes a mes"
+   ],
+   "datos": "periodos[str], series[(nombre, posiciones[int])]",
+   "categorias_recomendadas": "3–7 elementos",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "bump",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g050",
+   "nombre": "Línea de tiempo con hitos",
+   "familia": "Tiempo",
+   "categoria": "progreso",
+   "categorias_secundarias": [
+    "flujo"
+   ],
+   "descripcion": "Oleadas de un lanzamiento: lo pasado, lo actual y lo que viene.",
+   "casos_uso": [
+    "Oleadas de un lanzamiento",
+    "Fases de un proyecto"
+   ],
+   "datos": "hitos[(fecha, título, cifra|None)]",
+   "categorias_recomendadas": "3–7 hitos",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Lo actual se distingue por forma (anillo), no solo color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.linea_tiempo(s, x, y, w, h, hitos, actual=2)",
+   "estado": "implementada",
+   "funcion_pptx": "linea_tiempo",
+   "renderer_carrusel": "lineaTiempo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g051",
+   "nombre": "Línea de tiempo vertical",
+   "familia": "Tiempo",
+   "categoria": "progreso",
+   "categorias_secundarias": [
+    "flujo"
+   ],
+   "descripcion": "Hitos con flechas de color, del inicio al cierre.",
+   "casos_uso": [
+    "Hitos de un proyecto en vertical"
+   ],
+   "datos": "hitos[(fecha, título, cifra|None)]",
+   "categorias_recomendadas": "3–8 hitos",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "lineaTiempoV",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g052",
+   "nombre": "Mini anillos sobre una línea",
+   "familia": "Tiempo",
+   "categoria": "progreso",
+   "categorias_secundarias": [
+    "kpi"
+   ],
+   "descripcion": "Un porcentaje por año sobre una línea de tiempo.",
+   "casos_uso": [
+    "Un porcentaje por año"
+   ],
+   "datos": "periodos[str], valores[0–1]",
+   "categorias_recomendadas": "3–6 periodos",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "anillosTiempo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g053",
+   "nombre": "Calendario del mes",
+   "familia": "Tiempo",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Cada día coloreado por los ingresos.",
+   "casos_uso": [
+    "Actividad diaria del mes"
+   ],
+   "datos": "año, mes, por_dia{dia: num>=0}",
+   "categorias_recomendadas": "1 mes",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Escala de un solo tono con leyenda \"Menos – Más\"",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.calendario(s, x, y, w, h, 2026, 10, por_dia)",
+   "estado": "implementada",
+   "funcion_pptx": "calendario",
+   "renderer_carrusel": "calendario",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g054",
+   "nombre": "Calendario con valores",
+   "familia": "Tiempo",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "El mismo calendario con el número de ingresos de cada día.",
+   "casos_uso": [
+    "Actividad diaria del mes"
+   ],
+   "datos": "año, mes, por_dia{dia: num>=0}",
+   "categorias_recomendadas": "1 mes",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Escala de un solo tono con leyenda \"Menos – Más\"",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.calendario(s, x, y, w, h, 2026, 10, por_dia)",
+   "estado": "implementada",
+   "funcion_pptx": "calendario",
+   "renderer_carrusel": "calendario",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g055",
+   "nombre": "Calendario del año",
+   "familia": "Tiempo",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Un cuadro por día, estilo GitHub, para reportes históricos.",
+   "casos_uso": [
+    "Actividad histórica"
+   ],
+   "datos": "valores diarios de un año",
+   "categorias_recomendadas": "365 días",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Escala de un solo tono con leyenda",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "calAnual",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g056",
+   "nombre": "Anillo grueso",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "Un solo porcentaje contra su total, como la adopción.",
+   "casos_uso": [
+    "Adopción",
+    "Tasa de finalización"
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "El porcentaje va escrito en el centro",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.anillo(s, x, y, 1.6, 0.68, etiqueta='adopción')",
+   "estado": "implementada",
+   "funcion_pptx": "anillo",
+   "renderer_carrusel": "anillo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g057",
+   "nombre": "Anillo fino",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "La misma idea con un trazo fino y más aire.",
+   "casos_uso": [
+    "Adopción",
+    "Tasa de finalización"
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "El porcentaje va escrito en el centro",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.anillo(s, x, y, 1.6, 0.68, etiqueta='adopción')",
+   "estado": "implementada",
+   "funcion_pptx": "anillo",
+   "renderer_carrusel": "anillo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g058",
+   "nombre": "Anillo sobre disco",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "Anillo sobre un disco claro, como en las infografías.",
+   "casos_uso": [
+    "Adopción",
+    "Tasa de finalización"
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "El porcentaje va escrito en el centro",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.anillo(s, x, y, 1.6, 0.68, etiqueta='adopción')",
+   "estado": "parcial",
+   "funcion_pptx": "anillo",
+   "renderer_carrusel": "anillo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Estilo disco sin opción propia"
+  },
+  {
+   "id": "g059",
+   "nombre": "Anillo de extremo plano",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "Sin redondear el final del arco.",
+   "casos_uso": [
+    "Adopción",
+    "Tasa de finalización"
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "El porcentaje va escrito en el centro",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.anillo(s, x, y, 1.6, 0.68, etiqueta='adopción')",
+   "estado": "parcial",
+   "funcion_pptx": "anillo",
+   "renderer_carrusel": "anillo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Estilo plano sin opción propia"
+  },
+  {
+   "id": "g060",
+   "nombre": "Medidor de arco abierto",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "Porcentaje sobre un arco de 240 grados.",
+   "casos_uso": [
+    "Porcentaje contra el total posible"
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Extremos 0% y 100% rotulados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.medidor(s, x, y, 2.0, 0.74, barrido=240)",
+   "estado": "implementada",
+   "funcion_pptx": "medidor",
+   "renderer_carrusel": "medidor",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g061",
+   "nombre": "Medidor de semicírculo",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "Arco de 180 grados con los extremos marcados.",
+   "casos_uso": [
+    "Porcentaje contra el total posible"
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Extremos 0% y 100% rotulados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.medidor(s, x, y, 2.0, 0.74, barrido=180)",
+   "estado": "implementada",
+   "funcion_pptx": "medidor",
+   "renderer_carrusel": "medidor",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g062",
+   "nombre": "Medidor con marcas",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "Marcas cada 10% para leer el valor con más precisión.",
+   "casos_uso": [
+    "Porcentaje contra el total posible"
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Extremos 0% y 100% rotulados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "medidor",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Marcas, aguja o bandas del medidor aún no portadas"
+  },
+  {
+   "id": "g063",
+   "nombre": "Medidor con aguja",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "Estilo velocímetro, con aguja.",
+   "casos_uso": [
+    "Porcentaje contra el total posible"
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Extremos 0% y 100% rotulados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "medidor",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Marcas, aguja o bandas del medidor aún no portadas"
+  },
+  {
+   "id": "g064",
+   "nombre": "Medidor con bandas",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "Bandas de referencia y el valor como una barra delgada.",
+   "casos_uso": [
+    "Porcentaje contra el total posible"
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Extremos 0% y 100% rotulados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "medidor",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Marcas, aguja o bandas del medidor aún no portadas"
+  },
+  {
+   "id": "g065",
+   "nombre": "Dona con extremos redondeados",
+   "familia": "Proporción",
+   "categoria": "composicion",
+   "categorias_secundarias": [],
+   "descripcion": "Cómo se reparte un total en pocas partes.",
+   "casos_uso": [
+    "Estado de las inscripciones",
+    "Mezcla de canales"
+   ],
+   "datos": "partes[(nombre, num>=0)]",
+   "categorias_recomendadas": "2–5 partes",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Separación entre partes",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.dona(s, x, y, 1.8, estados, rotulo_centro='inscripciones')",
+   "estado": "implementada",
+   "funcion_pptx": "dona",
+   "renderer_carrusel": "dona",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g066",
+   "nombre": "Dona fina",
+   "familia": "Proporción",
+   "categoria": "composicion",
+   "categorias_secundarias": [],
+   "descripcion": "La misma dona con trazo delgado.",
+   "casos_uso": [
+    "Estado de las inscripciones",
+    "Mezcla de canales"
+   ],
+   "datos": "partes[(nombre, num>=0)]",
+   "categorias_recomendadas": "2–5 partes",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Separación entre partes",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.dona(s, x, y, 1.8, estados, rotulo_centro='inscripciones')",
+   "estado": "implementada",
+   "funcion_pptx": "dona",
+   "renderer_carrusel": "dona",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g067",
+   "nombre": "Media dona",
+   "familia": "Proporción",
+   "categoria": "composicion",
+   "categorias_secundarias": [],
+   "descripcion": "Un semicírculo con la leyenda debajo.",
+   "casos_uso": [
+    "Estado de las inscripciones",
+    "Mezcla de canales"
+   ],
+   "datos": "partes[(nombre, num>=0)]",
+   "categorias_recomendadas": "2–5 partes",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Separación entre partes",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "dona",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Variante de dona (media) aún no portada"
+  },
+  {
+   "id": "g068",
+   "nombre": "Dona con líneas guía",
+   "familia": "Proporción",
+   "categoria": "composicion",
+   "categorias_secundarias": [],
+   "descripcion": "Cada parte con su rótulo afuera, unido por una línea.",
+   "casos_uso": [
+    "Estado de las inscripciones",
+    "Mezcla de canales"
+   ],
+   "datos": "partes[(nombre, num>=0)]",
+   "categorias_recomendadas": "2–5 partes",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Separación entre partes",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "dona",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Variante de dona (guias) aún no portada"
+  },
+  {
+   "id": "g069",
+   "nombre": "Pastel",
+   "familia": "Proporción",
+   "categoria": "composicion",
+   "categorias_secundarias": [],
+   "descripcion": "El clásico: solo para 2 o 3 partes muy distintas.",
+   "casos_uso": [
+    "Estado de las inscripciones",
+    "Mezcla de canales"
+   ],
+   "datos": "partes[(nombre, num>=0)]",
+   "categorias_recomendadas": "2–5 partes",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Separación entre partes",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "dona",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Variante de dona (pastel) aún no portada"
+  },
+  {
+   "id": "g070",
+   "nombre": "Tres mini donas",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "composicion"
+   ],
+   "descripcion": "Tres indicadores lado a lado.",
+   "casos_uso": [
+    "Tres tasas lado a lado"
+   ],
+   "datos": "indicadores[(nombre, valor[0–1])]",
+   "categorias_recomendadas": "2–4 indicadores",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "miniDonas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g071",
+   "nombre": "Anillos concéntricos",
+   "familia": "Proporción",
+   "categoria": "composicion",
+   "categorias_secundarias": [
+    "kpi"
+   ],
+   "descripcion": "Un anillo por estado con su porcentaje en una píldora.",
+   "casos_uso": [
+    "Porcentaje por estado"
+   ],
+   "datos": "partes[(nombre, valor[0–1])]",
+   "categorias_recomendadas": "2–4 partes",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "anillosConc",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g072",
+   "nombre": "Barras radiales",
+   "familia": "Proporción",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "Un arco por área con el valor al inicio.",
+   "casos_uso": [
+    "Adopción por área o país"
+   ],
+   "datos": "partes[(nombre, valor[0–1])]",
+   "categorias_recomendadas": "2–5 categorías",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Nombre y valor escritos al inicio de cada arco",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.barras_radiales(s, x, y, 2.4, adopcion_por_area)",
+   "estado": "implementada",
+   "funcion_pptx": "barras_radiales",
+   "renderer_carrusel": "radiales",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g073",
+   "nombre": "Barra segmentada alta",
+   "familia": "Proporción",
+   "categoria": "composicion",
+   "categorias_secundarias": [
+    "kpi"
+   ],
+   "descripcion": "Un total partido en partes con el porcentaje adentro.",
+   "casos_uso": [
+    "Un total partido en estados"
+   ],
+   "datos": "partes[(nombre, num>=0)]",
+   "categorias_recomendadas": "2–6 partes",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_stacked_100"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.segmentada(s, x, y, 4.5, estados)",
+   "estado": "implementada",
+   "funcion_pptx": "segmentada",
+   "renderer_carrusel": "segmentada",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g074",
+   "nombre": "Barra segmentada delgada",
+   "familia": "Proporción",
+   "categoria": "composicion",
+   "categorias_secundarias": [
+    "kpi"
+   ],
+   "descripcion": "El total arriba en grande y una barra fina debajo.",
+   "casos_uso": [
+    "Un total partido en estados"
+   ],
+   "datos": "partes[(nombre, num>=0)]",
+   "categorias_recomendadas": "2–6 partes",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_stacked_100"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.segmentada(s, x, y, 4.5, estados)",
+   "estado": "implementada",
+   "funcion_pptx": "segmentada",
+   "renderer_carrusel": "segmentada",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g075",
+   "nombre": "Waffle de cuadros",
+   "familia": "Proporción",
+   "categoria": "composicion",
+   "categorias_secundarias": [
+    "kpi"
+   ],
+   "descripcion": "68 de cada 100: cada cuadro es una persona.",
+   "casos_uso": [
+    "\"68 de cada 100\""
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor (o hasta 4 grupos)",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "El valor va escrito además de dibujado",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.waffle(s, x, y, 1.4, 0.68)",
+   "estado": "implementada",
+   "funcion_pptx": "waffle",
+   "renderer_carrusel": "waffle",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g076",
+   "nombre": "Waffle de círculos",
+   "familia": "Proporción",
+   "categoria": "composicion",
+   "categorias_secundarias": [
+    "kpi"
+   ],
+   "descripcion": "El mismo waffle con puntos.",
+   "casos_uso": [
+    "\"68 de cada 100\""
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor (o hasta 4 grupos)",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "El valor va escrito además de dibujado",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "waffle",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Waffle de círculos o por grupos aún no portado"
+  },
+  {
+   "id": "g077",
+   "nombre": "Waffles por área",
+   "familia": "Proporción",
+   "categoria": "composicion",
+   "categorias_secundarias": [
+    "kpi"
+   ],
+   "descripcion": "Un cuadro de 100 por área para comparar adopciones.",
+   "casos_uso": [
+    "\"68 de cada 100\""
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor (o hasta 4 grupos)",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "El valor va escrito además de dibujado",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "waffle",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Waffle de círculos o por grupos aún no portado"
+  },
+  {
+   "id": "g078",
+   "nombre": "Pictograma de 10 personas",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "composicion"
+   ],
+   "descripcion": "7 de cada 10, con personas dibujadas.",
+   "casos_uso": [
+    "\"7 de cada 10\""
+   ],
+   "datos": "valor[0–1], total",
+   "categorias_recomendadas": "10 o 100 figuras",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "El valor va escrito además de dibujado",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.pictograma(s, x, y, 2.0, 0.7)",
+   "estado": "implementada",
+   "funcion_pptx": "pictograma",
+   "renderer_carrusel": "pictograma",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g079",
+   "nombre": "Pictograma de 100 personas",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "composicion"
+   ],
+   "descripcion": "74 de cada 100 en una cuadrícula de personas.",
+   "casos_uso": [
+    "\"7 de cada 10\""
+   ],
+   "datos": "valor[0–1], total",
+   "categorias_recomendadas": "10 o 100 figuras",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "El valor va escrito además de dibujado",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.pictograma(s, x, y, 2.0, 0.7)",
+   "estado": "parcial",
+   "funcion_pptx": "pictograma",
+   "renderer_carrusel": "pictograma",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Cuadrícula de 100 figuras: funciona, pero las figuras quedan muy pequeñas"
+  },
+  {
+   "id": "g080",
+   "nombre": "Cuencos de porcentaje",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "Tres áreas con su porcentaje en medio círculo.",
+   "casos_uso": [
+    "Porcentaje por área en medio círculo"
+   ],
+   "datos": "partes[(nombre, valor[0–1])]",
+   "categorias_recomendadas": "2–4 categorías",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cuenco",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g081",
+   "nombre": "Treemap con un curso resaltado",
+   "familia": "Proporción",
+   "categoria": "jerarquia",
+   "categorias_secundarias": [
+    "composicion"
+   ],
+   "descripcion": "Cuánto pesa cada curso; el más grande en color.",
+   "casos_uso": [
+    "Concentración: cuánto pesa cada curso o producto"
+   ],
+   "datos": "partes[(nombre, num>0)]",
+   "categorias_recomendadas": "3–8 partes (el resto en \"Otros\")",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Nombre y porcentaje dentro de cada rectángulo si caben",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.treemap(s, x, y, w, h, cursos)",
+   "estado": "implementada",
+   "funcion_pptx": "treemap",
+   "renderer_carrusel": "treemap",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g082",
+   "nombre": "Treemap en tonos",
+   "familia": "Proporción",
+   "categoria": "jerarquia",
+   "categorias_secundarias": [
+    "composicion"
+   ],
+   "descripcion": "El mismo treemap con un tono por tamaño.",
+   "casos_uso": [
+    "Concentración: cuánto pesa cada curso o producto"
+   ],
+   "datos": "partes[(nombre, num>0)]",
+   "categorias_recomendadas": "3–8 partes (el resto en \"Otros\")",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Nombre y porcentaje dentro de cada rectángulo si caben",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "treemap",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Treemap en tonos aún no portado"
+  },
+  {
+   "id": "g083",
+   "nombre": "Lista de medidores",
+   "familia": "Proporción",
+   "categoria": "progreso",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "Nombre, barra y porcentaje por fila.",
+   "casos_uso": [
+    "Avance por área en una lista"
+   ],
+   "datos": "filas[(nombre, valor[0–1])]",
+   "categorias_recomendadas": "3–8 filas",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "listaMedidores",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": null
+  },
+  {
+   "id": "g084",
+   "nombre": "Anillo doble",
+   "familia": "Proporción",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "Dos medidas en anillos concéntricos.",
+   "casos_uso": [
+    "Dos medidas concéntricas"
+   ],
+   "datos": "dos valores [0–1]",
+   "categorias_recomendadas": "2 valores",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "anilloDoble",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g085",
+   "nombre": "Mosaico",
+   "familia": "Proporción",
+   "categoria": "composicion",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "Áreas por estado: el ancho es el tamaño del área.",
+   "casos_uso": [
+    "Áreas por estado con ancho proporcional"
+   ],
+   "datos": "matriz categoría × estado",
+   "categorias_recomendadas": "3–6 × 2–4",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "mosaico",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g086",
+   "nombre": "Escala de satisfacción",
+   "familia": "Proporción",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "Respuestas de una encuesta centradas en el neutral.",
+   "casos_uso": [
+    "Encuestas de satisfacción"
+   ],
+   "datos": "preguntas[(texto, [5 conteos])]",
+   "categorias_recomendadas": "2–8 preguntas",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_stacked_100"
+   },
+   "accesibilidad": [
+    "Escala divergente con neutral gris; leyenda con las 5 respuestas",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "likert",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": null
+  },
+  {
+   "id": "g087",
+   "nombre": "Histograma con barra resaltada",
+   "familia": "Distribución",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "estadistico"
+   ],
+   "descripcion": "Cuántas personas hay en cada rango de horas.",
+   "casos_uso": [
+    "Personas por horas de formación",
+    "Tickets por tiempo de respuesta"
+   ],
+   "datos": "valores[num|None]",
+   "categorias_recomendadas": "20 valores o más, 5–12 rangos",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Se anota n y cuántos quedaron sin dato",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.histograma(s, x, y, w, h, horas, clases=10, rango=(0, 10), unidad=' h')",
+   "estado": "implementada",
+   "funcion_pptx": "histograma",
+   "renderer_carrusel": "histograma",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g088",
+   "nombre": "Histograma horizontal",
+   "familia": "Distribución",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "estadistico"
+   ],
+   "descripcion": "Los rangos en filas, con el porcentaje de personas.",
+   "casos_uso": [
+    "Personas por horas de formación",
+    "Tickets por tiempo de respuesta"
+   ],
+   "datos": "valores[num|None]",
+   "categorias_recomendadas": "20 valores o más, 5–12 rangos",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Se anota n y cuántos quedaron sin dato",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "histograma",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "media",
+   "limitaciones": "Histograma horizontal aún no portado"
+  },
+  {
+   "id": "g089",
+   "nombre": "Puntos por persona",
+   "familia": "Distribución",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "estadistico"
+   ],
+   "descripcion": "Cada nota es un punto: muestra exámenes con solo dos notas.",
+   "casos_uso": [],
+   "datos": "valores por grupo",
+   "categorias_recomendadas": "—",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "rechazada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "puntos",
+   "paleta_demo": "base",
+   "voto": "no",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g090",
+   "nombre": "Rango por curso",
+   "familia": "Distribución",
+   "categoria": "estadistico",
+   "categorias_secundarias": [
+    "distribucion"
+   ],
+   "descripcion": "Mínimo a máximo, el 50% central y la mediana.",
+   "casos_uso": [
+    "Notas por curso",
+    "Tiempos por proceso"
+   ],
+   "datos": "etiquetas[str], estadisticos[(min, q1, mediana, q3, max)]",
+   "categorias_recomendadas": "3–8 filas",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "La mediana se marca con forma propia",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.rango(s, x, y, w, h, cursos, estadisticos)",
+   "estado": "implementada",
+   "funcion_pptx": "rango",
+   "renderer_carrusel": "rango",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g091",
+   "nombre": "Caja y bigotes",
+   "familia": "Distribución",
+   "categoria": "estadistico",
+   "categorias_secundarias": [
+    "distribucion"
+   ],
+   "descripcion": "El boxplot clásico por curso.",
+   "casos_uso": [
+    "Notas por curso",
+    "Tiempos por proceso"
+   ],
+   "datos": "etiquetas[str], estadisticos[(min, q1, mediana, q3, max)]",
+   "categorias_recomendadas": "3–8 filas",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "La mediana se marca con forma propia",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.rango(s, x, y, w, h, cursos, estadisticos)",
+   "estado": "equivalente",
+   "funcion_pptx": "rango",
+   "renderer_carrusel": "rango",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "El kit dibuja rango con 50% central y mediana, sin bigotes con valores atípicos"
+  },
+  {
+   "id": "g092",
+   "nombre": "Crestas",
+   "familia": "Distribución",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "estadistico"
+   ],
+   "descripcion": "La forma de la distribución de horas por curso.",
+   "casos_uso": [
+    "Horas para terminar por curso"
+   ],
+   "datos": "grupos[(nombre, valores[num])]",
+   "categorias_recomendadas": "3–8 grupos",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Mediana marcada en cada cresta",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.crestas(s, x, y, w, h, grupos)",
+   "estado": "implementada",
+   "funcion_pptx": "crestas",
+   "renderer_carrusel": "crestas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g093",
+   "nombre": "Crestas con rango central",
+   "familia": "Distribución",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "estadistico"
+   ],
+   "descripcion": "Crestas con una barra del 50% central bajo cada una.",
+   "casos_uso": [
+    "Horas para terminar por curso"
+   ],
+   "datos": "grupos[(nombre, valores[num])]",
+   "categorias_recomendadas": "3–8 grupos",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Mediana marcada en cada cresta",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "rechazada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "crestas",
+   "paleta_demo": "base",
+   "voto": "no",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g094",
+   "nombre": "Densidad con mediana",
+   "familia": "Distribución",
+   "categoria": "estadistico",
+   "categorias_secundarias": [
+    "distribucion"
+   ],
+   "descripcion": "Una sola distribución suave con la mediana marcada.",
+   "casos_uso": [
+    "Forma de una distribución"
+   ],
+   "datos": "valores[num]",
+   "categorias_recomendadas": "50 valores o más",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Mediana escrita",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "densidad",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g095",
+   "nombre": "Violines",
+   "familia": "Distribución",
+   "categoria": "estadistico",
+   "categorias_secundarias": [
+    "distribucion"
+   ],
+   "descripcion": "La distribución de cada curso en forma de violín.",
+   "casos_uso": [
+    "Distribución por grupo"
+   ],
+   "datos": "grupos[(nombre, valores[num])]",
+   "categorias_recomendadas": "2–6 grupos",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Mediana escrita",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "violin",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g096",
+   "nombre": "Dispersión",
+   "familia": "Distribución",
+   "categoria": "correlacion",
+   "categorias_secundarias": [
+    "estadistico"
+   ],
+   "descripcion": "Inscritos frente a tasa de finalización por curso.",
+   "casos_uso": [
+    "Inscritos frente a finalización",
+    "Precio frente a volumen"
+   ],
+   "datos": "puntos[(nombre, x, y[, z])]",
+   "categorias_recomendadas": "5–60 puntos",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "xy_scatter"
+   },
+   "accesibilidad": [
+    "Nombres en los puntos clave; r escrito si hay tendencia",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.dispersion(s, x, y, w, h, puntos)",
+   "estado": "implementada",
+   "funcion_pptx": "dispersion",
+   "renderer_carrusel": "dispersion",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g097",
+   "nombre": "Burbujas",
+   "familia": "Distribución",
+   "categoria": "correlacion",
+   "categorias_secundarias": [
+    "estadistico"
+   ],
+   "descripcion": "Lo mismo con el tamaño según las horas.",
+   "casos_uso": [
+    "Inscritos frente a finalización",
+    "Precio frente a volumen"
+   ],
+   "datos": "puntos[(nombre, x, y[, z])]",
+   "categorias_recomendadas": "5–60 puntos",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "xy_scatter"
+   },
+   "accesibilidad": [
+    "Nombres en los puntos clave; r escrito si hay tendencia",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.dispersion(s, x, y, w, h, puntos, tamanos=True)",
+   "estado": "implementada",
+   "funcion_pptx": "dispersion",
+   "renderer_carrusel": "dispersion",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g098",
+   "nombre": "Dispersión con cuadrantes",
+   "familia": "Distribución",
+   "categoria": "correlacion",
+   "categorias_secundarias": [
+    "estadistico"
+   ],
+   "descripcion": "Separa los cursos con muchos inscritos y poca finalización.",
+   "casos_uso": [
+    "Inscritos frente a finalización",
+    "Precio frente a volumen"
+   ],
+   "datos": "puntos[(nombre, x, y[, z])]",
+   "categorias_recomendadas": "5–60 puntos",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "xy_scatter"
+   },
+   "accesibilidad": [
+    "Nombres en los puntos clave; r escrito si hay tendencia",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.dispersion(s, x, y, w, h, puntos, cuadrantes=True)",
+   "estado": "implementada",
+   "funcion_pptx": "dispersion",
+   "renderer_carrusel": "dispersion",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g099",
+   "nombre": "Dispersión con tendencia",
+   "familia": "Distribución",
+   "categoria": "correlacion",
+   "categorias_secundarias": [
+    "estadistico"
+   ],
+   "descripcion": "Una recta de tendencia sobre los cursos.",
+   "casos_uso": [
+    "Inscritos frente a finalización",
+    "Precio frente a volumen"
+   ],
+   "datos": "puntos[(nombre, x, y[, z])]",
+   "categorias_recomendadas": "5–60 puntos",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "xy_scatter"
+   },
+   "accesibilidad": [
+    "Nombres en los puntos clave; r escrito si hay tendencia",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.dispersion(s, x, y, w, h, puntos, tendencia=True)",
+   "estado": "implementada",
+   "funcion_pptx": "dispersion",
+   "renderer_carrusel": "dispersion",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g100",
+   "nombre": "Mapa de calor con valores",
+   "familia": "Distribución",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "Ingresos por hora y día con el número en cada celda.",
+   "casos_uso": [
+    "Ingresos por hora y día",
+    "Retención por cohorte"
+   ],
+   "datos": "filas[str], columnas[str], matriz[num]",
+   "categorias_recomendadas": "hasta 12 × 24",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Un solo tono; valores en las celdas o escala",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.mapa_calor(s, x, y, w, h, dias, horas, matriz)",
+   "estado": "implementada",
+   "funcion_pptx": "mapa_calor",
+   "renderer_carrusel": "mapaCalor",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g101",
+   "nombre": "Mapa de calor solo color",
+   "familia": "Distribución",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "El mismo mapa, más limpio, con escala.",
+   "casos_uso": [
+    "Ingresos por hora y día",
+    "Retención por cohorte"
+   ],
+   "datos": "filas[str], columnas[str], matriz[num]",
+   "categorias_recomendadas": "hasta 12 × 24",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Un solo tono; valores en las celdas o escala",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.mapa_calor(s, x, y, w, h, dias, horas, matriz)",
+   "estado": "implementada",
+   "funcion_pptx": "mapa_calor",
+   "renderer_carrusel": "mapaCalor",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g102",
+   "nombre": "Cohortes",
+   "familia": "Distribución",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "Qué porcentaje de cada grupo de nuevos sigue activo.",
+   "casos_uso": [
+    "Ingresos por hora y día",
+    "Retención por cohorte"
+   ],
+   "datos": "filas[str], columnas[str], matriz[num]",
+   "categorias_recomendadas": "hasta 12 × 24",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Un solo tono; valores en las celdas o escala",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.mapa_calor(s, x, y, w, h, dias, horas, matriz)",
+   "estado": "implementada",
+   "funcion_pptx": "mapa_calor",
+   "renderer_carrusel": "mapaCalor",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Cohortes: la matriz triangular aún no se dibuja vacía arriba a la derecha"
+  },
+  {
+   "id": "g103",
+   "nombre": "Matriz de burbujas",
+   "familia": "Distribución",
+   "categoria": "correlacion",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "Curso por área; el tamaño es la cantidad.",
+   "casos_uso": [
+    "Curso por área"
+   ],
+   "datos": "filas × columnas con tamaño",
+   "categorias_recomendadas": "hasta 8 × 8",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Valor escrito en las burbujas grandes",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "matrizBurbujas",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g104",
+   "nombre": "Embudo de barras",
+   "familia": "Flujo y ranking",
+   "categoria": "flujo",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "Inscritos, iniciaron, completaron y certificados.",
+   "casos_uso": [
+    "Inscritos → iniciaron → completaron",
+    "Visitas → leads → ventas"
+   ],
+   "datos": "etapas[(nombre, num>=0)] decrecientes",
+   "categorias_recomendadas": "3–6 etapas",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Conversión escrita entre etapas",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.embudo(s, x, y, w, h, etapas)",
+   "estado": "implementada",
+   "funcion_pptx": "embudo",
+   "renderer_carrusel": "embudo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g105",
+   "nombre": "Embudo en trapecio",
+   "familia": "Flujo y ranking",
+   "categoria": "flujo",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "El embudo clásico, con el valor adentro.",
+   "casos_uso": [
+    "Inscritos → iniciaron → completaron",
+    "Visitas → leads → ventas"
+   ],
+   "datos": "etapas[(nombre, num>=0)] decrecientes",
+   "categorias_recomendadas": "3–6 etapas",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Conversión escrita entre etapas",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "embudo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Embudo trapecio aún no portado"
+  },
+  {
+   "id": "g106",
+   "nombre": "Embudo con conversión al lado",
+   "familia": "Flujo y ranking",
+   "categoria": "flujo",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "El porcentaje que pasa de una etapa a otra, aparte.",
+   "casos_uso": [
+    "Inscritos → iniciaron → completaron",
+    "Visitas → leads → ventas"
+   ],
+   "datos": "etapas[(nombre, num>=0)] decrecientes",
+   "categorias_recomendadas": "3–6 etapas",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Conversión escrita entre etapas",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "embudo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Embudo lateral aún no portado"
+  },
+  {
+   "id": "g107",
+   "nombre": "Embudo vertical",
+   "familia": "Flujo y ranking",
+   "categoria": "flujo",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "Columnas que se reducen, con el porcentaje que pasa.",
+   "casos_uso": [
+    "Inscritos → iniciaron → completaron",
+    "Visitas → leads → ventas"
+   ],
+   "datos": "etapas[(nombre, num>=0)] decrecientes",
+   "categorias_recomendadas": "3–6 etapas",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Conversión escrita entre etapas",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "embudo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Embudo vertical aún no portado"
+  },
+  {
+   "id": "g108",
+   "nombre": "Cascada",
+   "familia": "Flujo y ranking",
+   "categoria": "financiero",
+   "categorias_secundarias": [
+    "flujo"
+   ],
+   "descripcion": "Del total inicial al final: nuevos, reactivados y bajas.",
+   "casos_uso": [
+    "Conciliación de usuarios",
+    "Puente de utilidad o presupuesto"
+   ],
+   "datos": "pasos[(nombre, valor, 'total'|'delta')]",
+   "categorias_recomendadas": "3–9 pasos",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "waterfall (solo Office 2016+, no python-pptx)"
+   },
+   "accesibilidad": [
+    "Signo escrito en cada paso; si la escala no empieza en cero, se anota",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.cascada(s, x, y, w, h, [('Inicio', 1180, 'total'), ('Altas', 64, 'delta'), ('Bajas', -21, 'delta'), ('Cierre', 1223, 'total')])",
+   "estado": "implementada",
+   "funcion_pptx": "cascada",
+   "renderer_carrusel": "cascada",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g109",
+   "nombre": "Flujo de Sankey",
+   "familia": "Flujo y ranking",
+   "categoria": "flujo",
+   "categorias_secundarias": [],
+   "descripcion": "De qué área vienen las inscripciones y en qué estado quedan.",
+   "casos_uso": [],
+   "datos": "nodos y flujos",
+   "categorias_recomendadas": "—",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "rechazada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "sankey",
+   "paleta_demo": "base",
+   "voto": "no",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g110",
+   "nombre": "Ruta en chevrones",
+   "familia": "Flujo y ranking",
+   "categoria": "flujo",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "Las etapas del programa con la cantidad en cada una.",
+   "casos_uso": [
+    "Ruta de un programa"
+   ],
+   "datos": "etapas[(nombre, num)]",
+   "categorias_recomendadas": "3–6 etapas",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "chevrones",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g111",
+   "nombre": "Escalones acumulados",
+   "familia": "Flujo y ranking",
+   "categoria": "progreso",
+   "categorias_secundarias": [
+    "flujo"
+   ],
+   "descripcion": "Personas acumuladas por oleada.",
+   "casos_uso": [
+    "Personas acumuladas por oleada"
+   ],
+   "datos": "oleadas[(nombre, acumulado)]",
+   "categorias_recomendadas": "3–6 escalones",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "escalones",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g112",
+   "nombre": "Ciclo de pasos",
+   "familia": "Flujo y ranking",
+   "categoria": "flujo",
+   "categorias_secundarias": [],
+   "descripcion": "El ciclo de cada curso obligatorio.",
+   "casos_uso": [
+    "Ciclo de un curso obligatorio"
+   ],
+   "datos": "pasos[str]",
+   "categorias_recomendadas": "3–6 pasos",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "ciclo",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g113",
+   "nombre": "Podio",
+   "familia": "Flujo y ranking",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "kpi"
+   ],
+   "descripcion": "Las tres áreas con más cursos completados.",
+   "casos_uso": [
+    "Las tres áreas con más avance"
+   ],
+   "datos": "tres primeros [(nombre, num)]",
+   "categorias_recomendadas": "3",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "podio",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g114",
+   "nombre": "Tabla con barras",
+   "familia": "Flujo y ranking",
+   "categoria": "comparacion",
+   "categorias_secundarias": [],
+   "descripcion": "La tabla del ranking con una barra en cada fila.",
+   "casos_uso": [
+    "Ranking con detalle"
+   ],
+   "datos": "filas con columnas y una barra",
+   "categorias_recomendadas": "3–12 filas",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "tablaBarras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": null
+  },
+  {
+   "id": "g115",
+   "nombre": "Tabla de calor",
+   "familia": "Flujo y ranking",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "Los valores de una tabla coloreados por tamaño.",
+   "casos_uso": [
+    "Ingresos por hora y día",
+    "Retención por cohorte"
+   ],
+   "datos": "filas[str], columnas[str], matriz[num]",
+   "categorias_recomendadas": "hasta 12 × 24",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Un solo tono; valores en las celdas o escala",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.mapa_calor(s, x, y, w, h, dias, horas, matriz)",
+   "estado": "implementada",
+   "funcion_pptx": "mapa_calor",
+   "renderer_carrusel": "mapaCalor",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g116",
+   "nombre": "Gantt del lanzamiento",
+   "familia": "Flujo y ranking",
+   "categoria": "progreso",
+   "categorias_secundarias": [
+    "flujo"
+   ],
+   "descripcion": "Las oleadas en semanas, con la línea de hoy.",
+   "casos_uso": [
+    "Plan de un lanzamiento",
+    "Cronograma de proyecto"
+   ],
+   "datos": "tareas[(nombre, inicio, fin)], hoy",
+   "categorias_recomendadas": "3–12 tareas",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_stacked (truco con serie invisible)"
+   },
+   "accesibilidad": [
+    "El estado va en la leyenda; la línea de hoy lleva rótulo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.gantt(s, x, y, w, h, [('Piloto', 0, 3), ('Oleada 1', 3, 7)], hoy=5)",
+   "estado": "implementada",
+   "funcion_pptx": "gantt",
+   "renderer_carrusel": "gantt",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g117",
+   "nombre": "Radar de una serie",
+   "familia": "Flujo y ranking",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "estadistico"
+   ],
+   "descripcion": "Resultados por competencia de un área.",
+   "casos_uso": [
+    "Competencias por área"
+   ],
+   "datos": "ejes[str], series[(nombre, valores[0–1])]",
+   "categorias_recomendadas": "5–8 ejes, 1–2 series",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "radar"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Difícil de leer con precisión: úsalo para el perfil, no para comparar cifras",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "radar",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g118",
+   "nombre": "Radar de dos series",
+   "familia": "Flujo y ranking",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "estadistico"
+   ],
+   "descripcion": "Dos áreas comparadas por competencia.",
+   "casos_uso": [
+    "Competencias por área"
+   ],
+   "datos": "ejes[str], series[(nombre, valores[0–1])]",
+   "categorias_recomendadas": "5–8 ejes, 1–2 series",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "radar"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Difícil de leer con precisión: úsalo para el perfil, no para comparar cifras",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "radar",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "baja",
+   "limitaciones": null
+  },
+  {
+   "id": "g119",
+   "nombre": "Tarjetas con tendencia",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "Tres cifras con su variación y la tendencia de seis meses.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.cifra(s, x, y, 2.6, 1.2, '322', 'Usuarios activos', delta=0.06, periodo='vs septiembre', tendencia=serie)",
+   "estado": "implementada",
+   "funcion_pptx": "cifra",
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g120",
+   "nombre": "Tarjeta de color con tendencia",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "La primera tarjeta en el color de la marca.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Estilo de cifra (fondo) aún no portado; cifra() cubre la tarjeta con tendencia"
+  },
+  {
+   "id": "g121",
+   "nombre": "Cifra héroe",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "Un solo número grande, con regla y la tendencia al lado.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Estilo de cifra (heroe) aún no portado; cifra() cubre la tarjeta con tendencia"
+  },
+  {
+   "id": "g122",
+   "nombre": "Cifras con texto al lado",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "Número grande y una frase corta en la misma fila.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Estilo de cifra (lateral) aún no portado; cifra() cubre la tarjeta con tendencia"
+  },
+  {
+   "id": "g123",
+   "nombre": "Antes y ahora",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "El mes anterior en gris y el actual en grande, con la diferencia.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Estilo de cifra (comparativa) aún no portado; cifra() cubre la tarjeta con tendencia"
+  },
+  {
+   "id": "g124",
+   "nombre": "Cifra contra meta",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "El porcentaje, la barra, la meta y cuánto falta.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Estilo de cifra (meta) aún no portado; cifra() cubre la tarjeta con tendencia"
+  },
+  {
+   "id": "g125",
+   "nombre": "Cifra con anillo",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "Anillo pequeño con el dato y su explicación.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Estilo de cifra (anillo) aún no portado; cifra() cubre la tarjeta con tendencia"
+  },
+  {
+   "id": "g126",
+   "nombre": "Cifras con minicolumnas",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "Cada cifra con sus seis meses en columnas pequeñas.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Estilo de cifra (barritas) aún no portado; cifra() cubre la tarjeta con tendencia"
+  },
+  {
+   "id": "g127",
+   "nombre": "Cifras con píldora de variación",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "Filas con la cifra y la variación en una píldora.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "rechazada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "no",
+   "prioridad": null,
+   "limitaciones": "Estilo de cifra (pildora) aún no portado; cifra() cubre la tarjeta con tendencia"
+  },
+  {
+   "id": "g128",
+   "nombre": "Semáforo de indicadores",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "Estado de cada indicador con punto, texto y etiqueta.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "rechazada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "no",
+   "prioridad": null,
+   "limitaciones": "Estilo de cifra (semaforo) aún no portado; cifra() cubre la tarjeta con tendencia"
+  },
+  {
+   "id": "g129",
+   "nombre": "Tarjetas de ranking",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "Los tres cursos más completados en tarjetas.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "rechazada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "no",
+   "prioridad": null,
+   "limitaciones": "Estilo de cifra (ranking) aún no portado; cifra() cubre la tarjeta con tendencia"
+  },
+  {
+   "id": "g130",
+   "nombre": "Cifra con desglose",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "El total y una barra segmentada de en qué se fue.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Estilo de cifra (desglose) aún no portado; cifra() cubre la tarjeta con tendencia"
+  },
+  {
+   "id": "g131",
+   "nombre": "Cifra con pictograma",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "7 de cada 10 con personas al lado.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Estilo de cifra (pictograma) aún no portado; cifra() cubre la tarjeta con tendencia"
+  },
+  {
+   "id": "g132",
+   "nombre": "Brecha contra meta",
+   "familia": "Cifras",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "Cuántos puntos le faltan o le sobran a cada área.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "base",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Estilo de cifra (brecha) aún no portado; cifra() cubre la tarjeta con tendencia"
+  },
+  {
+   "id": "g133",
+   "nombre": "Columnas en azul y coral",
+   "familia": "Marca y tema",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "Las columnas resaltadas con otra marca.",
+   "casos_uso": [
+    "Finalizaciones por mes",
+    "Ventas por trimestre",
+    "Altas por sede"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "2–12 periodos o categorías",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "El resaltado va en color y el resto en gris; el valor resaltado lleva rótulo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.columnas(s, x, y, w, h, ['may', 'jun', 'jul'], [212, 298, 402], resaltar=-1)",
+   "estado": "variante",
+   "funcion_pptx": "columnas",
+   "renderer_carrusel": "columnas",
+   "paleta_demo": "azul",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g134",
+   "nombre": "Anillo en verde",
+   "familia": "Marca y tema",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "El anillo con una marca verde.",
+   "casos_uso": [
+    "Adopción",
+    "Tasa de finalización"
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "El porcentaje va escrito en el centro",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.anillo(s, x, y, 1.6, 0.68, etiqueta='adopción')",
+   "estado": "variante",
+   "funcion_pptx": "anillo",
+   "renderer_carrusel": "anillo",
+   "paleta_demo": "verde",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g135",
+   "nombre": "Línea con área sobre fondo oscuro",
+   "familia": "Marca y tema",
+   "categoria": "tendencia",
+   "categorias_secundarias": [],
+   "descripcion": "La tendencia en un deck de fondo oscuro.",
+   "casos_uso": [
+    "Usuarios activos por mes",
+    "Ingresos mensuales"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num|None])]",
+   "categorias_recomendadas": "5–24 periodos, hasta 4 series",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "line"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Línea de 2 pt y punto final con anillo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.linea(s, x, y, w, h, meses, [('Activos', valores)])",
+   "estado": "variante",
+   "funcion_pptx": "linea",
+   "renderer_carrusel": "lineas",
+   "paleta_demo": "oscuro",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g136",
+   "nombre": "Dona sobre fondo oscuro",
+   "familia": "Marca y tema",
+   "categoria": "composicion",
+   "categorias_secundarias": [],
+   "descripcion": "La dona redondeada en fondo oscuro.",
+   "casos_uso": [
+    "Estado de las inscripciones",
+    "Mezcla de canales"
+   ],
+   "datos": "partes[(nombre, num>=0)]",
+   "categorias_recomendadas": "2–5 partes",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Separación entre partes",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.dona(s, x, y, 1.8, estados, rotulo_centro='inscripciones')",
+   "estado": "variante",
+   "funcion_pptx": "dona",
+   "renderer_carrusel": "dona",
+   "paleta_demo": "oscuro",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g137",
+   "nombre": "Ranking en azul",
+   "familia": "Marca y tema",
+   "categoria": "comparacion",
+   "categorias_secundarias": [],
+   "descripcion": "Barras con pista en la paleta azul.",
+   "casos_uso": [
+    "Ranking de cursos, productos o vendedores"
+   ],
+   "datos": "etiquetas[str], valores[num>=0]",
+   "categorias_recomendadas": "3–10 filas (el resto en \"Otros\")",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Texto en tinta, nunca en el color del dato",
+    "Nombres largos recortados con \"…\", nunca encimados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.barras(s, x, y, w, h, cursos, valores, resaltar=0)",
+   "estado": "variante",
+   "funcion_pptx": "barras",
+   "renderer_carrusel": "barras",
+   "paleta_demo": "azul",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g138",
+   "nombre": "Mapa de calor en verde",
+   "familia": "Marca y tema",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "El mapa de calor con tonos verdes.",
+   "casos_uso": [
+    "Ingresos por hora y día",
+    "Retención por cohorte"
+   ],
+   "datos": "filas[str], columnas[str], matriz[num]",
+   "categorias_recomendadas": "hasta 12 × 24",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Un solo tono; valores en las celdas o escala",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.mapa_calor(s, x, y, w, h, dias, horas, matriz)",
+   "estado": "variante",
+   "funcion_pptx": "mapa_calor",
+   "renderer_carrusel": "mapaCalor",
+   "paleta_demo": "verde",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g139",
+   "nombre": "Embudo en azul",
+   "familia": "Marca y tema",
+   "categoria": "flujo",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "El embudo en tonos de azul.",
+   "casos_uso": [
+    "Inscritos → iniciaron → completaron",
+    "Visitas → leads → ventas"
+   ],
+   "datos": "etapas[(nombre, num>=0)] decrecientes",
+   "categorias_recomendadas": "3–6 etapas",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_clustered"
+   },
+   "accesibilidad": [
+    "Conversión escrita entre etapas",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.embudo(s, x, y, w, h, etapas)",
+   "estado": "variante",
+   "funcion_pptx": "embudo",
+   "renderer_carrusel": "embudo",
+   "paleta_demo": "azul",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g140",
+   "nombre": "Waffle en verde",
+   "familia": "Marca y tema",
+   "categoria": "composicion",
+   "categorias_secundarias": [
+    "kpi"
+   ],
+   "descripcion": "El waffle con la marca verde.",
+   "casos_uso": [
+    "\"68 de cada 100\""
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor (o hasta 4 grupos)",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "El valor va escrito además de dibujado",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.waffle(s, x, y, 1.4, 0.68)",
+   "estado": "variante",
+   "funcion_pptx": "waffle",
+   "renderer_carrusel": "waffle",
+   "paleta_demo": "verde",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g141",
+   "nombre": "Treemap sobre fondo oscuro",
+   "familia": "Marca y tema",
+   "categoria": "jerarquia",
+   "categorias_secundarias": [
+    "composicion"
+   ],
+   "descripcion": "El treemap con fondo oscuro.",
+   "casos_uso": [
+    "Concentración: cuánto pesa cada curso o producto"
+   ],
+   "datos": "partes[(nombre, num>0)]",
+   "categorias_recomendadas": "3–8 partes (el resto en \"Otros\")",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Nombre y porcentaje dentro de cada rectángulo si caben",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.treemap(s, x, y, w, h, cursos)",
+   "estado": "variante",
+   "funcion_pptx": "treemap",
+   "renderer_carrusel": "treemap",
+   "paleta_demo": "oscuro",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g142",
+   "nombre": "Cifras sobre fondo oscuro",
+   "familia": "Marca y tema",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "Las tarjetas de cifras en un deck oscuro.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.cifra(s, x, y, 2.6, 1.2, '322', 'Usuarios activos', delta=0.06, periodo='vs septiembre', tendencia=serie)",
+   "estado": "variante",
+   "funcion_pptx": "cifra",
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "oscuro",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g143",
+   "nombre": "Barras radiales sobre fondo oscuro",
+   "familia": "Marca y tema",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "Los arcos por área en fondo oscuro.",
+   "casos_uso": [
+    "Adopción por área o país"
+   ],
+   "datos": "partes[(nombre, valor[0–1])]",
+   "categorias_recomendadas": "2–5 categorías",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Nombre y valor escritos al inicio de cada arco",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.barras_radiales(s, x, y, 2.4, adopcion_por_area)",
+   "estado": "variante",
+   "funcion_pptx": "barras_radiales",
+   "renderer_carrusel": "radiales",
+   "paleta_demo": "oscuro",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g144",
+   "nombre": "Crestas en azul",
+   "familia": "Marca y tema",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "estadistico"
+   ],
+   "descripcion": "Las crestas con tonos azules.",
+   "casos_uso": [
+    "Horas para terminar por curso"
+   ],
+   "datos": "grupos[(nombre, valores[num])]",
+   "categorias_recomendadas": "3–8 grupos",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Mediana marcada en cada cresta",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.crestas(s, x, y, w, h, grupos)",
+   "estado": "variante",
+   "funcion_pptx": "crestas",
+   "renderer_carrusel": "crestas",
+   "paleta_demo": "azul",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g145",
+   "nombre": "Calendario sobre fondo oscuro",
+   "familia": "Marca y tema",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "El calendario del mes en un deck oscuro.",
+   "casos_uso": [
+    "Actividad diaria del mes"
+   ],
+   "datos": "año, mes, por_dia{dia: num>=0}",
+   "categorias_recomendadas": "1 mes",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Escala de un solo tono con leyenda \"Menos – Más\"",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.calendario(s, x, y, w, h, 2026, 10, por_dia)",
+   "estado": "variante",
+   "funcion_pptx": "calendario",
+   "renderer_carrusel": "calendario",
+   "paleta_demo": "oscuro",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g146",
+   "nombre": "Pendiente en verde",
+   "familia": "Marca y tema",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "tendencia"
+   ],
+   "descripcion": "El cambio por área con la marca verde.",
+   "casos_uso": [
+    "Cambio entre dos momentos por área"
+   ],
+   "datos": "etiquetas[str], antes[num], despues[num]",
+   "categorias_recomendadas": "2–8 filas",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "line_markers"
+   },
+   "accesibilidad": [
+    "Valor y nombre escritos en ambos extremos",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.pendiente(s, x, y, w, h, areas, sep, oct, nombres=('Septiembre', 'Octubre'))",
+   "estado": "variante",
+   "funcion_pptx": "pendiente",
+   "renderer_carrusel": "pendiente",
+   "paleta_demo": "verde",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g147",
+   "nombre": "Columnas agrupadas en azul y coral",
+   "familia": "Marca y tema",
+   "categoria": "comparacion",
+   "categorias_secundarias": [
+    "composicion"
+   ],
+   "descripcion": "Dos meses por área con los dos colores de la marca azul.",
+   "casos_uso": [
+    "Dos o tres meses por área",
+    "Real contra plan por región"
+   ],
+   "datos": "etiquetas[str], series[(nombre, valores[num>=0])]",
+   "categorias_recomendadas": "2–6 categorías × 2–3 series",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "column_clustered"
+   },
+   "accesibilidad": [
+    "Con 2 series o más, leyenda y rótulos directos: la identidad nunca depende solo del color",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.columnas(s, x, y, w, h, areas, [sep, oct], series=['Septiembre', 'Octubre'])",
+   "estado": "variante",
+   "funcion_pptx": "columnas",
+   "renderer_carrusel": "columnasGrupo",
+   "paleta_demo": "azul",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g148",
+   "nombre": "Medidor en verde",
+   "familia": "Marca y tema",
+   "categoria": "kpi",
+   "categorias_secundarias": [
+    "progreso"
+   ],
+   "descripcion": "El medidor de 240 grados en verde.",
+   "casos_uso": [
+    "Porcentaje contra el total posible"
+   ],
+   "datos": "valor[0–1]",
+   "categorias_recomendadas": "1 valor",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "doughnut"
+   },
+   "accesibilidad": [
+    "Extremos 0% y 100% rotulados",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.medidor(s, x, y, 2.0, 0.74, barrido=240)",
+   "estado": "variante",
+   "funcion_pptx": "medidor",
+   "renderer_carrusel": "medidor",
+   "paleta_demo": "verde",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g149",
+   "nombre": "Escala de satisfacción en azul",
+   "familia": "Marca y tema",
+   "categoria": "distribucion",
+   "categorias_secundarias": [
+    "comparacion"
+   ],
+   "descripcion": "La encuesta con la paleta azul y coral.",
+   "casos_uso": [
+    "Encuestas de satisfacción"
+   ],
+   "datos": "preguntas[(texto, [5 conteos])]",
+   "categorias_recomendadas": "2–8 preguntas",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_stacked_100"
+   },
+   "accesibilidad": [
+    "Escala divergente con neutral gris; leyenda con las 5 respuestas",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "likert",
+   "paleta_demo": "azul",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g150",
+   "nombre": "Sankey sobre fondo oscuro",
+   "familia": "Marca y tema",
+   "categoria": "flujo",
+   "categorias_secundarias": [],
+   "descripcion": "El flujo de inscripciones en fondo oscuro.",
+   "casos_uso": [],
+   "datos": "nodos y flujos",
+   "categorias_recomendadas": "—",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "rechazada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "sankey",
+   "paleta_demo": "oscuro",
+   "voto": "no",
+   "prioridad": null,
+   "limitaciones": null
+  },
+  {
+   "id": "g151",
+   "nombre": "Gantt en verde",
+   "familia": "Marca y tema",
+   "categoria": "progreso",
+   "categorias_secundarias": [
+    "flujo"
+   ],
+   "descripcion": "El plan del lanzamiento en la paleta verde.",
+   "casos_uso": [
+    "Plan de un lanzamiento",
+    "Cronograma de proyecto"
+   ],
+   "datos": "tareas[(nombre, inicio, fin)], hoy",
+   "categorias_recomendadas": "3–12 tareas",
+   "formatos": {
+    "pptx_formas": true,
+    "html_svg": true,
+    "grafico_nativo_office": "bar_stacked (truco con serie invisible)"
+   },
+   "accesibilidad": [
+    "El estado va en la leyenda; la línea de hoy lleva rótulo",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": "g.gantt(s, x, y, w, h, [('Piloto', 0, 3), ('Oleada 1', 3, 7)], hoy=5)",
+   "estado": "variante",
+   "funcion_pptx": "gantt",
+   "renderer_carrusel": "gantt",
+   "paleta_demo": "verde",
+   "voto": "si",
+   "prioridad": null,
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  },
+  {
+   "id": "g152",
+   "nombre": "Semáforo sobre fondo oscuro",
+   "familia": "Marca y tema",
+   "categoria": "kpi",
+   "categorias_secundarias": [],
+   "descripcion": "Los indicadores de salud en un deck oscuro.",
+   "casos_uso": [
+    "Cifras clave del mes con variación"
+   ],
+   "datos": "valor, etiqueta, delta, periodo, tendencia[num]",
+   "categorias_recomendadas": "1–4 cifras",
+   "formatos": {
+    "pptx_formas": false,
+    "html_svg": true,
+    "grafico_nativo_office": null
+   },
+   "accesibilidad": [
+    "Variación con flecha y texto, nunca solo color",
+    "Siempre con periodo de comparación",
+    "Validar la paleta con el validador de dataviz antes de entregar"
+   ],
+   "ejemplo": null,
+   "estado": "planificada",
+   "funcion_pptx": null,
+   "renderer_carrusel": "cifras",
+   "paleta_demo": "oscuro",
+   "voto": "si",
+   "prioridad": "alta",
+   "limitaciones": "Misma gráfica con otra paleta: se logra con paleta(...) del perfil de marca"
+  }
+ ]
+}

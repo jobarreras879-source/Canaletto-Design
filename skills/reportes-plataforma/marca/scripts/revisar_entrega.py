@@ -104,10 +104,25 @@ $xl.CalculateFull()
 $wb.SaveCopyAs("{copia}")
 $wb.Close($false); $xl.Quit()
 """.format(ruta=os.path.abspath(ruta), copia=copia)
-    r = subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', ps],
-                       capture_output=True, text=True, timeout=600)
-    if r.returncode != 0 or not os.path.exists(copia):
-        return ['No pude abrir el Excel: ' + (r.stderr or r.stdout)[:300]], {}
+    if sys.platform == 'win32':
+        r = subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', ps],
+                           capture_output=True, text=True, timeout=600)
+        detalle = r.stderr or r.stdout
+    else:
+        # macOS o Linux: LibreOffice recalcula al convertir (las funciones raras pueden diferir de Excel)
+        import shutil
+        soffice = shutil.which('soffice') or shutil.which('libreoffice')
+        if not soffice:
+            return ['No pude recalcular el Excel: hace falta Excel (Windows) o LibreOffice.'], {}
+        tmp = tempfile.mkdtemp(prefix='canaletto_xl_')
+        r = subprocess.run([soffice, '--headless', '--convert-to', 'xlsx', '--outdir', tmp, os.path.abspath(ruta)],
+                           capture_output=True, text=True, timeout=600)
+        hecho = os.path.join(tmp, os.path.basename(ruta))
+        if os.path.exists(hecho):
+            shutil.move(hecho, copia)
+        detalle = r.stderr or r.stdout
+    if not os.path.exists(copia):
+        return ['No pude abrir el Excel: ' + (detalle or '')[:300]], {}
     wb = openpyxl.load_workbook(copia, data_only=True)
     errores, info = [], {'S1': []}
     for ws in wb.worksheets:

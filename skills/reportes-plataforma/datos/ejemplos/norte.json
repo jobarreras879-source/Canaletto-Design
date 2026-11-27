@@ -1,0 +1,258 @@
+{
+ "version": 1,
+ "titulo": "Norte Analítica · Projects and finance",
+ "fuente": {
+  "tipo": "csv",
+  "descripcion": "ejemplo de Canaletto",
+  "generado": "2026-11-27",
+  "ficticio": true
+ },
+ "periodo": {
+  "etiqueta": "October 2026",
+  "anterior": "September 2026"
+ },
+ "formato": {
+  "locale": "en-US",
+  "moneda": "USD"
+ },
+ "kpis": [
+  {
+   "id": "ingresos",
+   "nombre": "Revenue",
+   "valor": 2184000,
+   "anterior": 1962000,
+   "meta": 2100000,
+   "unidad": "USD",
+   "formato": "moneda",
+   "subir_es_bueno": true
+  },
+  {
+   "id": "margen",
+   "nombre": "Gross margin",
+   "valor": 0.384,
+   "anterior": 0.402,
+   "meta": 0.4,
+   "unidad": "%",
+   "formato": "pct",
+   "subir_es_bueno": true
+  },
+  {
+   "id": "a_tiempo",
+   "nombre": "Projects on time",
+   "valor": 0.82,
+   "anterior": 0.76,
+   "meta": 0.85,
+   "unidad": "%",
+   "formato": "pct",
+   "subir_es_bueno": true
+  },
+  {
+   "id": "utilizacion",
+   "nombre": "Billable utilization",
+   "valor": 0.71,
+   "anterior": 0.68,
+   "meta": 0.75,
+   "unidad": "%",
+   "formato": "pct",
+   "subir_es_bueno": true
+  }
+ ],
+ "series": [
+  {
+   "id": "plan",
+   "nombre": "Program plan (weeks)",
+   "tipo": "plan",
+   "puntos": [
+    {
+     "x": "Discovery",
+     "y": 0,
+     "y2": 3
+    },
+    {
+     "x": "Design",
+     "y": 2,
+     "y2": 6
+    },
+    {
+     "x": "Build",
+     "y": 5,
+     "y2": 12
+    },
+    {
+     "x": "Pilot",
+     "y": 11,
+     "y2": 14
+    },
+    {
+     "x": "Rollout",
+     "y": 13,
+     "y2": 18
+    },
+    {
+     "x": "Close",
+     "y": 17,
+     "y2": 19
+    }
+   ],
+   "objetivo": "progreso",
+   "unidad": "semanas",
+   "formato": "num"
+  },
+  {
+   "id": "puente_margen",
+   "nombre": "Margin bridge (USD thousands)",
+   "tipo": "etapas",
+   "puntos": [
+    {
+     "x": "Q2 margin",
+     "y": 789,
+     "grupo": "total"
+    },
+    {
+     "x": "Price",
+     "y": 64,
+     "grupo": "delta"
+    },
+    {
+     "x": "Volume",
+     "y": 112,
+     "grupo": "delta"
+    },
+    {
+     "x": "Staff cost",
+     "y": -98,
+     "grupo": "delta"
+    },
+    {
+     "x": "Subcontracting",
+     "y": -28,
+     "grupo": "delta"
+    },
+    {
+     "x": "Q3 margin",
+     "y": 839,
+     "grupo": "total"
+    }
+   ],
+   "objetivo": "financiero",
+   "unidad": "USD",
+   "formato": "num"
+  },
+  {
+   "id": "proyectos",
+   "nombre": "Projects: hours vs margin",
+   "tipo": "relacion",
+   "puntos": [
+    {
+     "x": "Retail",
+     "y": 1820,
+     "y2": 0.41,
+     "z": 320
+    },
+    {
+     "x": "Banking",
+     "y": 2410,
+     "y2": 0.33,
+     "z": 510
+    },
+    {
+     "x": "Health",
+     "y": 960,
+     "y2": 0.45,
+     "z": 180
+    },
+    {
+     "x": "Energy",
+     "y": 1580,
+     "y2": 0.29,
+     "z": 290
+    },
+    {
+     "x": "Public sector",
+     "y": 2950,
+     "y2": 0.22,
+     "z": 460
+    },
+    {
+     "x": "Education",
+     "y": 720,
+     "y2": 0.48,
+     "z": 110
+    },
+    {
+     "x": "Telecom",
+     "y": 1340,
+     "y2": 0.37,
+     "z": 240
+    },
+    {
+     "x": "Logistics",
+     "y": 1105,
+     "y2": 0.43,
+     "z": 205
+    }
+   ],
+   "objetivo": "correlacion",
+   "unidad": "horas",
+   "formato": "num"
+  },
+  {
+   "id": "ingresos_mes",
+   "nombre": "Revenue by month (USD thousands)",
+   "tipo": "temporal",
+   "puntos": [
+    {
+     "x": "Nov",
+     "y": 1610
+    },
+    {
+     "x": "Dec",
+     "y": 1544
+    },
+    {
+     "x": "Jan",
+     "y": 1702
+    },
+    {
+     "x": "Feb",
+     "y": 1688
+    },
+    {
+     "x": "Mar",
+     "y": 1815
+    },
+    {
+     "x": "Apr",
+     "y": 1790
+    },
+    {
+     "x": "May",
+     "y": 1866
+    },
+    {
+     "x": "Jun",
+     "y": 1902
+    },
+    {
+     "x": "Jul",
+     "y": 1880
+    },
+    {
+     "x": "Aug",
+     "y": 1945
+    },
+    {
+     "x": "Sep",
+     "y": 1962
+    },
+    {
+     "x": "Oct",
+     "y": 2184
+    }
+   ],
+   "objetivo": "tendencia",
+   "unidad": "USD",
+   "formato": "num"
+  }
+ ]
+}

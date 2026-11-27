@@ -182,6 +182,46 @@ def construir(p_base, p_alt1, p_alt2, p_oscura, salida):
     go.cifra(s, 7.0, 1.3, 2.55, 1.3, '322', 'Usuarios activos', delta=0.056, periodo='vs septiembre', tendencia=activos[-6:])
     go.segmentada(s, 4.85, 3.75, 4.7, estado)
 
+    # 13 · composición y cambio (v1.1)
+    s = diapositiva(prs, g, 'Composición y cambio: apiladas, divergentes y metas', 13)
+    rotulo(g, s, 0.45, 0.95, 4.3, 'Inscripciones por área, por estado')
+    g.apiladas(s, 0.45, 1.25, 4.3, 1.75, ['Producción', 'Ventas', 'Oficinas', 'Logística'],
+               [('Completados', [380, 150, 140, 72]), ('En progreso', [70, 80, 50, 38]), ('Sin iniciar', [70, 80, 60, 50])],
+               colores='ordinal')
+    rotulo(g, s, 5.1, 0.95, 4.45, 'Composición por curso (100%)')
+    g.apiladas(s, 5.1, 1.25, 4.45, 1.75, ['Seguridad', 'Atención', 'Inducción', 'Protección'],
+               [('Completados', [156, 131, 118, 97]), ('En progreso', [22, 30, 12, 40]), ('Sin iniciar', [30, 41, 8, 45])],
+               orientacion='barras', porcentaje=True, colores='ordinal')
+    rotulo(g, s, 0.45, 3.15, 4.3, 'Finalizaciones frente al mes anterior')
+    g.divergentes(s, 0.45, 3.45, 4.3, 1.65, ['Seguridad en el trabajo', 'Inducción corporativa', 'Ciberseguridad',
+                                             'Protección personal', 'Atención al cliente'], [38, 24, 15, -6, -12])
+    rotulo(g, s, 5.1, 3.15, 4.45, 'Adopción por área contra la meta del 75%')
+    g.bala(s, 5.1, 3.45, 4.45, 1.65, ['Producción', 'Calidad', 'Ventas', 'Logística'], [0.82, 0.71, 0.67, 0.48], 0.75)
+
+    # 14 · flujo, distribución y plan (v1.1)
+    s = diapositiva(prs, g, 'Flujo, distribución y plan: cascada, histograma, dispersión y gantt', 14)
+    rotulo(g, s, 0.45, 0.95, 4.3, 'Usuarios registrados, del inicio al cierre')
+    g.cascada(s, 0.45, 1.25, 4.3, 1.75, [('Al inicio', 1180, 'total'), ('Nuevos', 64, 'delta'), ('Reactivados', 12, 'delta'),
+                                         ('Bajas', -21, 'delta'), ('Al cierre', 1235, 'total')], base_cero=False)
+    rotulo(g, s, 5.1, 0.95, 4.45, 'Personas por horas de formación')
+    horas = [max(0.2, min(9.5, math.exp(rnd.gauss(0.45, 0.62)))) for _ in range(320)]
+    g.histograma(s, 5.1, 1.25, 4.45, 1.75, horas, clases=10, rango=(0, 10), unidad=' h')
+    rotulo(g, s, 0.45, 3.15, 4.3, 'Inscritos frente a finalización por curso')
+    g.dispersion(s, 0.45, 3.4, 4.3, 1.75, [('Seguridad', 210, 0.74), ('Atención', 180, 0.73), ('Inducción', 132, 0.89),
+                                           ('Protección', 190, 0.51), ('Ciberseguridad', 175, 0.48), ('Extintores', 98, 0.67),
+                                           ('Auxilios', 70, 0.67), ('Ética', 44, 0.73)],
+                 formato_y=pct, tendencia=True, resaltar=('Ciberseguridad',), etiquetas='ninguna')
+    rotulo(g, s, 5.1, 3.15, 4.45, 'Plan del lanzamiento por semana')
+    g.gantt(s, 5.1, 3.4, 4.45, 1.75, [('Piloto', 0, 3), ('Oleada 1: planta', 3, 7), ('Oleada 2: oficinas', 6, 10),
+                                      ('Oleada 3: ventas', 9, 13), ('Certificación', 12, 15)], hoy=11)
+
+    # 15 · antes y después, en el tiempo (v1.1)
+    s = diapositiva(prs, g, 'Antes y después: pendiente y columnas con meta', 15)
+    rotulo(g, s, 0.45, 0.95, 4.3, 'Usuarios activos por área')
+    g.pendiente(s, 0.45, 1.3, 4.3, 3.7, AREAS, [118, 64, 41, 37, 22], [142, 59, 48, 45, 28], nombres=('Septiembre', 'Octubre'))
+    rotulo(g, s, 5.1, 0.95, 4.45, 'Finalizaciones por mes contra la meta')
+    g.columnas(s, 5.1, 1.25, 4.45, 3.75, MESES, [212, 298, 265, None, 402, 618], resaltar=-1, referencias=[(350, 'Meta')])
+
     os.makedirs(os.path.dirname(salida), exist_ok=True)
     prs.save(salida)
     return salida
