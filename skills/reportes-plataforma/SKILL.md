@@ -1,6 +1,7 @@
 ---
 name: reportes-plataforma
 description: Canaletto Design. Diseña dashboards, presentaciones, reportes empresariales y gráficas nativas y editables de PowerPoint con la marca de cada cliente, con datos de TalentLMS, TalentCards, CSV o Excel. Úsala cuando pidan un dashboard o tablero de indicadores, un deck o presentación con datos (ejecutiva, comercial, financiera, de capacitación o de proyecto), el reporte mensual de un cliente de plataforma (llenar la plantilla, el PPT, hallazgos, comparar contra el mes anterior, dar de alta un cliente), elegir o dibujar una gráfica, aplicar o crear la identidad visual de una marca en un entregable, rediseñar un deck con la web del cliente o revisar un entregable antes de enviarlo, aunque no digan "skill". No es para diseñar interfaces web o apps (para eso, impeccable) ni para análisis de datos sin entregable visual.
+license: MIT. Las guías de terceros en diseno/ conservan su licencia (Apache-2.0 y MIT).
 compatibility: Claude Code u otro agente compatible con Agent Skills. Python 3.10 o más con python-pptx, openpyxl, lxml, Pillow y jsonschema. El render a PNG usa PowerPoint en Windows o LibreOffice en macOS y Linux.
 metadata:
   version: "1.1.0"

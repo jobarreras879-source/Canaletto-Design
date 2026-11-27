@@ -81,7 +81,7 @@ El ahorro mayor está en la activación, que se paga cada vez que la skill entra
 
 **D9. Pruebas con `unittest`.** Sin dependencias nuevas para correrlas; `pytest` también las ejecuta si está instalado.
 
-**D10. Sin licencia propia por ahora.** El código del autor no tiene licencia: verlo e instalarlo se permite en GitHub, reutilizarlo no. Las copias de terceros conservan las suyas. Elegir una licencia es decisión del autor.
+**D10. Licencia MIT.** El autor eligió MIT para el código y la documentación propios. El archivo `LICENSE` va en la raíz y dentro de la skill, porque `npx skills` solo instala la carpeta de la skill. Las copias de terceros en `diseno/` conservan sus licencias (Apache-2.0 y MIT).
 
 ## Estado de las funcionalidades
 

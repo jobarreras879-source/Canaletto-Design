@@ -1,6 +1,6 @@
 # Cómo contribuir
 
-Gracias por el interés. Antes de proponer cambios, ten en cuenta que el código del autor todavía no tiene licencia abierta (ver el README): abre primero un issue para conversar la propuesta.
+Gracias por el interés. El proyecto tiene licencia [MIT](LICENSE): al enviar un cambio aceptas que se publique bajo esa licencia. Para cambios grandes, abre primero un issue para conversar la propuesta.
 
 ## Preparar el entorno
 

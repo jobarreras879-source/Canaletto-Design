@@ -174,7 +174,7 @@ Los 152 diseños del carrusel se redibujaron con las reglas de la skill a partir
 
 ## Licencia
 
-El código y la documentación propios de Canaletto Design **todavía no tienen licencia abierta**: puedes verlos e instalarlos desde GitHub, pero no reutilizarlos o redistribuirlos sin permiso del autor. Las copias de terceros en `diseno/` conservan sus licencias (Apache-2.0 y MIT).
+[MIT](LICENSE): puedes usar, copiar, modificar y redistribuir el código y la documentación de Canaletto Design, incluso con fines comerciales, conservando el aviso de copyright. Las copias de terceros en `skills/reportes-plataforma/diseno/` conservan sus propias licencias (Apache-2.0 y MIT), incluidas junto a cada copia.
 
 ## Contribuir y seguridad
 

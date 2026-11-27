@@ -18,6 +18,7 @@ Arquitectura modular, independencia de TalentLMS, más gráficas, dashboards, pr
 - Generador de dashboards estáticos y generador de presentaciones con 8 composiciones; ejemplos con datos ficticios.
 - Revisión automática de PPTX (`lint_pptx.py`) y puntuación con la rúbrica ponderada (`puntuar.py`).
 - Render a PNG con LibreOffice y PyMuPDF en macOS y Linux; recálculo del Excel con LibreOffice fuera de Windows.
+- Licencia MIT (`LICENSE`, también dentro de la skill para que viaje con la instalación); las copias de terceros conservan las suyas.
 - Pruebas automáticas (61), GitHub Actions en Windows, macOS y Linux, escáner de privacidad, galería pública en `docs/`.
 
 ### Cambiado
