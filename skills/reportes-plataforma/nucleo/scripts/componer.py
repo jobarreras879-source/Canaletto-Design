@@ -156,14 +156,23 @@ def fila_cifras(g, sl, x, y, w, h, ds, perfil, ids, tendencias=None, separacion=
         tarjetas.append((k, valor, tend))
     # un solo tamaño de cifra para toda la fila: el que cabe en la tarjeta más apretada (con o sin tendencia)
     size = size_max or (30 if n >= 4 else 36)
-    for k, valor, tend in tarjetas:
-        disponible = ancho * (0.56 if tend and len([v for v in tend if v is not None]) > 1 else 1.0)
-        while size > 18 and g._ancho(valor, size, True) > disponible:
+    minimo = 18
+    avisos = []
+    for i, (k, valor, tend) in enumerate(tarjetas):
+        con_tend = bool(tend) and len([v for v in tend if v is not None]) > 1
+        if con_tend and g._ancho(valor, minimo, True) > ancho * 0.56:
+            tarjetas[i] = (k, valor, None)                 # la cifra manda: sin espacio, la tendencia se quita
+            con_tend = False
+            avisos.append('La tendencia de "%s" no cabe junto a la cifra %s; se omitió. Usa menos KPI o un panel de línea.'
+                          % (k['nombre'], valor))
+        disponible = ancho * (0.56 if con_tend else 1.0)
+        while size > minimo and g._ancho(valor, size, True) > disponible:
             size -= 1
     for i, (k, valor, tend) in enumerate(tarjetas):
         d, fd = delta_de(k)
         g.cifra(sl, x + i * (ancho + separacion), y, ancho, h, valor, k['nombre'], delta=d, periodo=periodo if d is not None else None,
                 subir_es_bueno=k.get('subir_es_bueno', True), tendencia=tend, formato_delta=fd, size_max=size)
+    return avisos
 
 
 def fondo(sl, perfil):
@@ -177,14 +186,18 @@ def encabezado(g, sl, perfil, titulo, subtitulo=None, derecha=None):
     e = perfil['espaciado']
     t = perfil['tipografia']
     m = e['margen']
-    g._texto(sl.shapes, m, e['margen_superior'], LIENZO_W - 2 * m - (2.4 if derecha else 0), 0.42,
-             g._recortar(titulo, LIENZO_W - 2 * m - (2.4 if derecha else 0), t['escala']['titulo'], cifra=True),
+    ancho_der = 0
+    if derecha:                                        # la caja de la derecha mide su texto (hasta 3.6 in)
+        ancho_der = min(g._ancho(derecha, t['escala']['texto']) + 0.1, 3.6)
+        derecha = g._recortar(derecha, ancho_der, t['escala']['texto'])
+    ancho_tit = LIENZO_W - 2 * m - (ancho_der + 0.3 if derecha else 0)
+    g._texto(sl.shapes, m, e['margen_superior'], ancho_tit, 0.42, g._recortar(titulo, ancho_tit, t['escala']['titulo'], cifra=True),
              t['escala']['titulo'], g.p['tinta'], cifra=True, anchor='t', fuente=t.get('titulos'))
     if subtitulo:
         g._texto(sl.shapes, m, e['margen_superior'] + 0.44, LIENZO_W - 2 * m, 0.24, subtitulo, t['escala']['texto'], g.p['tinta2'], anchor='t')
     if derecha:
-        g._texto(sl.shapes, LIENZO_W - m - 2.3, e['margen_superior'] + 0.06, 2.3, 0.24, derecha, t['escala']['texto'], g.p['tinta2'],
-                 align='r', anchor='t')
+        g._texto(sl.shapes, LIENZO_W - m - ancho_der, e['margen_superior'] + 0.06, ancho_der, 0.24, derecha, t['escala']['texto'],
+                 g.p['tinta2'], align='r', anchor='t')
 
 
 def pie(g, sl, perfil, izquierda, numero_pagina=None):

@@ -87,7 +87,7 @@ def construir(ruta_spec, salida=None):
         y_kpi = e['margen_superior'] + (0.82 if spec.get('subtitulo') else 0.6)
         alto_kpi = 1.0
         if n == 1 and spec['kpis']:
-            C.fila_cifras(g, sl, m, y_kpi, C.LIENZO_W - 2 * m, alto_kpi, ds, perfil, spec['kpis'], tendencias)
+            avisos = avisos + C.fila_cifras(g, sl, m, y_kpi, C.LIENZO_W - 2 * m, alto_kpi, ds, perfil, spec['kpis'], tendencias)
             y_pan = y_kpi + alto_kpi + 0.3
         else:
             y_pan = y_kpi + 0.1
@@ -138,7 +138,7 @@ def main():
     print('Dashboard:', out)
     print('  gráficas:', ', '.join(usadas))
     for x in avisos:
-        print('  ! dato:', x)
+        print('  !', x)
     from lint_pptx import revisar
     r = revisar(out)
     print('  revisión automática: %d errores, %d avisos' % (r['errores'], r['avisos']))

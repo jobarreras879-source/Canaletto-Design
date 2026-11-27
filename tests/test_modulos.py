@@ -217,6 +217,28 @@ class TestGeneradores(unittest.TestCase):
             out, avisos, perfil = presentacion.construir(ruta('presentaciones', 'ejemplos', nombre + '.json'), TMP)
             self._sin_errores(out, perfil)
 
+    def test_generadores_sin_fuentes_de_office(self):
+        """En Linux y macOS sin Office el kit estima anchos (más conservador): nada debe desbordarse igual."""
+        import dashboard
+        import graficas
+        import presentacion
+        from marca import cargar
+        original = graficas._buscar_archivo_fuente
+        graficas._buscar_archivo_fuente = lambda archivo: None
+        graficas._CACHE_FUENTES.clear()
+        try:
+            for nombre in ('aurora_comercial', 'bosque_capacitacion', 'norte_proyectos'):
+                spec = ruta('dashboards', 'ejemplos', nombre + '.json')
+                out, _, _ = dashboard.construir(spec, TMP)
+                with open(spec, encoding='utf-8') as f:
+                    self._sin_errores(out, cargar(json.load(f)['perfil']))
+            for nombre in ('aurora_ejecutiva', 'norte_financiera'):
+                out, _, perfil = presentacion.construir(ruta('presentaciones', 'ejemplos', nombre + '.json'), TMP)
+                self._sin_errores(out, perfil)
+        finally:
+            graficas._buscar_archivo_fuente = original
+            graficas._CACHE_FUENTES.clear()
+
     def test_dashboard_interactivo_y_demasiados_kpi(self):
         import dashboard
         with open(ruta('dashboards', 'ejemplos', 'aurora_comercial.json'), encoding='utf-8') as f:

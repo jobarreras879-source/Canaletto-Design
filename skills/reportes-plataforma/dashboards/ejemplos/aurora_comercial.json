@@ -13,9 +13,6 @@
   "a_tiempo",
   "reclamos"
  ],
- "tendencias": {
-  "ventas": "ventas_mes"
- },
  "paneles": [
   {
    "serie": "ventas_mes",
